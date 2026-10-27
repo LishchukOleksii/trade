@@ -6,10 +6,12 @@ Run after the US close (runner.py does this automatically on GitHub). Adds or
 replaces today's row in data/performance.csv and rewrites data/PERFORMANCE.md,
 which GitHub shows as a readable table.
 
-Each bot started with €100 on START_DATE. Benchmarks are the EUR-traded
-iShares S&P 500 (SXR8) and NASDAQ 100 (SXRV) ETFs on Xetra, scaled to €100 at
-START_DATE's close, so currency moves affect bots and benchmarks alike.
-Read-only: places no orders.
+The test runs from START_DATE's close, when each bot held €1,000 (budgets were
+raised from €100 on 2026-10-27; that first day is kept in
+data/performance_trial_100eur.csv). "Since start" compares each line with its
+value on the first row. Benchmarks are the EUR-traded iShares S&P 500 (SXR8)
+and NASDAQ 100 (SXRV) ETFs on Xetra, scaled to €1,000 at START_DATE's close, so
+currency moves affect bots and benchmarks alike. Read-only: places no orders.
 """
 import json
 from datetime import date
@@ -20,7 +22,8 @@ import yfinance as yf
 import config
 from broker_t212 import Trading212
 
-START_DATE = "2026-10-27"
+START_DATE = "2026-10-28"
+BENCH_START = 1000.0
 CSV = config.DATA_DIR / "performance.csv"
 MD = config.DATA_DIR / "PERFORMANCE.md"
 BENCHMARKS = {"S&P 500 (EUR)": "SXR8.DE", "Nasdaq-100 (EUR)": "SXRV.DE"}
@@ -56,11 +59,14 @@ def benchmark_values() -> dict:
     for name, sym in BENCHMARKS.items():
         px = yf.download(sym, start=START_DATE, auto_adjust=True, progress=False)["Close"]
         px = (px.iloc[:, 0] if isinstance(px, pd.DataFrame) else px).dropna()  # works for 1 row too
-        out[name] = 100 * float(px.iloc[-1]) / float(px.iloc[0]) if len(px) else float("nan")
+        out[name] = BENCH_START * float(px.iloc[-1]) / float(px.iloc[0]) if len(px) else float("nan")
     return out
 
 
 def update():
+    if date.today().isoformat() < START_DATE:
+        print(f"Scoreboard starts at the {START_DATE} close.")
+        return
     positions = {p["instrument"]["ticker"]: p for p in Trading212().positions()}
     row = {"date": date.today().isoformat(), **bot_values(positions), **benchmark_values()}
 
@@ -71,20 +77,21 @@ def update():
     df.round(2).to_csv(CSV, index=False)
 
     cols = [c for c in df.columns if c != "date"]
-    last = df.iloc[-1]
+    first, last = df.iloc[0], df.iloc[-1]
     days = len(df)
     lines = [
         "# Live scoreboard (Trading 212 practice account)",
         "",
-        f"Each bot started with €100 on {START_DATE}. Benchmarks are EUR-traded ETFs "
-        f"scaled to €100 at that day's close. Updated {last['date']} after the US close, "
-        f"{days} trading day{'s' if days != 1 else ''} so far.",
+        f"Each bot runs with €1,000 of practice money; the test starts at the {START_DATE} close. "
+        f"Benchmarks are EUR-traded ETFs scaled to €1,000 at that close. Updated {last['date']} "
+        f"after the US close, {days} trading day{'s' if days != 1 else ''} so far "
+        f"(the first row is the starting point).",
         "",
         "| | € now | since start |",
         "|---|---|---|",
     ]
     for c in cols:
-        lines.append(f"| {c} | {last[c]:.2f} | {last[c] / 100 - 1:+.2%} |")
+        lines.append(f"| {c} | {last[c]:.2f} | {last[c] / first[c] - 1:+.2%} |")
     lines += ["", "## Daily history", "",
               "| date | " + " | ".join(cols) + " |",
               "|---|" + "---|" * len(cols)]

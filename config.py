@@ -24,22 +24,22 @@ MIN_SCORE = 3.0                 # minimum score to open a position
 EXCLUDE_NAME_WORDS = ("fund", "trust", "acquisition", "spac", "etf", "capital corp")
 
 # --- Portfolio rules -------------------------------------------------------
-BUDGET = 100.0                  # max money (account currency) the bot may use; None = whole account
-MAX_POSITIONS = 5               # €100 / 5 = ~€20 per position
+BUDGET = 1000.0                 # max money (account currency) the bot may use; None = whole account
+MAX_POSITIONS = 5               # €1,000 / 5 = ~€200 per position
 HOLD_DAYS = 30                  # calendar days to hold a position
 STOP_LOSS_PCT = 0.25            # crash stop only; a tight 12% stop hurt in the backtest
 TAKE_PROFIT_PCT = None          # e.g. 0.30 to sell at +30%; hurt in the backtest
 CASH_BUFFER_PCT = 0.03          # keep a little cash so FX fees don't reject orders
 
 # --- Trend bot (trend_bot.py) ----------------------------------------------
-TREND_BUDGET = 100.0            # money (account currency) the trend bot manages
+TREND_BUDGET = 1000.0           # money (account currency) the trend bot manages
 TREND_SIGNAL = "QQQ"            # Yahoo symbol the 200-day rule is computed on (as in quant.py)
 TREND_SMA_DAYS = 200
 TREND_RISK_ON = ("SXRVd_EQ", "SXRV.DE")   # iShares NASDAQ 100 (Acc), Xetra, EUR
 TREND_RISK_OFF = ("DBXTd_EQ", "XEON.DE")  # Xtrackers II EUR Overnight Rate Swap (Acc), Xetra, EUR
 
 # --- Momentum bot (momentum_bot.py) ----------------------------------------
-MOMENTUM_BUDGET = 100.0         # money (account currency) the momentum bot manages
+MOMENTUM_BUDGET = 1000.0        # money (account currency) the momentum bot manages
 MOMENTUM_POSITIONS = 10         # hold the top N S&P 500 stocks by 12-1 month momentum
 
 # --- Costs (used by the backtest) -----------------------------------------
