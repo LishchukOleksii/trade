@@ -35,3 +35,20 @@ local test let winners grow; and it charges per-share commissions instead of
 Trading 212's FX fee.
 
 If you get an error, copy the message from the Console tab.
+
+## Results (run Oct 2026, data 2013-01 → 2026-07, all on the same method)
+
+| | per year | volatility | Sharpe | max drop | 2013–18 | 2019–26 | 2022 |
+|---|---|---|---|---|---|---|---|
+| S&P 500 (SPY) | +14.5% | 16.8% | 0.80 | −34% | +93% | +226% | −19% |
+| Momentum only, local (biased) | +19.8% | | | −41% | +112% | +515%* | +15% |
+| Momentum only, QuantConnect | +16.8% | 34.2% | 0.56 | −45% | **+38%** | +485% | +13% |
+| 50% momentum + 50% trend, QC | +16.8% | 22.9% | 0.71 | −34% | +75% | +367% | +2% |
+
+\* local test ran to Oct 2026.
+
+- Survivorship bias was worth about 3 points a year (19.8% → 16.8%).
+- On clean data momentum still beat SPY over the whole period, but only
+  because of 2019–2026; it badly lagged in 2013–2018 (+38% vs +93%).
+- Neither version beat SPY on Sharpe ratio. The 50/50 mix matched SPY's
+  worst drop with ~2 points/yr more return.
