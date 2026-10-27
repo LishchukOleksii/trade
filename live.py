@@ -91,6 +91,9 @@ def run(execute: bool):
             qty = pos["quantityAvailableForTrading"]
             if execute:
                 bot.market_order(t212, -qty)
+                # Keep the trade's profit/loss, so the budget grows or shrinks with results.
+                pnl = pos["walletImpact"]["currentValue"] - pos["walletImpact"]["totalCost"]
+                state["realized"] = round(state.get("realized", 0.0) + pnl, 2)
                 del state["positions"][t212]
             log("SELL", t212, qty, reason, execute)
         else:
@@ -133,7 +136,7 @@ def run(execute: bool):
             else:  # order not filled yet: count what we sent
                 bot_value += info.get("cost", 0.0)
                 bot_cost += info.get("cost", 0.0)
-        equity = config.BUDGET - bot_cost + bot_value
+        equity = config.BUDGET + state.get("realized", 0.0) - bot_cost + bot_value
         cash = min(cash, max(0.0, equity - bot_value) * (1 - config.CASH_BUFFER_PCT))
     per_position = min(cash / max(free_slots, 1), equity / config.MAX_POSITIONS)
     print(f"\nCash {cash:.2f} {ccy}, ~{per_position:.2f} {ccy} per new position")

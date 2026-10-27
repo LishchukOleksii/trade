@@ -52,6 +52,6 @@ jobs:
         run: |
           git config user.name "trading-bot"
           git config user.email "trading-bot@users.noreply.github.com"
-          git add data/*state.json data/*log.csv data/daily.log
+          git add data/*state.json data/*log.csv data/daily.log data/performance.csv data/PERFORMANCE.md
           git diff --cached --quiet || git commit -m "bot run $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --quiet && git push --quiet

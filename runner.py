@@ -90,6 +90,10 @@ def run_once(execute: bool):
     """One pass: monthly bots in the first ~45 minutes after the open (both are
     idempotent, so the extra passes are harmless), insider bot every pass."""
     now = datetime.now(NY)
+    if now.weekday() < 5 and now.time() >= CLOSE:
+        import report
+        safely("scoreboard", report.update)  # after the close: record today's values
+        return
     if now.weekday() >= 5 or not (OPEN <= now.time() < CLOSE):
         say(f"US market closed ({now:%a %H:%M} New York). Nothing to do.")
         return
