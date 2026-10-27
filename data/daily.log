@@ -1,0 +1,100 @@
+ 
+===== 27/10/2026 16.23.48,66 ===== 
+== EXECUTING on Trading 212 DEMO account, 2026-10-27 ==
+  hold GPI_US_EQ    -0.8%, day 0/30
+  hold CRBG_US_EQ   -0.2%, day 0/30
+  hold THRM_US_EQ   -0.1%, day 0/30
+  hold STC_US_EQ    -1.4%, day 0/30
+
+4 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster  value_usd                                                     who
+  THRM                      Gentherm Inc   7.13         2        2   662600.0             Mascarenas Paul Anthony, Presley William T.
+   STC Stewart Information Services Corp   4.92         3        3   283710.0 Apel Thomas G, Bradley C Allen Jr, Corey William S. Jr.
+   GPI            Group 1 Automotive Inc   3.40         1        1 24232209.0                              Conifer Management, L.L.C.
+  CRBG        Corebridge Financial, Inc.   3.30         1        1  8662933.0                                Nippon Life Insurance Co
+
+Cash 20.66 EUR, ~19.90 EUR per new position
+ 
+===== 27/10/2026 16.27.57,94 ===== 
+== EXECUTING on Trading 212 DEMO account, 2026-10-27 ==
+  hold GPI_US_EQ    -1.0%, day 0/30
+  hold CRBG_US_EQ   -0.3%, day 0/30
+  hold THRM_US_EQ   +0.1%, day 0/30
+  hold STC_US_EQ    -1.3%, day 0/30
+
+4 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster  value_usd                                                     who
+  THRM                      Gentherm Inc   7.13         2        2   662600.0             Mascarenas Paul Anthony, Presley William T.
+   STC Stewart Information Services Corp   4.92         3        3   283710.0 Apel Thomas G, Bradley C Allen Jr, Corey William S. Jr.
+   GPI            Group 1 Automotive Inc   3.40         1        1 24232209.0                              Conifer Management, L.L.C.
+  CRBG        Corebridge Financial, Inc.   3.30         1        1  8662933.0                                Nippon Life Insurance Co
+
+Cash 20.66 EUR, ~19.90 EUR per new position
+ 
+===== 27/10/2026 17.23.26,72 ===== 
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-10-27 ==
+Signal: QQQ closed 739.77 on 2026-09-30, 200-day average 665.87 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.0636 units, worth 97.05; bot cash 3.05
+Already positioned for this month. Nothing to do.
+== EXECUTING on Trading 212 DEMO account, 2026-10-27 ==
+  hold GPI_US_EQ    +1.7%, day 0/30
+  hold CRBG_US_EQ   +0.4%, day 0/30
+  hold THRM_US_EQ   +1.1%, day 0/30
+  hold STC_US_EQ    -2.5%, day 0/30
+
+4 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster  value_usd                                                     who
+  THRM                      Gentherm Inc   7.13         2        2   662600.0             Mascarenas Paul Anthony, Presley William T.
+   STC Stewart Information Services Corp   4.92         3        3   283710.0 Apel Thomas G, Bradley C Allen Jr, Corey William S. Jr.
+   GPI            Group 1 Automotive Inc   3.40         1        1 24232209.0                              Conifer Management, L.L.C.
+  CRBG        Corebridge Financial, Inc.   3.30         1        1  8662933.0                                Nippon Life Insurance Co
+
+Cash 20.66 EUR, ~20.03 EUR per new position
+ 
+===== 27/10/2026 20.03.24,08 ===== 
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-10-27 ==
+Signal: QQQ closed 739.77 on 2026-09-30, 200-day average 665.87 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.0636 units, worth 97.31; bot cash 3.05
+Already positioned for this month. Nothing to do.
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-10-27 ==
+Holding 10 stocks worth 96.75, bot cash 3.00
+Already rebalanced this month. Nothing to do.
+== EXECUTING on Trading 212 DEMO account, 2026-10-27 ==
+  hold GPI_US_EQ    -0.2%, day 0/30
+  hold CRBG_US_EQ   +1.3%, day 0/30
+  hold THRM_US_EQ   +0.0%, day 0/30
+  hold STC_US_EQ    -2.9%, day 0/30
+
+4 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster  value_usd                                                     who
+  THRM                      Gentherm Inc   7.13         2        2   662600.0             Mascarenas Paul Anthony, Presley William T.
+   STC Stewart Information Services Corp   4.92         3        3   283710.0 Apel Thomas G, Bradley C Allen Jr, Corey William S. Jr.
+   GPI            Group 1 Automotive Inc   3.40         1        1 24232209.0                              Conifer Management, L.L.C.
+  CRBG        Corebridge Financial, Inc.   3.30         1        1  8662933.0                                Nippon Life Insurance Co
+
+Cash 20.66 EUR, ~19.94 EUR per new position
+[2026-10-27 20:44:05] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-10-27 ==
+Signal: QQQ closed 739.77 on 2026-09-30, 200-day average 665.87 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.0636 units, worth 97.31; bot cash 3.05
+Already positioned for this month. Nothing to do.
+[2026-10-27 20:44:06] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-10-27 ==
+Holding 10 stocks worth 96.98, bot cash 3.00
+Already rebalanced this month. Nothing to do.
+[2026-10-27 20:44:08] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-10-27 ==
+  hold GPI_US_EQ    +0.1%, day 0/30
+  hold CRBG_US_EQ   +1.4%, day 0/30
+  hold THRM_US_EQ   +0.1%, day 0/30
+  hold STC_US_EQ    -3.1%, day 0/30
+
+4 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster  value_usd                                                     who
+  THRM                      Gentherm Inc   7.13         2        2   662600.0             Mascarenas Paul Anthony, Presley William T.
+   STC Stewart Information Services Corp   4.92         3        3   283710.0 Apel Thomas G, Bradley C Allen Jr, Corey William S. Jr.
+   GPI            Group 1 Automotive Inc   3.40         1        1 24232209.0                              Conifer Management, L.L.C.
+  CRBG        Corebridge Financial, Inc.   3.30         1        1  8662933.0                                Nippon Life Insurance Co
+
+Cash 20.66 EUR, ~19.95 EUR per new position
+[2026-10-27 20:44:16] next insider check in 15 min

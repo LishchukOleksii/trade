@@ -1,0 +1,185 @@
+# insider-bot
+
+Copies open-market stock purchases by company insiders (CEOs, CFOs, directors),
+filed with the SEC on Form 4 within 2 days of the trade, and trades them
+automatically on Trading 212. Congress trades from Quiver can be added as a
+bonus signal.
+
+**Not financial advice.** Research on copying insiders and politicians is mixed;
+treat the first €100 as a test of the code, not as income.
+
+## How it works
+
+1. **Data** (`data_sources.py`): scrapes insider purchases ≥ $25k from
+   OpenInsider (free, no key). Optional: Congress purchases from Quiver.
+2. **Score** (`signals.py`): each stock gets points for
+   - who bought (CEO/President 2, CFO 1.5, director 1, 10% owner fund 0.3)
+   - how much (log scale, max 3)
+   - conviction (how much the insider grew their own stake, max 2)
+   - cluster (several different insiders buying within 14 days, max 3)
+   - Congress bought it too (+1.5)
+3. **Rules** (`config.py`): buy stocks ≥ $10 scoring ≥ 3, filed in the last
+   3 days, max 5 positions (~€20 each), sell after 30 days or at −25% (crash stop).
+4. **Execute** (`broker_t212.py`, `live.py`): market orders through the
+   Trading 212 API, fractional shares, demo account by default.
+
+## Trend bot (`trend_bot.py`)
+
+A second, separate bot with its own €100 (`TREND_BUDGET`). On the first run of
+each month: if the Nasdaq-100 (QQQ) closed last month above its 200-day
+average, it holds the iShares NASDAQ 100 ETF (SXRV, Xetra, EUR); otherwise it
+holds the Xtrackers EUR Overnight Rate ETF (XEON, cash). Both trade in EUR, so
+there is no FX fee. Backtest (`quant.py`, 2006–2026): +12.6%/yr vs S&P 500
++11.1%, worst drop −29% vs −55%, but behind Nasdaq buy & hold (+15.6%/yr).
+State lives in `data/trend_state.json`, orders in `data/trend_log.csv`.
+
+## Momentum bot (`momentum_bot.py`)
+
+A third bot with its own €100 (`MOMENTUM_BUDGET`). On the first run of each
+month it ranks S&P 500 members by return from 12 months to 1 month ago (as of
+last month's close), keeps holdings still in the top 10, sells the rest and
+buys new names with equal slices. It records how many shares it owns and
+never buys a stock another bot holds. State: `data/momentum_state.json`,
+orders: `data/momentum_log.csv`.
+
+`runner.py` keeps the bots running during US market hours: trend and momentum
+once a day (they decide on month-end closes), the insider bot every 15 minutes.
+Task Scheduler starts `run_daily.bat` at 14:00 on weekdays; the runner waits
+for the US open and exits after the close. Before this, `run_daily.bat` ran all three bots once a day at 16:00 (Task Scheduler task
+"insider-bot daily"). Delete a line in it to stop that bot.
+
+## Setup (Windows)
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Copy `.env.example` to `.env` and fill in the keys. In the Trading 212 app:
+switch to **Practice** mode → Settings → API (Beta) → Generate API key. You get a
+key and a secret; put both in `.env` and keep `T212_ENV=demo`.
+
+## Use
+
+```bash
+python signals_today.py
+```
+Shows today's scored signals. No keys needed.
+
+```bash
+python backtest.py --days 730
+```
+Tests the rules on the last 2 years. Prints the average return per score
+bucket versus SPY, and a €100 portfolio simulation. Writes CSVs and
+`data/backtest.png`. Prices are cached in `data/prices/`, so reruns are fast.
+
+```bash
+python live.py
+```
+Dry run against your account: shows what it would sell and buy.
+
+```bash
+python live.py --execute
+```
+Places the orders (on the demo account while `T212_ENV=demo`).
+
+Run `live.py --execute` once a day, e.g. with Windows Task Scheduler at
+16:00 CET (after US filings from the previous evening, before the US open
+at 15:30 CET orders queue until the open). Stop-loss is only checked when the
+script runs, so a daily run means a stop can be hit late.
+
+## Going live
+
+Only after a few weeks of demo trading that behaves as expected:
+
+1. Generate a key in the **real-money** (Invest) account, put it in `.env`,
+   set `T212_ENV=live`.
+2. `python live.py --execute --i-understand-this-is-real-money`
+
+## Backtest results (Oct 2024 – Oct 2026, after costs)
+
+| Rules | Return | SPY |
+|---|---|---|
+| First version: $3 min price, 12% stop, +30% take-profit | −18.4% | +35.0% |
+| Current defaults: $10 min price, 25% stop, no take-profit | +9.4% (max drawdown −19%) | +35.0% |
+
+Per signal (30-day hold, no stop), average return minus SPY:
+all signals −0.05%, stocks ≥ $10 +0.39%, clusters of 3+ insiders +0.07%,
+CEO/President buys −0.84%. A tight stop-loss cost about 0.6% per trade.
+
+**So far the edge is not there.** Insider buys are public 2 days after the
+trade, and the market seems to price most of it in. The score buckets don't
+rank signals reliably either (3–4 did best, 5+ did not). Treat this as a
+working framework to experiment with, not a strategy that has been shown to beat an index fund.
+
+## Feature research (`research.py`, Oct 2022 – Sep 2026)
+
+10,197 signals, split by date: train (before Jul 2025) to look for rules,
+test (after) to check them. Return = 21 trading days after the filing, after costs.
+
+- All signals vs SPY: train −0.96%, test +1.17% per trade. Against the
+  small-cap index (IWM) it's ≈ 0% in both, so copying insiders behaved like
+  holding small caps, nothing more.
+- No feature was reliable in both periods: momentum, 52-week-high distance,
+  volatility, sector, liquidity, filing delay, the insider's own past track
+  record, the company's past track record, market trend, the existing score.
+- The best-looking rules ("bought far below the 52-week high", "CFO buys")
+  had positive averages but t-stats near 0. A handful of big winners carried
+  them, and the typical trade lost to SPY.
+- About 90 buckets were tested, so a few would look good by pure chance.
+  Nothing passed that bar.
+
+Conclusion: no filter was added to the live bot.
+
+## Analyst study (`analyst.py`, 2012 – 2026)
+
+168,173 analyst actions (ratings and price targets, Yahoo Finance) on current
+S&P 500 stocks, bought at the next day's open. Train before 2022, test after.
+Every signal (upgrades, downgrades, buy initiations, price-target raises or
+cuts of any size, 3+ raises in a week, ≥30% upside to target) landed within
+about ±0.3% of the "all actions" baseline. None was significant or consistent
+in both periods. Over 1 week the ~0.5% round-trip cost (FX fee + slippage)
+alone outweighs any effect. Caveat: only today's S&P 500 members are included.
+
+## Momentum stock model (`momentum.py`, 2013 – 2026)
+
+Each month, hold the S&P 500 stocks with the best 12-month return (skipping
+the last month), only choosing among stocks already in the index on that day.
+
+| Model (after costs) | €100 → | per year | max drop |
+|---|---|---|---|
+| S&P 500 | €665 | +14.7% | −34% |
+| Momentum, top 10, monthly re-rank | €1,296 | +20.4% | −41% |
+| Momentum, top 10, sell on trend break / 20% stop | €410 | +10.8% | −43% |
+
+- Monthly momentum beat the S&P 500 at every size tested (5–50 stocks) and
+  in both halves (2013–18 and 2019–26), with about twice the volatility.
+- Selling on trend breaks or trailing stops hurt: it cut winners during
+  normal pullbacks.
+- Most of the gain came from a few huge winners: without NVDA, PLTR, AMD
+  and MU it fell to +11.8%/yr.
+- The first version of the test was wrong (+48%/yr) because it could buy stocks
+  before they joined the index. Stocks later removed from the index are still
+  missing, which flatters the results.
+
+## Things to tune
+
+- Run the backtest, look at which score buckets beat SPY, and set
+  `MIN_SCORE` accordingly. Changing rules until the backtest looks good
+  overfits; keep some recent months aside to check.
+- `HOLD_DAYS`, `STOP_LOSS_PCT`, `TAKE_PROFIT_PCT`, `MAX_POSITIONS` in `config.py`.
+- With €100 the 0.15% FX fee is ~€0.03 per €20 order each way. Holding a USD
+  balance in Trading 212 avoids it.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `config.py` | All settings |
+| `data_sources.py` | OpenInsider scraper, Quiver client |
+| `signals.py` | Scoring |
+| `backtest.py` | Event study + portfolio simulation |
+| `broker_t212.py` | Trading 212 API client |
+| `live.py` | Daily trading run |
+| `signals_today.py` | Print today's signals |
+| `data/state.json` | Positions the bot opened (it never sells anything else) |
+| `data/trade_log.csv` | Every buy/sell the bot made or would have made |

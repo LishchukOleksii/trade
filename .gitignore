@@ -1,0 +1,23 @@
+# Secrets: never commit. On GitHub the keys come from repository secrets.
+.env
+
+__pycache__/
+*.pyc
+
+# Research data: large and re-downloadable
+data/prices/
+data/analyst/
+data/insider_history_*.csv
+data/events.csv
+data/analyst_events.csv
+data/backtest_*.csv
+data/sectors.csv
+data/sec_company_tickers.json
+data/coverage_by_year.csv
+data/t212_instruments.json
+data/*.png
+data/runner.lock
+data/prepare*.log
+data/research*.log
+data/build_*.log
+data/analyst.log

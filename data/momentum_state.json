@@ -1,0 +1,56 @@
+{
+  "positions": {
+    "MU_US_EQ": {
+      "symbol": "MU",
+      "qty": 0.0115,
+      "entered": "2026-10-27"
+    },
+    "MRNA_US_EQ": {
+      "symbol": "MRNA",
+      "qty": 0.0542,
+      "entered": "2026-10-27"
+    },
+    "WDC_US_EQ": {
+      "symbol": "WDC",
+      "qty": 0.0282,
+      "entered": "2026-10-27"
+    },
+    "STX_US_EQ": {
+      "symbol": "STX",
+      "qty": 0.016,
+      "entered": "2026-10-27"
+    },
+    "DELL_US_EQ": {
+      "symbol": "DELL",
+      "qty": 0.0214,
+      "entered": "2026-10-27"
+    },
+    "AMD_US_EQ": {
+      "symbol": "AMD",
+      "qty": 0.0193,
+      "entered": "2026-10-27"
+    },
+    "TER_US_EQ": {
+      "symbol": "TER",
+      "qty": 0.0331,
+      "entered": "2026-10-27"
+    },
+    "INTC_US_EQ": {
+      "symbol": "INTC",
+      "qty": 0.115,
+      "entered": "2026-10-27"
+    },
+    "LRCX_US_EQ": {
+      "symbol": "LRCX",
+      "qty": 0.0449,
+      "entered": "2026-10-27"
+    },
+    "AMAT_US_EQ": {
+      "symbol": "AMAT",
+      "qty": 0.0273,
+      "entered": "2026-10-27"
+    }
+  },
+  "cash": 3.0,
+  "decided_month": "2026-10"
+}

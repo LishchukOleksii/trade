@@ -1,0 +1,32 @@
+{
+  "positions": {
+    "GPI_US_EQ": {
+      "entered": "2026-10-27",
+      "symbol": "GPI",
+      "score": 3.4,
+      "who": "Conifer Management, L.L.C.",
+      "cost": 19.4
+    },
+    "CRBG_US_EQ": {
+      "entered": "2026-10-27",
+      "symbol": "CRBG",
+      "score": 3.3,
+      "who": "Nippon Life Insurance Co",
+      "cost": 19.4
+    },
+    "THRM_US_EQ": {
+      "entered": "2026-10-27",
+      "symbol": "THRM",
+      "score": 7.13,
+      "who": "Mascarenas Paul Anthony, Presley William T.",
+      "cost": 19.76
+    },
+    "STC_US_EQ": {
+      "entered": "2026-10-27",
+      "symbol": "STC",
+      "score": 4.92,
+      "who": "Apel Thomas G, Bradley C Allen Jr, Corey William S. Jr.",
+      "cost": 19.76
+    }
+  }
+}

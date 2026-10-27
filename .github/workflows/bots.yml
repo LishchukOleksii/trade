@@ -1,0 +1,57 @@
+# Runs the trading bots in the cloud every 15 minutes on weekdays.
+# runner.py --once checks US market hours itself, so the UTC window below is
+# simply wide enough to cover the open/close in both summer and winter time.
+# Bot state (positions, logs) is committed back to the repository after each run.
+name: trading bots
+
+on:
+  schedule:
+    - cron: "*/15 13-21 * * 1-5"
+  workflow_dispatch: {}   # "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trading-bots     # never two runs at once (would risk duplicate orders)
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Check connections (manual runs only, read-only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          T212_API_KEY: ${{ secrets.T212_API_KEY }}
+          T212_API_SECRET: ${{ secrets.T212_API_SECRET }}
+          T212_ENV: demo
+          PYTHONIOENCODING: utf-8
+        run: python runner.py --check
+
+      - name: Run bots
+        env:
+          T212_API_KEY: ${{ secrets.T212_API_KEY }}
+          T212_API_SECRET: ${{ secrets.T212_API_SECRET }}
+          T212_ENV: demo
+          PYTHONIOENCODING: utf-8
+        run: python runner.py --once --execute 2>&1 | tee -a data/daily.log
+
+      - name: Save bot state
+        if: always()
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "trading-bot@users.noreply.github.com"
+          git add data/*state.json data/*log.csv data/daily.log
+          git diff --cached --quiet || git commit -m "bot run $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --quiet && git push --quiet
