@@ -4,10 +4,18 @@
 # Bot state (positions, logs) is committed back to the repository after each run.
 name: trading bots
 
+# GitHub's own schedule is best-effort and often skips runs, so the main trigger
+# is an outside timer (cron-job.org) calling the workflow_dispatch API every
+# 15 minutes; the schedule below stays as a backup.
 on:
   schedule:
     - cron: "*/15 13-21 * * 1-5"
-  workflow_dispatch: {}   # "Run workflow" button for manual runs
+  workflow_dispatch:      # API calls from the outside timer, and the "Run workflow" button
+    inputs:
+      check:
+        description: "Also test connections to Trading 212, OpenInsider and Yahoo"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,6 +30,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main  # latest state, not the commit from when this run was queued
 
       - uses: actions/setup-python@v6
         with:
@@ -30,8 +40,8 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Check connections (manual runs only, read-only)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Check connections (when ticked on a manual run; read-only)
+        if: github.event_name == 'workflow_dispatch' && inputs.check
         env:
           T212_API_KEY: ${{ secrets.T212_API_KEY }}
           T212_API_SECRET: ${{ secrets.T212_API_SECRET }}
