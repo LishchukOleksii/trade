@@ -227,3 +227,25 @@ ticker                                 company  score  insiders  cluster  value_
 Cash 207.53 EUR, ~196.74 EUR per new position
 Not tradable on Trading 212: CTEV, NXP
   BUY  NPB_US_EQ    qty=13.595     score 8.78 ~196.74 EUR @ $16.12
+[2026-10-28 18:41:16] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-10-28 ==
+  hold GPI_US_EQ    -8.1%, day 1/30
+  hold CRBG_US_EQ   -0.7%, day 1/30
+  hold THRM_US_EQ   +4.3%, day 1/30
+  hold STC_US_EQ    -0.6%, day 1/30
+  hold NPB_US_EQ    -1.1%, day 0/30
+
+13 fresh signals with score >= 3.0
+ticker                                 company  score  insiders  cluster  value_usd                                                 who
+   NPB              Northpointe Bancshares Inc   8.78         3        3  1771952.0 Boer Carrie L, Long Joseph B, Williams Charles Alan
+  THRM                            Gentherm Inc   7.13         2        2   662600.0         Mascarenas Paul Anthony, Presley William T.
+   ACN                           Accenture Plc   6.66         2        2  3200889.0                 Price Paula A, Sweet Julie Spellman
+   STC       Stewart Information Services Corp   6.46         2        5   177260.0             Eppinger Frederick H, Matz Deborah Jane
+   MSM            Msc Industrial Direct Co Inc   5.06         1        2 28984170.0                                   Jacobson Mitchell
+   LRN                            Stride, Inc.   4.18         1        1 12178122.0                                    Haggart Dylan G.
+  LYCA                Lycia Therapeutics, Inc.   4.16         1        1 37653863.0       Venrock Healthcare Capital Partners Iii, L.P.
+   NXP Nuveen Select Tax Free Income Portfolio   4.12         1        1   300433.0                                      Robert Young L
+  SRRK               Scholar Rock Holding Corp   4.08         1        1 11999922.0                                   Akkaraju Srinivas
+  TIPT                            Tiptree Inc.   3.95         1        1   502303.0                                 Barnes Michael Gene
+
+All position slots are full.
