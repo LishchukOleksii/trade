@@ -184,3 +184,53 @@ reversal-type features (last month's and intraday returns), so their
 portfolio returns are probably inflated by the same bias. **Comparisons
 between models on the same data remain meaningful; absolute returns do not**
 until they are rechecked on bias-free data.
+
+## G. Chart-image CNN (`ml_cnn.py`)
+
+After Jiang, Kelly & Xiu (2023): each stock's last 20 days drawn as a 64×60
+black-and-white chart (OHLC bars, 20-day moving average, volume); a CNN
+predicts whether next week's return is positive. Laptop-sized network
+(channels 16/32/64, ~100k parameters), average of 3 seeds. Trained once on
+2012-06 → 2016 (70,681 images), early stopping on 2017 (18,722), tested on
+2018 → 2026 (198,025). Boosted trees were also trained once on the same window
+for a like-for-like comparison. Settings fixed before the run.
+
+**Prediction quality, test 2018–2026**
+
+| Model | Rank IC | t | 2018–21 | 2022–26 | Decile spread/yr |
+|---|---|---|---|---|---|
+| Reversal (rule) | +0.0229 | 2.6 | +0.023 | +0.023 | +12.2% |
+| Trees, walk-forward (retrained yearly) | +0.0139 | 1.8 | +0.020 | +0.009 | +7.1% |
+| Trees, trained once (same window as CNN) | +0.0265 | 3.5 | +0.031 | +0.023 | +20.2% |
+| **CNN on chart images** | +0.0128 | **2.2** | +0.003 | +0.021 | +5.1% |
+| **CNN + trees (average rank)** | +0.0254 | **3.8** | +0.022 | **+0.028** | +12.6% |
+
+**Portfolios, 2018–2026** (20 stocks, sell outside top 100, equal weight;
+the table columns are 2018–20 and 2021–26)
+
+| Entry | Model | USD balance | Full cost | Max drop |
+|---|---|---|---|---|
+| Monday open | S&P 500 | +14.6% | | −19.8% |
+| Monday open | Trees, walk-forward | +23.6% | +17.1% | −23.4% |
+| Monday open | Trees, trained once | +21.5% | +15.3% | −29.0% |
+| Monday open | CNN | +8.4% | −2.8% | −23.2% |
+| Monday open | CNN + trees | +16.2% | +6.9% | −22.9% |
+
+Findings:
+- **The CNN learned a real but weak signal from pictures alone** (t = 2.2,
+  no hand-made features), almost entirely in 2022–26.
+- **It adds information the trees don't have:** averaging CNN and tree
+  rankings gave the most statistically reliable prediction of the whole
+  project (t = 3.8) and the best 2022–26 IC.
+- **As a trading strategy on its own it fails:** its rankings change a lot
+  from week to week, and the extra trading costs push it below the index
+  (−2.8% a year at full cost).
+- **Training was unstable on a CPU-sized setup:** validation loss jumped
+  between 0.69 (coin-flip level) and 0.91 across epochs and seeds. The paper
+  used a 16× wider network, lower learning rates and more runs, which is
+  what GPU time (Aalto) would allow.
+- Unexpected: trees trained **once** on 2012–2017 predicted better than
+  trees retrained every year (IC +0.0265 vs +0.0139). More recent data did
+  not help, in line with the shifting feature importance in section E.
+- Same caveat as before: survivor-only data; absolute returns are inflated,
+  comparisons between models on the same data are fair.
