@@ -84,3 +84,23 @@ to equal weight each week (a little more trading), charges US per-share
 commissions, and holds positions over weekends. Its SPY line therefore covers
 the whole week, unlike the local Monday-to-Friday comparison. If the result
 falls close to SPY or below, the local edge was mostly survivorship bias.
+
+## Reversal results (run "Fat Yellow Green Dolphin", buffer 100, 2015-01 → 2026-07)
+
+QuantConnect's headline (+33.3%/yr, net profit +2,707%) is **not valid**: a
+price error in VIAC (ViacomCBS/Paramount, renamed and merged) made the
+portfolio jump +705% on 2024-09-20 and +71% on 2025-07-09 while it held VIAC.
+
+| | per year | volatility | worst drop |
+|---|---|---|---|
+| Reversal, 2015-01 → 2024-09-19 (before the glitch) | **+6.5%** | 33.5% | −64.6% |
+| S&P 500, same dates | +13.0% | 17.8% | −33.7% |
+| Reversal, whole period, glitch days set to 0 | +5.5% | 33.3% | −64.6% |
+| S&P 500, same dates | +13.7% | 17.6% | −33.7% |
+| Reversal, local study (survivor-only data) | +18.7% | | −42% |
+
+**Conclusion:** on survivorship-free data, weekly reversal trails the index by
+~7–8 points a year with twice the risk. Survivorship bias was worth ~12 points
+a year for this strategy (vs ~3 for momentum): buying recent losers often
+means buying companies that keep falling and are later removed from the index,
+which survivor-only data never contains.

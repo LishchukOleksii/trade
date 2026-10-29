@@ -170,3 +170,17 @@ Findings:
   all the time; which information matters shifts with market conditions. A
   model with fixed inputs should not be expected to stay optimal.
 - Simple reversal still had the strongest prediction quality.
+
+## F. Survivorship check: reversal fails on bias-free data
+
+QuantConnect (S&P 500 as it was on each date, including later-removed
+stocks), weekly reversal, 10 stocks, buffer 100: **+6.5% a year vs +13.0% for
+the S&P 500** (2015-01 → 2024-09, worst drop −65% vs −34%), against +18.7% in
+our survivor-only data. Details in `quantconnect/README.md` (the run's
+headline number is invalid because of a VIAC price error).
+
+Implication for the ML results above: the weekly models lean mostly on
+reversal-type features (last month's and intraday returns), so their
+portfolio returns are probably inflated by the same bias. **Comparisons
+between models on the same data remain meaningful; absolute returns do not**
+until they are rechecked on bias-free data.
