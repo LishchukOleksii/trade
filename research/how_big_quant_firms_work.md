@@ -219,3 +219,38 @@ Web sources used: [Bloomberg on Medallion](https://www.bloombergquint.com/amp/bu
 [RCM on AQR managed futures](https://www.rcmalternatives.com/?p=4680),
 [Quantt firm comparison](https://www.quantt.co.uk/resources/citadel-jane-street-two-sigma-comparison),
 [QuantVPS firm overview](https://www.quantvps.com/blog/top-quant-trading-firms).
+
+---
+
+## 6. Tested on our data: do these risk controls help our momentum bot?
+
+`momentum_risk.py`, point-in-time S&P 500 members, 2013-01 → 2026-10, after
+costs, monthly rebalancing. Settings fixed before the first run (sector cap 3,
+volatility target 15%, 6-month lookback, no leverage); other settings shown
+afterwards as a robustness check, not tuning.
+
+| Variant | per year | vol | Sharpe | max drop | 2013–18 | 2019–26 |
+|---|---|---|---|---|---|---|
+| S&P 500 | +14.7% | 16.7% | 0.82 | −34% | +93% | +245% |
+| **Top-10 momentum (baseline)** | **+17.5%** | 30.6% | **0.63** | −41% | +73% | +440% |
+| + sector cap 3 | +15.3% | 27.9% | 0.60 | −42% | +95% | +268% |
+| + sector cap 2 / 4 | +15.1% / +16.8% | 26.5% / 28.7% | 0.61 / 0.63 | −41% / −40% | +107% / +90% | +239% / +353% |
+| + vol scaling 15% | +8.8% | 17.2% | 0.49 | −34% | +44% | +124% |
+| + vol scaling 20% / 25% | +11.6% / +13.9% | 21.9% / 24.5% | 0.54 / 0.59 | −41% / −41% | +61% / +72% | +184% / +250% |
+| + both (cap 3, vol 15%) | +8.2% | 17.5% | 0.45 | −39% | +58% | +88% |
+| Static 63% momentum + 37% cash | +12.5% | 19.2% | 0.63 | −27% | +47% | +246% |
+
+Findings:
+- **Volatility scaling hurt at every target.** It even lost to simply holding
+  a constant 63% in momentum (its average exposure) and the rest in cash. So
+  the *timing* itself did harm: it cut exposure after volatile periods, and in
+  this sample those were usually followed by rebounds (e.g. the 2020 recovery).
+  Barroso & Santa-Clara's result was for the long-short momentum factor, whose
+  crashes come mainly from the short side (beaten-down losers rebounding). A
+  long-only portfolio has no short side, so the mechanism largely does not apply.
+- **The sector cap traded return for consistency.** Sharpe was unchanged
+  (0.60–0.63). It helped in 2013–18 (cap 2: +107% vs +73%) but cost a lot in
+  2019–26, when the gains came from one sector (semiconductors).
+- **Conclusion:** neither control improved the strategy, so the live bot keeps
+  the plain top-10 rules. A professional tool is only useful if the problem it
+  solves exists in your version of the strategy.
