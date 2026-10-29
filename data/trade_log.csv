@@ -12,3 +12,7 @@ time,action,ticker,qty,note,executed
 2026-10-27T16:22:27,BUY,THRM_US_EQ,0.703,score 7.13 ~19.76 EUR @ $31.30,True
 2026-10-27T16:22:27,BUY,STC_US_EQ,0.501,score 4.92 ~19.76 EUR @ $43.97,True
 2026-10-28T13:41:02,BUY,NPB_US_EQ,13.595,score 8.78 ~196.74 EUR @ $16.12,True
+2026-10-27T22:52:00,BUY,GPI_US_EQ,0.763,"top-up to EUR 1,000 budget, ~174.32 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,CRBG_US_EQ,5.476,"top-up to EUR 1,000 budget, ~174.24 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,THRM_US_EQ,6.08,"top-up to EUR 1,000 budget, ~173.89 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,STC_US_EQ,4.367,"top-up to EUR 1,000 budget, ~174.03 EUR (filled at next open)",True

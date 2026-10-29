@@ -19,3 +19,13 @@ time,action,ticker,qty,note,executed
 2026-10-27T20:03:14,BUY,INTC_US_EQ,0.115,"momentum +160%, ~9.70 @ $93.47",True
 2026-10-27T20:03:14,BUY,LRCX_US_EQ,0.0449,"momentum +131%, ~9.70 @ $240.27",True
 2026-10-27T20:03:14,BUY,AMAT_US_EQ,0.0273,"momentum +125%, ~9.70 @ $395.19",True
+2026-10-27T22:52:00,BUY,MU_US_EQ,0.105,"top-up to EUR 1,000 budget, ~87.42 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,MRNA_US_EQ,0.4683,"top-up to EUR 1,000 budget, ~86.94 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,WDC_US_EQ,0.2617,"top-up to EUR 1,000 budget, ~87.56 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,STX_US_EQ,0.1564,"top-up to EUR 1,000 budget, ~88.00 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,DELL_US_EQ,0.1935,"top-up to EUR 1,000 budget, ~87.34 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,AMD_US_EQ,0.1734,"top-up to EUR 1,000 budget, ~87.29 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,TER_US_EQ,0.3213,"top-up to EUR 1,000 budget, ~87.94 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,INTC_US_EQ,1.04,"top-up to EUR 1,000 budget, ~87.34 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,LRCX_US_EQ,0.4047,"top-up to EUR 1,000 budget, ~87.31 EUR (filled at next open)",True
+2026-10-27T22:52:00,BUY,AMAT_US_EQ,0.2453,"top-up to EUR 1,000 budget, ~87.28 EUR (filled at next open)",True

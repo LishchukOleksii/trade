@@ -90,9 +90,11 @@ def run_once(execute: bool):
     """One pass: monthly bots in the first ~45 minutes after the open (both are
     idempotent, so the extra passes are harmless), insider bot every pass."""
     now = datetime.now(NY)
+    import portfolio
     if now.weekday() < 5 and now.time() >= CLOSE:
         import report
         safely("scoreboard", report.update)  # after the close: record today's values
+        safely("portfolio page", portfolio.write)
         return
     if now.weekday() >= 5 or not (OPEN <= now.time() < CLOSE):
         say(f"US market closed ({now:%a %H:%M} New York). Nothing to do.")
@@ -101,6 +103,8 @@ def run_once(execute: bool):
         safely("trend bot", lambda: trend_bot.run(execute))
         safely("momentum bot", lambda: momentum_bot.run(execute))
     safely("insider bot", lambda: live.run(execute))
+    time.sleep(1)  # positions endpoint allows 1 call / second
+    safely("portfolio page", portfolio.write)
 
 
 def main():

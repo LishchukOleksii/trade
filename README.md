@@ -33,6 +33,14 @@ there is no FX fee. Backtest (`quant.py`, 2006–2026): +12.6%/yr vs S&P 500
 +11.1%, worst drop −29% vs −55%, but behind Nasdaq buy & hold (+15.6%/yr).
 State lives in `data/trend_state.json`, orders in `data/trend_log.csv`.
 
+## Following the bots
+
+- `data/PORTFOLIO.md`: what each bot holds now (shares, invested, value,
+  profit/loss) and every trade it has made. Refreshed after every cloud run.
+- `data/PERFORMANCE.md`: daily scoreboard vs the S&P 500 and Nasdaq-100.
+- The Trading 212 app (Practice account) shows the same positions and orders,
+  but not which bot made them.
+
 ## Momentum bot (`momentum_bot.py`)
 
 A third bot with its own €100 (`MOMENTUM_BUDGET`). On the first run of each
