@@ -200,7 +200,8 @@ def stage_c(df):
         print(f"  {r.feature:16} {r.ic_drop:+.4f}")
 
 
-def stage_d(preds: pd.DataFrame):
+def stage_d(preds: pd.DataFrame, models=None, out_file="study_d_portfolios.csv"):
+    models = models or ["reversal", "ridge", "gbrt", "gbrt_tuned", "nn", "ensemble"]
     C, _, _ = mm.load()
     wk = pd.DatetimeIndex(sorted(preds["date"].unique()))
     days = C.index
@@ -225,14 +226,14 @@ def stage_d(preds: pd.DataFrame):
         s = stats(spy)
         rows.append({"entry": entry, "model": "S&P 500", "usd": s[0], "full": np.nan, "sharpe": s[1],
                      "dd": s[2], "h1": s[3], "h2": s[4]})
-        for m in ["reversal", "ridge", "gbrt", "gbrt_tuned", "nn", "ensemble"]:
+        for m in models:
             t = rb.trade(p, m, 20, "equal", pd.DataFrame())
             usd = stats(t["gross"] - rb.USD_COST * t["turnover"])
             rows.append({"entry": entry, "model": m, "usd": usd[0],
                          "full": stats(t["gross"] - COST * t["turnover"])[0], "sharpe": usd[1],
                          "dd": usd[2], "h1": usd[3], "h2": usd[4]})
     res = pd.DataFrame(rows)
-    res.to_csv(OUT / "study_d_portfolios.csv", index=False)
+    res.to_csv(OUT / out_file, index=False)
     print(f"  {'entry':6}{'model':12}{'USD cost':>9}{'full':>8}{'Sharpe':>8}{'max DD':>8}{'2015-20':>9}{'2021-26':>9}")
     for r in res.itertuples():
         print(f"  {r.entry:6}{r.model:12}{r.usd:+9.1%}{'' if pd.isna(r.full) else f'{r.full:+8.1%}':>8}"

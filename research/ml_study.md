@@ -124,3 +124,49 @@ is mean/std of weekly returns (no risk-free rate), so compare within the table.
   is where GPU compute (Aalto) would be justified.
 - **QuantConnect verification** of reversal and the tuned-tree portfolio on
   survivorship-free data.
+
+## E. Feature selection inside each training window (`ml_select.py`)
+
+Greedy forward selection over the 6 feature groups, on the last 104 training
+weeks only, then in-window tuning, then the test year. No test data used for
+any choice.
+
+**Groups chosen per year:**
+
+| Year | Chosen groups (added to the 13 base features) |
+|---|---|
+| 2015 | new price, industry |
+| 2016 | industry |
+| 2017 | new price |
+| 2018 | seasonality |
+| 2019 | insider |
+| 2020 | industry |
+| 2021 | industry, analyst |
+| 2022 | insider, industry |
+| 2023 | fundamental, insider |
+| 2024 | insider |
+| 2025 | fundamental |
+| 2026 | new price |
+
+| Model | Rank IC | t | 2015–20 | 2021–26 | Decile spread/yr |
+|---|---|---|---|---|---|
+| Reversal (rule) | +0.0201 | 2.7 | +0.018 | +0.022 | +9.8% |
+| Tuned trees, all 35 features | +0.0105 | 1.6 | +0.013 | +0.008 | +3.4% |
+| **Tuned trees, in-window selection** | **+0.0149** | **2.0** | **+0.016** | **+0.014** | **+5.0%** |
+
+| Portfolio (20 stocks, USD balance) | Monday open | Monday close |
+|---|---|---|
+| S&P 500, same days | +13.7% | +10.7% |
+| Tuned trees, all features | **+20.8%** (max drop −23%) | **+16.5%** (−22%) |
+| Tuned trees, selected features | +19.7% (−26%) | +14.1% (−25%) |
+
+Findings:
+- **Selection improved prediction quality** across the whole ranking (IC
+  +0.0105 → +0.0149, t = 2.0, better in both halves), confirming that fewer,
+  well-chosen inputs beat "use everything".
+- **It did not improve the portfolio**, which only uses the top 20 of ~480
+  stocks; a better overall ranking does not guarantee better top picks.
+- **The chosen groups changed almost every year.** No feature set is best
+  all the time; which information matters shifts with market conditions. A
+  model with fixed inputs should not be expected to stay optimal.
+- Simple reversal still had the strongest prediction quality.
