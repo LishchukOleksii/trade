@@ -254,3 +254,39 @@ Findings:
 - **Conclusion:** neither control improved the strategy, so the live bot keeps
   the plain top-10 rules. A professional tool is only useful if the problem it
   solves exists in your version of the strategy.
+
+---
+
+## 7. Machine learning on our data (2015–2026, walk-forward, after costs)
+
+Scripts: `ml_model.py`, `ml_features.py`, `ml_compare.py`, `ml_short.py`,
+`ml_short_costs.py`. S&P 500 members point-in-time; each year's model is
+trained only on earlier data. Settings fixed before running.
+
+**Monthly horizon (24 features: price/volume, analyst, insider, SEC fundamentals).**
+No model or feature set showed significant skill (best rank IC +0.014,
+t = 0.9, boosted trees with fundamentals), and none beat plain 12-month
+momentum (top 10: +16.6%/yr vs S&P 500 +14.0%).
+
+**Weekly horizon.** Short-term signals were stronger: one-month reversal had
+rank IC +0.020 (t = 2.7), the only significant signal in the project. With
+the model's own weekly turnover (50–70% of holdings), ~0.5% round-trip costs
+erased it. Two cost controls (a USD balance avoids the 0.15% FX fee; a buffer
+sells a stock only when it leaves the top K) recovered much of it:
+
+| Weekly, entry at the next day's close | sell if not in top | gross | full cost | USD balance | 2015–20 | 2021–26 |
+|---|---|---|---|---|---|---|
+| S&P 500, same days | | +10.7% | | | +105% | +63% |
+| Boosted trees | 50 | +16.9% | +5.3% | +12.1% | +77% | +119% |
+| Reversal (no learning) | 100 | +21.7% | +14.4% | +18.7% | +229% | +133% |
+| Momentum (no learning) | 100 | +15.0% | +14.2% | +14.7% | +105% | +148% |
+
+- Assuming entry at the same Friday close the signal is computed from
+  overstated the ML model by ~7 points a year (+19.3% → +12.1%); a one-day
+  delay is the realistic case.
+- Reversal beat the index in both halves even at full cost, but with a much
+  deeper worst drop (−42% vs −18% for the index on the same days).
+- **Caveat that matters most here:** stocks that crashed and were later
+  removed from the S&P 500 are missing from our data. A strategy that buys
+  recent losers is exactly the one this flatters most. Must be rechecked on
+  QuantConnect's survivorship-free data before it is believed.
