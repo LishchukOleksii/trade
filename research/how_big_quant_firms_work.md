@@ -344,3 +344,33 @@ Top 10, monthly, equal weight, after costs, S&P 500 point-in-time members,
 - **52-week-high and smooth momentum failed** in large US stocks over this period.
 - No variant beat the index's Sharpe ratio on this data; plain momentum keeps
   the highest return.
+
+---
+
+## 9. Adapting to market risk: regime switching (`momentum_regime.py`)
+
+Switch between aggressive (plain momentum) and defensive (residual + quality)
+momentum, or change the number of stocks, depending on market risk measured
+at each month end. Rules fixed before running; same engine and data as §8.
+
+| Variant | per year | Sharpe | max drop | 2013–18 | 2019–26 | 2022 |
+|---|---|---|---|---|---|---|
+| S&P 500 | +14.7% | 0.82 | −34% | +93% | +245% | −19% |
+| Plain momentum | +17.5% | 0.63 | −41% | +73% | +440% | +10% |
+| Residual + quality | +14.8% | 0.71 | −33% | +118% | +212% | −12% |
+| **Fixed 50/50 of both** | **+16.6%** | **0.70** | −36% | **+96%** | **+330%** | **−1%** |
+| Switch on volatility (above 3-year median → defensive) | +12.2% | 0.52 | −34% | +80% | +174% | −5% |
+| Switch on trend (below 200-day avg → defensive) | +15.0% | 0.58 | −37% | +81% | +282% | +1% |
+| 10 stocks when calm, 30 when volatile | +12.8% | 0.53 | −39% | +68% | +217% | +4% |
+
+- **Every switching rule did worse than the fixed mix,** and worse than both
+  static versions on the Sharpe ratio. Risk regimes are recognised late:
+  volatility is highest right after a fall, which is when aggressive momentum
+  recovers fastest. Switching then moves the portfolio at the wrong time
+  and adds trading costs.
+- **The fixed 50/50 mix is the most balanced version so far:** it beat the
+  index's return in both halves (the only momentum version that did), lost
+  only 1% in 2022, and kept most of plain momentum's return with lower
+  risk. Diversifying across two approaches worked; timing between them did not.
+- Same caveat: survivor-only data. The fixed mix is the candidate to verify
+  on QuantConnect.
