@@ -21,3 +21,4 @@ data/prepare*.log
 data/research*.log
 data/build_*.log
 data/analyst.log
+data/ml/
