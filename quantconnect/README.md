@@ -52,3 +52,35 @@ If you get an error, copy the message from the Console tab.
   because of 2019–2026; it badly lagged in 2013–2018 (+38% vs +93%).
 - Neither version beat SPY on Sharpe ratio. The 50/50 mix matched SPY's
   worst drop with ~2 points/yr more return.
+
+---
+
+# Weekly reversal (`reversal.py`)
+
+Rechecks the weekly reversal result from `ml_short_costs.py` on data that
+includes every stock that was in the S&P 500 at the time, including ones
+later removed after crashing. That bias matters most for a strategy that buys
+recent losers.
+
+## Steps
+
+1. Algorithm Lab → **Create New Algorithm** → **Python**.
+2. Replace `main.py` with the full contents of `quantconnect/reversal.py`.
+3. **Backtest**. Rename the run "reversal buffer 100".
+4. Change `BUFFER = 100` to `BUFFER = 50`, backtest again ("reversal buffer 50").
+5. Optional: `START_YEAR = 2008` with `BUFFER = 100` to include 2008.
+6. Download each result as JSON (as before) and send it.
+
+## What to compare
+
+| Run | Local (biased data, USD-balance costs, 2015–2026) | QuantConnect |
+|---|---|---|
+| Reversal, buffer 100 | +18.7%/yr; 2015–20 +229%, 2021–26 +133% | |
+| Reversal, buffer 50 | +17.4%/yr; 2015–20 +205%, 2021–26 +120% | |
+| S&P 500, Monday-to-Friday days only | +10.7%/yr | (QuantConnect's SPY line is the full-week index, about +13.5%/yr) |
+
+Differences to expect besides the bias: QuantConnect resets all 10 positions
+to equal weight each week (a little more trading), charges US per-share
+commissions, and holds positions over weekends. Its SPY line therefore covers
+the whole week, unlike the local Monday-to-Friday comparison. If the result
+falls close to SPY or below, the local edge was mostly survivorship bias.
