@@ -8,7 +8,7 @@ from Trading 212 (read-only); the trade history comes from the bots' own logs
 runner.py refreshes it after every cloud run.
 """
 import json
-from datetime import date, datetime
+from datetime import datetime, timezone
 
 import pandas as pd
 
@@ -76,7 +76,7 @@ def money(x) -> str:
 def write():
     positions = {p["instrument"]["ticker"]: p for p in Trading212().positions()}
     lines = ["# Bot portfolios (Trading 212 practice account)", "",
-             f"Updated {datetime.now():%Y-%m-%d %H:%M} UTC. Each bot manages €1,000. "
+             f"Updated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC. Each bot manages €1,000. "
              "Values are live from Trading 212; profit/loss is since each position was bought "
              "(including the 0.15% currency fee on US stocks).", ""]
 
