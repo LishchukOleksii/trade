@@ -80,7 +80,9 @@ def load() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series]:
     return C, V, pd.Series(sector)
 
 
-def build_dataset(C: pd.DataFrame, V: pd.DataFrame, sector: pd.Series) -> pd.DataFrame:
+def build_dataset(C: pd.DataFrame, V: pd.DataFrame, sector: pd.Series, extra: dict | None = None,
+                  period: str = "M") -> pd.DataFrame:
+    """period "M": decide at month ends, predict next month; "W": weekly (Fridays)."""
     stocks = [c for c in C.columns if c not in ("SPY", "SHY")]
     S, Vs = C[stocks], V[stocks]
     R = S.pct_change(fill_method=None)
@@ -102,7 +104,7 @@ def build_dataset(C: pd.DataFrame, V: pd.DataFrame, sector: pd.Series) -> pd.Dat
     feats["beta"] = cov.div(m.rolling(126).var(ddof=0), axis=0)
 
     days = S.index
-    month_ends = pd.Series(days, index=days).groupby(days.to_period("M")).max().values
+    month_ends = pd.Series(days, index=days).groupby(days.to_period(period)).max().values
     member = membership(S.index, stocks).loc[month_ends]
     Sm = S.loc[month_ends]
     fwd = Sm.shift(-1) / Sm - 1                      # next month's return
@@ -110,6 +112,9 @@ def build_dataset(C: pd.DataFrame, V: pd.DataFrame, sector: pd.Series) -> pd.Dat
     rows = []
     for name, f in feats.items():
         rows.append(f.loc[month_ends].where(member).stack(future_stack=True).rename(name))
+    for name, f in (extra or {}).items():
+        f = f.reindex(index=month_ends, columns=stocks)
+        rows.append(f.where(member).stack(future_stack=True).rename(name))
     df = pd.concat(rows, axis=1)
     df["fwd_ret"] = fwd.where(member).stack(future_stack=True)
     df.index.names = ["date", "ticker"]
@@ -124,6 +129,8 @@ def build_dataset(C: pd.DataFrame, V: pd.DataFrame, sector: pd.Series) -> pd.Dat
     g = df.groupby("date")
     for f in STOCK_FEATURES:
         df[f] = g[f].rank(pct=True) - 0.5
+    for f in (extra or {}):
+        df[f] = (g[f].rank(pct=True) - 0.5).fillna(0.0)   # missing = middle of the pack
     df["target"] = g["fwd_ret"].rank(pct=True) - 0.5
     return df.reset_index(drop=True)
 
@@ -133,15 +140,15 @@ def models():
         "ridge": lambda: Ridge(alpha=1.0),
         "gbrt": lambda: HistGradientBoostingRegressor(
             max_iter=300, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=200,
-            l2_regularization=1.0, categorical_features=[len(STOCK_FEATURES + MARKET_FEATURES)],
+            l2_regularization=1.0,
             random_state=0),
         "nn": lambda: [MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1e-3, learning_rate_init=1e-3,
                                     max_iter=200, early_stopping=True, random_state=s) for s in range(3)],
     }
 
 
-def walk_forward(df: pd.DataFrame) -> pd.DataFrame:
-    X_all = STOCK_FEATURES + MARKET_FEATURES
+def walk_forward(df: pd.DataFrame, X_all: list[str] | None = None, verbose: bool = True) -> pd.DataFrame:
+    X_all = X_all or STOCK_FEATURES + MARKET_FEATURES
     preds = df[["date", "ticker", "fwd_ret"]].copy()
     preds["momentum"] = df["mom_12m"]
     for name in models():
@@ -151,14 +158,15 @@ def walk_forward(df: pd.DataFrame) -> pd.DataFrame:
         test = df["date"].dt.year == year
         first_test = df.loc[test, "date"].min()
         train = (df["date"] < first_test) & df["target"].notna()
-        # Only rows whose next-month return was already known at the first test date.
-        train &= df["date"] < first_test - pd.offsets.MonthEnd(0)
+        # (the row just before first_test has a target that is known by first_test's close)
         Xtr, ytr = df.loc[train, X_all], df.loc[train, "target"]
-        print(f"  {year}: train {train.sum():6d} rows (to {df.loc[train, 'date'].max():%Y-%m}), "
-              f"test {test.sum():5d} rows")
+        if verbose:
+            print(f"  {year}: train {train.sum():6d} rows (to {df.loc[train, 'date'].max():%Y-%m}), "
+                  f"test {test.sum():5d} rows")
         for name, make in models().items():
             if name == "gbrt":
-                mdl = make().fit(df.loc[train, X_all + ["sector"]], ytr)
+                mdl = make().set_params(categorical_features=[len(X_all)])  # sector is last
+                mdl.fit(df.loc[train, X_all + ["sector"]], ytr)
                 preds.loc[test, name] = mdl.predict(df.loc[test, X_all + ["sector"]])
             elif name == "nn":
                 nets = [n.fit(Xtr, ytr) for n in make()]
