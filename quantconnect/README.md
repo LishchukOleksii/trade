@@ -104,3 +104,34 @@ portfolio jump +705% on 2024-09-20 and +71% on 2025-07-09 while it held VIAC.
 a year for this strategy (vs ~3 for momentum): buying recent losers often
 means buying companies that keep falling and are later removed from the index,
 which survivor-only data never contains.
+
+---
+
+# Momentum 50/50 mix (`momentum_mix.py`)
+
+Rechecks the best momentum result (fixed 50/50 of plain and residual +
+quality momentum, `momentum_regime.py`) on survivorship-free data.
+
+## Steps
+
+1. Algorithm Lab → **Create New Algorithm** → **Python**.
+2. Replace `main.py` with `quantconnect/momentum_mix.py`.
+3. **Backtest** with `PLAIN_WEIGHT = 0.5`; rename the run "mix 50/50".
+4. Run again with `PLAIN_WEIGHT = 0.0` ("resid+quality") and with
+   `PLAIN_WEIGHT = 1.0` ("plain"), so all three use the same data and engine.
+5. Download each result as JSON and send it.
+
+The first run may take longer: the algorithm reads fundamentals for all US
+stocks every day to keep the quality scores current.
+
+## What to compare (2013 → latest)
+
+| Run | Local (survivor-only) | QuantConnect |
+|---|---|---|
+| Plain momentum | +17.5%/yr, Sharpe 0.63, max drop −41% | (earlier run: +16.8%/yr, −45%) |
+| Residual + quality | +14.8%/yr, Sharpe 0.71, −33% | |
+| 50/50 mix | +16.6%/yr, Sharpe 0.70, −36% | |
+| S&P 500 | +14.7%/yr | (benchmark line, about +14.5%/yr) |
+
+What matters most: does the mix still beat the S&P 500 in both 2013–18 and
+2019–26, and does residual + quality still cut the worst drop?
