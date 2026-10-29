@@ -318,3 +318,29 @@ Settings fixed before running. Weekly, sell when a stock leaves the top 100,
   about level with the index at open entry. A USD balance is essential.
 - Still unverified: survivorship bias (QuantConnect run pending) and the
   number of variants tried, which a deflated Sharpe ratio must account for.
+
+---
+
+## 8. Momentum improvements from the literature (`momentum_plus.py`)
+
+Top 10, monthly, equal weight, after costs, S&P 500 point-in-time members,
+2013-01 → 2026-10 (survivor-only data). Settings fixed before running.
+
+| Variant | per year | vol | Sharpe | max drop | 2013–18 | 2019–26 | 2022 |
+|---|---|---|---|---|---|---|---|
+| S&P 500 | +14.7% | 16.7% | 0.82 | −34% | +93% | +245% | −19% |
+| Plain momentum | +17.5% | 30.6% | 0.63 | −41% | +73% | +440% | +10% |
+| Residual momentum (Blitz et al. 2011) | +15.8% | 23.1% | 0.69 | −39% | +81% | +324% | +1% |
+| Residual + quality (gross profitability) | +14.8% | 20.5% | 0.71 | −33% | +118% | +212% | −12% |
+| Momentum + quality | +15.1% | 24.2% | 0.64 | −35% | +123% | +214% | −9% |
+| 52-week high (George & Hwang 2004) | +4.4% | 16.2% | 0.26 | −25% | +28% | +44% | −7% |
+| Smooth momentum (Da et al. 2014) | +8.1% | 24.0% | 0.39 | −40% | +54% | +93% | −6% |
+
+- **Residual momentum and adding quality made momentum steadier, not
+  stronger:** volatility fell from 31% to 21–24%, the worst drop shrank to
+  −33% (same as the index), the Sharpe ratio rose (0.63 → 0.71), and the
+  weak 2013–18 period became a clear win over the index (+118% vs +93%).
+  The price: much less of the 2019–26 chip boom, so lower total return.
+- **52-week-high and smooth momentum failed** in large US stocks over this period.
+- No variant beat the index's Sharpe ratio on this data; plain momentum keeps
+  the highest return.
