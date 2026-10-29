@@ -290,3 +290,31 @@ sells a stock only when it leaves the top K) recovered much of it:
   removed from the S&P 500 are missing from our data. A strategy that buys
   recent losers is exactly the one this flatters most. Must be rechecked on
   QuantConnect's survivorship-free data before it is believed.
+
+### 7.1 Robustness: weights, portfolio size, entry time (`ml_robust.py`)
+
+Settings fixed before running. Weekly, sell when a stock leaves the top 100,
+2015–2026, USD-balance costs (0.10% per trade); the S&P 500 over the same days.
+
+| Entry | Strategy | 10 stocks | 20 stocks | 30 stocks | S&P 500 |
+|---|---|---|---|---|---|
+| Monday open | Reversal, equal weight | +19.0% (Sharpe 0.68, DD −49%) | +17.9% (0.71, −40%) | +17.8% (0.74, −37%) | +13.7% (0.81, −20%) |
+| Monday close | Reversal, equal weight | +18.7% (0.72, −42%) | +18.1% (0.76, −36%) | +17.4% (0.77, −33%) | +10.7% (0.65, −18%) |
+| Monday open | Boosted trees, equal weight | +17.8% (0.69, −23%) | +16.3% (0.67, −23%) | +15.2% (0.66, −25%) | +13.7% |
+| Monday close | Boosted trees, equal weight | +12.4% (0.53, −26%) | +11.5% (0.52, −25%) | +10.8% (0.51, −23%) | +10.7% |
+
+- **Weighting:** inverse-volatility weights cut the worst drop by 2–4 points
+  but lowered returns by 1–2 points and never raised the Sharpe ratio;
+  score weighting added nothing consistent. Equal weights were best or tied
+  in every case (consistent with DeMiguel, Garlappi & Uppal, 2009).
+- **Reversal was robust:** it beat the index over the same days in all 18
+  equal/inverse-vol/score × size × entry combinations, in both 2015–20 and
+  2021–26. More stocks meant a smaller worst drop and a higher Sharpe; at
+  Monday-close entry, 20–30 stocks beat the index's Sharpe (0.76–0.77 vs 0.65).
+- **The boosted-tree model needs fast entry:** clearly ahead of the index
+  when buying at Monday's open (+15–18% vs +13.7%), but level with it when
+  buying at the close. Its short-term signal fades within a day.
+- **Costs decide it:** with the 0.15% FX fee on every trade, reversal is only
+  about level with the index at open entry. A USD balance is essential.
+- Still unverified: survivorship bias (QuantConnect run pending) and the
+  number of variants tried, which a deflated Sharpe ratio must account for.
