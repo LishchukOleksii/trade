@@ -743,3 +743,55 @@ ticker                           company  score  insiders  cluster  value_usd   
     WS           Worthington Steel, Inc.   4.15         1        1    31492.0                               Ganem George John III
 
 All position slots are full.
+[2026-10-29 13:45:45] --- trend bot ---
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  quotes.sort_index(inplace=True)
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:585: Pandas4Warning: The inplace keyword in DataFrame.set_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  dividends.set_index("date", inplace=True)
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:587: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  dividends.sort_index(inplace=True)
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:514: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.rename(columns={
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/multi.py:220: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data.rename(columns=ctx.isins, inplace=True)
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/multi.py:224: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  data.sort_index(level=0, axis=1, inplace=True)
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-10-29 ==
+Signal: QQQ closed 739.77 on 2026-09-30, 200-day average 665.87 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.6339 units, worth 962.51; bot cash 30.36
+Already positioned for this month. Nothing to do.
+[2026-10-29 13:45:46] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-10-29 ==
+Holding 10 stocks worth 996.99, bot cash 28.58
+Already rebalanced this month. Nothing to do.
+[2026-10-29 13:45:48] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-10-29 ==
+  hold GPI_US_EQ    -6.0%, day 2/30
+  hold CRBG_US_EQ   +0.8%, day 2/30
+  hold THRM_US_EQ   +3.0%, day 2/30
+  hold STC_US_EQ    +2.8%, day 2/30
+  hold NPB_US_EQ    +2.9%, day 1/30
+
+20 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster  value_usd                                                 who
+   NPB        Northpointe Bancshares Inc   8.78         3        3  1771952.0 Boer Carrie L, Long Joseph B, Williams Charles Alan
+  THRM                      Gentherm Inc   7.13         2        2   662600.0         Mascarenas Paul Anthony, Presley William T.
+   ACN                     Accenture Plc   6.66         2        2  3200889.0                 Price Paula A, Sweet Julie Spellman
+   TFC             Truist Financial Corp   6.53         1        1  1209050.0                                    Lyons Michael P.
+   STC Stewart Information Services Corp   6.46         2        5   177260.0             Eppinger Frederick H, Matz Deborah Jane
+  TTMI              Ttm Technologies Inc   6.38         2        2  1342811.0                               Ali Wajid, Roks Edwin
+   MSM      Msc Industrial Direct Co Inc   5.06         1        2 28984170.0                                   Jacobson Mitchell
+   HXL                  Hexcel Corp /De/   4.48         1        1   242010.0                                     Keating Neal J.
+   LRN                      Stride, Inc.   4.18         1        1 12178122.0                                    Haggart Dylan G.
+  LYCA          Lycia Therapeutics, Inc.   4.16         1        1 37653863.0       Venrock Healthcare Capital Partners Iii, L.P.
+
+All position slots are full.
