@@ -1,29 +1,29 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-10-30 21:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-10-30 22:36 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €988.01 | €28.58 | **€933.28** | -83.31 € (-8.4%) |
+| Momentum bot | 10 | €988.01 | €28.58 | **€934.57** | -82.02 € (-8.3%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€959.28** | -46.98 € (-4.8%) |
-| Insider bot | 5 | €983.08 | €16.92 | **€978.80** | -21.20 € (-2.2%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€974.30** | -25.70 € (-2.6%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €103.28 | +7.16 € (+7.4%) | 2026-10-27 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €99.57 | -1.45 € (-1.4%) | 2026-10-27 |
-| **LRCX** | Lam Research | 0.4496 | €99.13 | €96.41 | -2.72 € (-2.7%) | 2026-10-27 |
-| **AMAT** | Applied Materials | 0.2726 | €98.57 | €95.41 | -3.16 € (-3.2%) | 2026-10-27 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €94.87 | -5.54 € (-5.5%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €92.25 | -8.10 € (-8.1%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €87.20 | -11.74 € (-11.9%) | 2026-10-27 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €87.10 | -10.48 € (-10.7%) | 2026-10-27 |
-| **DELL** | Dell Technologies | 0.2149 | €97.36 | €81.44 | -15.92 € (-16.4%) | 2026-10-27 |
-| **INTC** | Intel | 1.155 | €98.53 | €67.17 | -31.36 € (-31.8%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €103.34 | +7.22 € (+7.5%) | 2026-10-27 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €99.56 | -1.46 € (-1.4%) | 2026-10-27 |
+| **LRCX** | Lam Research | 0.4496 | €99.13 | €96.47 | -2.66 € (-2.7%) | 2026-10-27 |
+| **AMAT** | Applied Materials | 0.2726 | €98.57 | €95.49 | -3.08 € (-3.1%) | 2026-10-27 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €95.08 | -5.33 € (-5.3%) | 2026-10-27 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €92.52 | -7.83 € (-7.8%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €87.65 | -11.29 € (-11.4%) | 2026-10-27 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €87.21 | -10.37 € (-10.6%) | 2026-10-27 |
+| **DELL** | Dell Technologies | 0.2149 | €97.36 | €81.60 | -15.76 € (-16.2%) | 2026-10-27 |
+| **INTC** | Intel | 1.155 | €98.53 | €67.07 | -31.46 € (-31.9%) | 2026-10-27 |
 | *cash* | | | | €28.58 | | |
 
 ## Trend bot
@@ -37,11 +37,11 @@ Updated 2026-10-30 21:45 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €197.72 | -6.11 € (-3.0%) | 2026-10-27 |
+| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €197.29 | -6.54 € (-3.2%) | 2026-10-27 |
 | **STC** | Stewart Information Services | 4.868 | €192.68 | €193.96 | +1.28 € (+0.7%) | 2026-10-27 |
 | **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €192.20 | -4.83 € (-2.5%) | 2026-10-28 |
 | **CRBG** | Corebridge Financial | 6.097 | €195.01 | €190.03 | -4.98 € (-2.6%) | 2026-10-27 |
-| **THRM** | Gentherm | 6.783 | €194.53 | €187.97 | -6.56 € (-3.4%) | 2026-10-27 |
+| **THRM** | Gentherm | 6.783 | €194.53 | €183.90 | -10.63 € (-5.5%) | 2026-10-27 |
 | *cash* | | | | €16.92 | | |
 
 ## Trade history (newest first)
