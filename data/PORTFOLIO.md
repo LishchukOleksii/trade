@@ -1,47 +1,47 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-10-30 14:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-10-30 15:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €988.01 | €28.58 | **€948.87** | -67.72 € (-6.9%) |
-| Trend bot | 1 | €975.90 | €30.36 | **€965.62** | -40.64 € (-4.2%) |
-| Insider bot | 5 | €983.08 | €16.92 | **€991.70** | -8.30 € (-0.8%) |
+| Momentum bot | 10 | €988.01 | €28.58 | **€944.32** | -72.27 € (-7.3%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€964.73** | -41.53 € (-4.3%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€988.35** | -11.65 € (-1.2%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €104.27 | +8.15 € (+8.5%) | 2026-10-27 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €101.78 | +0.76 € (+0.8%) | 2026-10-27 |
-| **LRCX** | Lam Research | 0.4496 | €99.13 | €97.62 | -1.51 € (-1.5%) | 2026-10-27 |
-| **AMAT** | Applied Materials | 0.2726 | €98.57 | €96.94 | -1.63 € (-1.7%) | 2026-10-27 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €96.18 | -4.23 € (-4.2%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €93.74 | -6.61 € (-6.6%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €89.47 | -9.47 € (-9.6%) | 2026-10-27 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €87.53 | -10.05 € (-10.3%) | 2026-10-27 |
-| **DELL** | Dell Technologies | 0.2149 | €97.36 | €83.56 | -13.80 € (-14.2%) | 2026-10-27 |
-| **INTC** | Intel | 1.155 | €98.53 | €69.20 | -29.33 € (-29.8%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €104.66 | +8.54 € (+8.9%) | 2026-10-27 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €101.84 | +0.82 € (+0.8%) | 2026-10-27 |
+| **LRCX** | Lam Research | 0.4496 | €99.13 | €96.61 | -2.52 € (-2.5%) | 2026-10-27 |
+| **AMAT** | Applied Materials | 0.2726 | €98.57 | €96.24 | -2.33 € (-2.4%) | 2026-10-27 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €96.07 | -4.34 € (-4.3%) | 2026-10-27 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €93.23 | -7.12 € (-7.1%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €88.70 | -10.24 € (-10.3%) | 2026-10-27 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €86.87 | -10.71 € (-11.0%) | 2026-10-27 |
+| **DELL** | Dell Technologies | 0.2149 | €97.36 | €83.37 | -13.99 € (-14.4%) | 2026-10-27 |
+| **INTC** | Intel | 1.155 | €98.53 | €68.15 | -30.38 € (-30.8%) | 2026-10-27 |
 | *cash* | | | | €28.58 | | |
 
 ## Trend bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **SXRV** | iShares NASDAQ 100 (Acc) | 0.6339 | €975.90 | €935.26 | -40.64 € (-4.2%) | 2026-10-27 |
+| **SXRV** | iShares NASDAQ 100 (Acc) | 0.6339 | €975.90 | €934.37 | -41.53 € (-4.3%) | 2026-10-27 |
 | *cash* | | | | €30.36 | | |
 
 ## Insider bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €198.47 | -5.36 € (-2.6%) | 2026-10-27 |
-| **STC** | Stewart Information Services | 4.868 | €192.68 | €197.82 | +5.14 € (+2.7%) | 2026-10-27 |
-| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €196.95 | -0.08 € (-0.0%) | 2026-10-28 |
-| **THRM** | Gentherm | 6.783 | €194.53 | €191.72 | -2.81 € (-1.4%) | 2026-10-27 |
-| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €189.82 | -5.19 € (-2.7%) | 2026-10-27 |
+| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €198.00 | -5.83 € (-2.9%) | 2026-10-27 |
+| **STC** | Stewart Information Services | 4.868 | €192.68 | €197.79 | +5.11 € (+2.7%) | 2026-10-27 |
+| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €194.97 | -2.06 € (-1.0%) | 2026-10-28 |
+| **THRM** | Gentherm | 6.783 | €194.53 | €191.09 | -3.44 € (-1.8%) | 2026-10-27 |
+| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €189.58 | -5.43 € (-2.8%) | 2026-10-27 |
 | *cash* | | | | €16.92 | | |
 
 ## Trade history (newest first)
