@@ -2986,3 +2986,62 @@ Updated 2026-10-30 18:15 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€959.28** | -46.98 € (-4.8%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€978.82** | -21.18 € (-2.2%) |
 
+[2026-10-30 18:27:33] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-10-30 ==
+  hold GPI_US_EQ    -3.4%, day 3/30
+  hold CRBG_US_EQ   -3.6%, day 3/30
+  hold THRM_US_EQ   -4.1%, day 3/30
+  hold STC_US_EQ    +2.0%, day 3/30
+  hold NPB_US_EQ    -1.9%, day 2/30
+[2026-10-30 18:28:09] insider bot failed:
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/pandas/compat/_optional.py", line 158, in import_optional_dependency
+    module = importlib.import_module(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'html5lib'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/test/test/runner.py", line 42, in safely
+    fn()
+  File "/home/runner/work/test/test/runner.py", line 105, in <lambda>
+    safely("insider bot", lambda: live.run(execute))
+                                  ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/test/test/live.py", line 105, in run
+    insider = fetch_openinsider(days_back=config.MAX_SIGNAL_AGE_DAYS + 14)  # extra days for clusters
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/test/test/data_sources.py", line 67, in fetch_openinsider
+    tables = pd.read_html(io.StringIO(r.text), attrs={"class": "tinytable"})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/pandas/io/html.py", line 1234, in read_html
+    return _parse(
+           ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/pandas/io/html.py", line 966, in _parse
+    parser = _parser_dispatch(flav)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/pandas/io/html.py", line 910, in _parser_dispatch
+    import_optional_dependency("html5lib")
+  File "/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/pandas/compat/_optional.py", line 161, in import_optional_dependency
+    raise ImportError(msg) from err
+ImportError: `Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.
+
+[2026-10-30 18:28:10] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-10-30 18:28 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €988.01 | €28.58 | **€918.80** | -97.79 € (-9.9%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€959.28** | -46.98 € (-4.8%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€975.12** | -24.88 € (-2.5%) |
+
