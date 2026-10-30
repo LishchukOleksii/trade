@@ -1,29 +1,29 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-10-30 16:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-10-30 17:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €988.01 | €28.58 | **€932.42** | -84.17 € (-8.5%) |
+| Momentum bot | 10 | €988.01 | €28.58 | **€926.84** | -89.75 € (-9.1%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€959.28** | -46.98 € (-4.8%) |
-| Insider bot | 5 | €983.08 | €16.92 | **€981.37** | -18.63 € (-1.9%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€980.85** | -19.15 € (-1.9%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €104.00 | +7.88 € (+8.2%) | 2026-10-27 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €99.52 | -1.50 € (-1.5%) | 2026-10-27 |
-| **LRCX** | Lam Research | 0.4496 | €99.13 | €95.86 | -3.27 € (-3.3%) | 2026-10-27 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €95.40 | -5.01 € (-5.0%) | 2026-10-27 |
-| **AMAT** | Applied Materials | 0.2726 | €98.57 | €95.34 | -3.23 € (-3.3%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €92.32 | -8.03 € (-8.0%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €87.11 | -11.83 € (-12.0%) | 2026-10-27 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €85.77 | -11.81 € (-12.1%) | 2026-10-27 |
-| **DELL** | Dell Technologies | 0.2149 | €97.36 | €81.36 | -16.00 € (-16.4%) | 2026-10-27 |
-| **INTC** | Intel | 1.155 | €98.53 | €67.16 | -31.37 € (-31.8%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €103.81 | +7.69 € (+8.0%) | 2026-10-27 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €98.26 | -2.76 € (-2.7%) | 2026-10-27 |
+| **LRCX** | Lam Research | 0.4496 | €99.13 | €95.52 | -3.61 € (-3.6%) | 2026-10-27 |
+| **AMAT** | Applied Materials | 0.2726 | €98.57 | €94.90 | -3.67 € (-3.7%) | 2026-10-27 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €94.64 | -5.77 € (-5.7%) | 2026-10-27 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €91.84 | -8.51 € (-8.5%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €86.48 | -12.46 € (-12.6%) | 2026-10-27 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €85.47 | -12.11 € (-12.4%) | 2026-10-27 |
+| **DELL** | Dell Technologies | 0.2149 | €97.36 | €80.41 | -16.95 € (-17.4%) | 2026-10-27 |
+| **INTC** | Intel | 1.155 | €98.53 | €66.93 | -31.60 € (-32.1%) | 2026-10-27 |
 | *cash* | | | | €28.58 | | |
 
 ## Trend bot
@@ -37,11 +37,11 @@ Updated 2026-10-30 16:45 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **STC** | Stewart Information Services | 4.868 | €192.68 | €197.93 | +5.25 € (+2.7%) | 2026-10-27 |
-| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €195.14 | -1.89 € (-1.0%) | 2026-10-28 |
-| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €195.00 | -8.83 € (-4.3%) | 2026-10-27 |
-| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €189.19 | -5.82 € (-3.0%) | 2026-10-27 |
-| **THRM** | Gentherm | 6.783 | €194.53 | €187.19 | -7.34 € (-3.8%) | 2026-10-27 |
+| **STC** | Stewart Information Services | 4.868 | €192.68 | €198.09 | +5.41 € (+2.8%) | 2026-10-27 |
+| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €195.11 | -8.72 € (-4.3%) | 2026-10-27 |
+| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €194.97 | -2.06 € (-1.0%) | 2026-10-28 |
+| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €188.81 | -6.20 € (-3.2%) | 2026-10-27 |
+| **THRM** | Gentherm | 6.783 | €194.53 | €186.95 | -7.58 € (-3.9%) | 2026-10-27 |
 | *cash* | | | | €16.92 | | |
 
 ## Trade history (newest first)
