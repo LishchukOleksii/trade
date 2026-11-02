@@ -1,29 +1,29 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-02 18:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-02 19:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€899.81** | -111.24 € (-11.4%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€894.73** | -116.32 € (-12.0%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€959.15** | -47.11 € (-4.8%) |
-| Insider bot | 5 | €983.08 | €16.92 | **€995.32** | -4.68 € (-0.5%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€995.16** | -4.84 € (-0.5%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €105.18 | +9.06 € (+9.4%) | 2026-10-27 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €92.52 | -8.50 € (-8.4%) | 2026-10-27 |
-| **VLO** | Valero Energy | 0.2623 | €90.64 | €90.96 | +0.32 € (+0.4%) | 2026-11-02 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €89.33 | -11.08 € (-11.0%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €88.02 | -12.33 € (-12.3%) | 2026-10-27 |
-| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €87.44 | -3.19 € (-3.5%) | 2026-11-02 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €83.26 | -14.32 € (-14.7%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €82.49 | -16.45 € (-16.6%) | 2026-10-27 |
-| **DELL** | Dell Technologies | 0.2149 | €97.36 | €77.70 | -19.66 € (-20.2%) | 2026-10-27 |
-| **INTC** | Intel | 1.155 | €98.53 | €63.44 | -35.09 € (-35.6%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €104.66 | +8.54 € (+8.9%) | 2026-10-27 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €92.05 | -8.97 € (-8.9%) | 2026-10-27 |
+| **VLO** | Valero Energy | 0.2623 | €90.64 | €90.49 | -0.15 € (-0.2%) | 2026-11-02 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €88.68 | -11.73 € (-11.7%) | 2026-10-27 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €87.56 | -12.79 € (-12.7%) | 2026-10-27 |
+| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €86.81 | -3.82 € (-4.2%) | 2026-11-02 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €82.74 | -14.84 € (-15.2%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €82.06 | -16.88 € (-17.1%) | 2026-10-27 |
+| **DELL** | Dell Technologies | 0.2149 | €97.36 | €77.16 | -20.20 € (-20.7%) | 2026-10-27 |
+| **INTC** | Intel | 1.155 | €98.53 | €63.05 | -35.48 € (-36.0%) | 2026-10-27 |
 | *cash* | | | | €39.47 | | |
 
 ## Trend bot
@@ -37,11 +37,11 @@ Updated 2026-11-02 18:45 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €203.40 | -0.43 € (-0.2%) | 2026-10-27 |
-| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €196.36 | -0.67 € (-0.3%) | 2026-10-28 |
-| **STC** | Stewart Information Services | 4.868 | €192.68 | €194.59 | +1.91 € (+1.0%) | 2026-10-27 |
-| **THRM** | Gentherm | 6.783 | €194.53 | €192.73 | -1.80 € (-0.9%) | 2026-10-27 |
-| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €191.32 | -3.69 € (-1.9%) | 2026-10-27 |
+| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €203.36 | -0.47 € (-0.2%) | 2026-10-27 |
+| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €196.35 | -0.68 € (-0.3%) | 2026-10-28 |
+| **STC** | Stewart Information Services | 4.868 | €192.68 | €194.61 | +1.93 € (+1.0%) | 2026-10-27 |
+| **THRM** | Gentherm | 6.783 | €194.53 | €192.72 | -1.81 € (-0.9%) | 2026-10-27 |
+| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €191.20 | -3.81 € (-2.0%) | 2026-10-27 |
 | *cash* | | | | €16.92 | | |
 
 ## Trade history (newest first)
