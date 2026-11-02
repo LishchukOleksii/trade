@@ -40,17 +40,17 @@
       "qty": 1.155,
       "entered": "2026-10-27"
     },
-    "LRCX_US_EQ": {
-      "symbol": "LRCX",
-      "qty": 0.4496,
-      "entered": "2026-10-27"
+    "HPE_US_EQ": {
+      "symbol": "HPE",
+      "qty": 1.856,
+      "entered": "2026-11-02"
     },
-    "AMAT_US_EQ": {
-      "symbol": "AMAT",
-      "qty": 0.2726,
-      "entered": "2026-10-27"
+    "VLO_US_EQ": {
+      "symbol": "VLO",
+      "qty": 0.2623,
+      "entered": "2026-11-02"
     }
   },
-  "cash": 28.58,
-  "decided_month": "2026-10"
+  "cash": 39.47,
+  "decided_month": "2026-11"
 }

@@ -29,3 +29,7 @@ time,action,ticker,qty,note,executed
 2026-10-27T22:52:00,BUY,INTC_US_EQ,1.04,"top-up to EUR 1,000 budget, ~87.34 EUR (filled at next open)",True
 2026-10-27T22:52:00,BUY,LRCX_US_EQ,0.4047,"top-up to EUR 1,000 budget, ~87.31 EUR (filled at next open)",True
 2026-10-27T22:52:00,BUY,AMAT_US_EQ,0.2453,"top-up to EUR 1,000 budget, ~87.28 EUR (filled at next open)",True
+2026-11-02T14:33:43,SELL,LRCX_US_EQ,-0.4496,"left top 10, ~96.54",True
+2026-11-02T14:33:43,SELL,AMAT_US_EQ,-0.2726,"left top 10, ~95.31",True
+2026-11-02T14:33:49,BUY,HPE_US_EQ,1.856,"momentum +171%, ~90.48 @ $54.69",True
+2026-11-02T14:33:50,BUY,VLO_US_EQ,0.2623,"momentum +144%, ~90.48 @ $387.00",True
