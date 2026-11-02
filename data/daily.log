@@ -11362,3 +11362,33 @@ Updated 2026-11-02 16:46 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€959.15** | -47.11 € (-4.8%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€1,006.44** | +6.44 € (+0.7%) |
 
+[2026-11-02 17:01:16] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-02 ==
+  hold GPI_US_EQ    +0.2%, day 6/30
+  hold CRBG_US_EQ   -0.6%, day 6/30
+  hold THRM_US_EQ   +1.0%, day 6/30
+  hold STC_US_EQ    +2.1%, day 6/30
+  hold NPB_US_EQ    +1.2%, day 5/30
+
+5 fresh signals with score >= 3.0
+ticker                        company  score  insiders  cluster  value_usd                      who
+  RAPP     Rapport Therapeutics, Inc.   8.02         1        7 20359080.0              Healy James
+  LSTR            Landstar System Inc   4.62         1        1   714619.0          Lonegro Frank A
+   BFH Bread Financial Holdings, Inc.   4.04         1        1   123490.0          Fawcett John J.
+  OCFC      Oceanfirst Financial Corp   3.86         1        2   178277.0          Katsoulis Nicos
+  CRBG     Corebridge Financial, Inc.   3.30         1        1  8671495.0 Nippon Life Insurance Co
+
+All position slots are full.
+[2026-11-02 17:01:27] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-02 17:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€912.57** | -98.48 € (-10.1%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€959.15** | -47.11 € (-4.8%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€1,001.13** | +1.13 € (+0.1%) |
+
