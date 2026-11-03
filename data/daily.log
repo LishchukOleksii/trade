@@ -13068,3 +13068,36 @@ Updated 2026-11-03 20:01 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€947.36** | -58.90 € (-6.0%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€986.79** | -13.21 € (-1.3%) |
 
+[2026-11-03 20:15:50] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-03 ==
+  hold GPI_US_EQ    -0.6%, day 7/30
+  hold CRBG_US_EQ   +0.9%, day 7/30
+  hold THRM_US_EQ   -4.8%, day 7/30
+  hold STC_US_EQ    +1.6%, day 7/30
+  hold NPB_US_EQ    -2.1%, day 6/30
+
+8 fresh signals with score >= 3.0
+ticker                    company  score  insiders  cluster  value_usd                                                                who
+  ASPE   Aspen Neuroscience, Inc.   6.30         2        2 37999995.0         Arch Venture Fund X, L.P., Arch Venture Partners Xiv, L.P.
+  BBTX Bambusa Therapeutics, Inc.   5.08         2        2 12000000.0                     Jeggle Helmut Wolfgang, Salvia Investment Gmbh
+  LSTR        Landstar System Inc   4.62         1        1   714619.0                                                    Lonegro Frank A
+   ROL                Rollins Inc   4.32         2        2 99913330.0 Lor Inc, R. Randall Rollins Voting Trust U/A Dated August 25, 1994
+  OCFC  Oceanfirst Financial Corp   3.86         1        2   178277.0                                                    Katsoulis Nicos
+   CAT            Caterpillar Inc   3.57         1        1   620390.0                                                    Fish James C Jr
+  ENPH       Enphase Energy, Inc.   3.56         1        1   267514.0                                       Kothandaraman Badrinarayanan
+  CRBG Corebridge Financial, Inc.   3.30         1        1  8750953.0                                           Nippon Life Insurance Co
+
+All position slots are full.
+[2026-11-03 20:15:52] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-03 20:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€903.87** | -107.18 € (-11.0%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€947.36** | -58.90 € (-6.0%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€985.24** | -14.76 € (-1.5%) |
+
