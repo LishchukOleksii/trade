@@ -13534,3 +13534,38 @@ Updated 2026-11-04 15:31 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€960.10** | -46.16 € (-4.7%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€995.48** | -4.52 € (-0.5%) |
 
+[2026-11-04 15:45:49] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-04 ==
+  hold GPI_US_EQ    +1.5%, day 8/30
+  hold CRBG_US_EQ   +1.1%, day 8/30
+  hold THRM_US_EQ   -2.5%, day 8/30
+  hold STC_US_EQ    +5.4%, day 8/30
+  hold NPB_US_EQ    +0.7%, day 7/30
+
+15 fresh signals with score >= 3.0
+ticker                        company  score  insiders  cluster  value_usd                                                                who
+    BA                      Boeing Co   6.67         2        2  1508848.0                            Buckley Mortimer J, Mollenkopf Steven M
+  ASPE       Aspen Neuroscience, Inc.   6.30         2        2 37999995.0         Arch Venture Fund X, L.P., Arch Venture Partners Xiv, L.P.
+  BBTX     Bambusa Therapeutics, Inc.   6.00         1        3 46639957.0                                        Ra Capital Management, L.P.
+   LKQ                       Lkq Corp   5.88         2        2   591530.0                              Clarke Andrew C, Powell Michael Scott
+   MGM      Mgm Resorts International   4.66         1        1 51740827.0                                                   Meister Keith A.
+  LSTR            Landstar System Inc   4.62         1        1   714619.0                                                    Lonegro Frank A
+  SITE Siteone Landscape Supply, Inc.   4.45         1        1  1003685.0                                                         Black Doug
+   ROL                    Rollins Inc   4.32         2        2 99913330.0 Lor Inc, R. Randall Rollins Voting Trust U/A Dated August 25, 1994
+  STRZ  Starz Entertainment Corp /Cn/   4.29         2        2   166200.0                                  Hirsch Jeffrey, Macdonald Scott D
+   LRN                   Stride, Inc.   4.24         1        1 17573121.0                                                   Haggart Dylan G.
+
+All position slots are full.
+[2026-11-04 15:45:50] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-04 15:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€872.75** | -138.30 € (-14.2%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€955.47** | -50.79 € (-5.2%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€1,002.84** | +2.84 € (+0.3%) |
+
