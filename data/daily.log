@@ -14489,3 +14489,47 @@ Updated 2026-11-05 14:31 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€937.28** | -68.98 € (-7.1%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€1,015.29** | +15.29 € (+1.6%) |
 
+[2026-11-05 14:45:52] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-11-05 ==
+Signal: QQQ closed 690.49 on 2026-10-30, 200-day average 678.38 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.6339 units, worth 896.91; bot cash 30.36
+Already positioned for this month. Nothing to do.
+[2026-11-05 14:45:52] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-11-05 ==
+Holding 10 stocks worth 776.96, bot cash 39.47
+Already rebalanced this month. Nothing to do.
+[2026-11-05 14:45:54] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-05 ==
+  hold GPI_US_EQ    +4.2%, day 9/30
+  hold CRBG_US_EQ   +2.0%, day 9/30
+  hold THRM_US_EQ   -2.9%, day 9/30
+  hold STC_US_EQ    +7.0%, day 9/30
+  hold NPB_US_EQ    +1.6%, day 8/30
+
+24 fresh signals with score >= 3.0
+ticker                    company  score  insiders  cluster  value_usd                                                      who
+  UPBD        Upbound Group, Inc.   9.05         6        6  1243656.0              Brown Jeffrey J, Khouri Halim, Kumar Balaji
+  ASPE   Aspen Neuroscience, Inc.   7.78         2        4 30000000.0                  Orbimed Advisors LLC, Thompson Peter A.
+    AN           Autonation, Inc.   6.82         3        3  1431864.0 Edmunds C Coleman, Manley Michael Mark, Szlosek Thomas A
+   LRN               Stride, Inc.   6.74         1        2  1669737.0                                        Shepherd Brian A.
+    BA                  Boeing Co   6.67         2        2  1508848.0                  Buckley Mortimer J, Mollenkopf Steven M
+  BBTX Bambusa Therapeutics, Inc.   6.00         1        3 46639957.0                              Ra Capital Management, L.P.
+   LKQ                   Lkq Corp   5.88         2        2   591530.0                    Clarke Andrew C, Powell Michael Scott
+  INTC                 Intel Corp   5.22         1        1  9709680.0                                               Tan Lip Bu
+   MGM  Mgm Resorts International   4.66         1        1 51740827.0                                         Meister Keith A.
+  LSTR        Landstar System Inc   4.62         1        1   714619.0                                          Lonegro Frank A
+
+All position slots are full.
+[2026-11-05 14:45:58] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-05 14:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€815.98** | -195.07 € (-20.1%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€927.27** | -78.99 € (-8.1%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€1,016.12** | +16.12 € (+1.6%) |
+
