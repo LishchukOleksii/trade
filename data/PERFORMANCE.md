@@ -4,10 +4,10 @@ Each bot runs with €1,000 of practice money; the test starts at the 2026-10-28
 
 | | € now | since start |
 |---|---|---|
-| Insider bot | 979.55 | -1.73% |
+| Insider bot | 979.60 | -1.72% |
 | Trend bot | 918.58 | -8.21% |
-| Momentum bot | 795.21 | -21.99% |
-| 50/50 momentum + trend | 856.89 | -15.17% |
+| Momentum bot | 797.07 | -21.81% |
+| 50/50 momentum + trend | 857.83 | -15.07% |
 | S&P 500 (EUR) | 959.65 | -4.04% |
 | Nasdaq-100 (EUR) | 915.34 | -8.47% |
 
@@ -15,7 +15,7 @@ Each bot runs with €1,000 of practice money; the test starts at the 2026-10-28
 
 | date | Insider bot | Trend bot | Momentum bot | 50/50 momentum + trend | S&P 500 (EUR) | Nasdaq-100 (EUR) |
 |---|---|---|---|---|---|---|
-| 2026-11-06 | 979.55 | 918.58 | 795.21 | 856.89 | 959.65 | 915.34 |
+| 2026-11-06 | 979.60 | 918.58 | 797.07 | 857.83 | 959.65 | 915.34 |
 | 2026-11-05 | 990.21 | 913.76 | 764.85 | 839.30 | 960.61 | 910.37 |
 | 2026-11-04 | 1005.35 | 953.83 | 875.22 | 914.53 | 985.37 | 951.66 |
 | 2026-11-03 | 982.38 | 947.36 | 929.13 | 938.24 | 974.49 | 945.00 |
