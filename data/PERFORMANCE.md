@@ -1,20 +1,21 @@
 # Live scoreboard (Trading 212 practice account)
 
-Each bot runs with €1,000 of practice money; the test starts at the 2026-10-28 close. Benchmarks are EUR-traded ETFs scaled to €1,000 at that close. Updated 2026-11-06 after the US close, 8 trading days so far (the first row is the starting point).
+Each bot runs with €1,000 of practice money; the test starts at the 2026-10-28 close. Benchmarks are EUR-traded ETFs scaled to €1,000 at that close. Updated 2026-11-09 after the US close, 9 trading days so far (the first row is the starting point).
 
 | | € now | since start |
 |---|---|---|
-| Insider bot | 979.02 | -1.78% |
-| Trend bot | 918.58 | -8.21% |
-| Momentum bot | 798.42 | -21.68% |
-| 50/50 momentum + trend | 858.50 | -15.01% |
-| S&P 500 (EUR) | 960.61 | -3.94% |
-| Nasdaq-100 (EUR) | 910.37 | -8.96% |
+| Insider bot | 990.47 | -0.63% |
+| Trend bot | 932.27 | -6.84% |
+| Momentum bot | 846.72 | -16.94% |
+| 50/50 momentum + trend | 889.50 | -11.94% |
+| S&P 500 (EUR) | 966.80 | -3.32% |
+| Nasdaq-100 (EUR) | 929.45 | -7.06% |
 
 ## Daily history
 
 | date | Insider bot | Trend bot | Momentum bot | 50/50 momentum + trend | S&P 500 (EUR) | Nasdaq-100 (EUR) |
 |---|---|---|---|---|---|---|
+| 2026-11-09 | 990.47 | 932.27 | 846.72 | 889.50 | 966.80 | 929.45 |
 | 2026-11-06 | 979.02 | 918.58 | 798.42 | 858.50 | 960.61 | 910.37 |
 | 2026-11-05 | 990.21 | 913.76 | 764.85 | 839.30 | 960.61 | 910.37 |
 | 2026-11-04 | 1005.35 | 953.83 | 875.22 | 914.53 | 985.37 | 951.66 |
