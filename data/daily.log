@@ -19807,3 +19807,38 @@ Updated 2026-11-11 19:31 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€963.84** | -42.42 € (-4.3%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€984.73** | -15.27 € (-1.6%) |
 
+[2026-11-11 19:45:44] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-11 ==
+  hold GPI_US_EQ    -0.1%, day 15/30
+  hold CRBG_US_EQ   +1.1%, day 15/30
+  hold THRM_US_EQ   -7.3%, day 15/30
+  hold STC_US_EQ    -0.4%, day 15/30
+  hold NPB_US_EQ    -2.4%, day 14/30
+
+28 fresh signals with score >= 3.0
+ticker                                 company  score  insiders  cluster  value_usd                                             who
+  UPBD                     Upbound Group, Inc.   7.67         1        8   150074.0                                  Young Scott A.
+  MTDR                    Matador Resources Co   6.83         4        8   401481.0 Appel Shelley F, Foran Joseph Wm, Harvey Paul W
+    WW                  Ww International, Inc.   6.33         2        2   192750.0                   Bye Stephen J, Gavales Lisa A
+    AN                        Autonation, Inc.   6.23         2        4   298004.0        Szlosek Thomas A, Travisano Jacqueline A
+   PAM                       Pampa Energy Inc.   5.63         1        2  1287400.0                           Mindlin Damian Miguel
+   FUN Six Flags Entertainment Corporation/New   5.60         2        2 15019720.0                Haddrill Richard M, Jaffer Rehan
+   NLY           Annaly Capital Management Inc   5.36         1        1   940000.0                                      Wede Scott
+  CNXN                       Pc Connection Inc   5.35         1        1   199698.0                        Zafirovski Matthew David
+  FLOC                    Flowco Holdings Inc.   5.26         1        2   798213.0                                Edwards Joseph R
+   WCC                 Wesco International Inc   5.23         2        2   603431.0                 Dev Indraneel, Marino Anthony S
+
+All position slots are full.
+[2026-11-11 19:45:46] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-11 19:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€900.99** | -110.06 € (-11.3%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€963.84** | -42.42 € (-4.3%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€985.86** | -14.14 € (-1.4%) |
+
