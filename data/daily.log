@@ -23485,3 +23485,30 @@ Updated 2026-11-16 21:15 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€941.27** | -64.99 € (-6.7%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€977.79** | -22.21 € (-2.3%) |
 
+[2026-11-16 21:31:11] --- scoreboard ---
+# Live scoreboard (Trading 212 practice account)
+
+Each bot runs with €1,000 of practice money; the test starts at the 2026-10-28 close. Benchmarks are EUR-traded ETFs scaled to €1,000 at that close. Updated 2026-11-16 after the US close, 15 trading days so far (the first row is the starting point).
+
+| | € now | since start |
+|---|---|---|
+| Insider bot | 977.64 | -1.92% |
+| Trend bot | 941.27 | -5.94% |
+| Momentum bot | 821.81 | -19.39% |
+| 50/50 momentum + trend | 881.54 | -12.73% |
+| S&P 500 (EUR) | 980.09 | -1.99% |
+| Nasdaq-100 (EUR) | 938.72 | -6.13% |
+
+[2026-11-16 21:31:13] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-16 21:31 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€821.95** | -189.10 € (-19.5%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€941.27** | -64.99 € (-6.7%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€977.64** | -22.36 € (-2.3%) |
+
