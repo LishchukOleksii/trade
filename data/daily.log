@@ -24474,3 +24474,38 @@ Updated 2026-11-17 20:31 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€916.17** | -90.09 € (-9.2%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€969.91** | -30.09 € (-3.1%) |
 
+[2026-11-17 20:45:43] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-17 ==
+  hold GPI_US_EQ    -2.8%, day 21/30
+  hold CRBG_US_EQ   -1.5%, day 21/30
+  hold THRM_US_EQ   -8.7%, day 21/30
+  hold STC_US_EQ    -0.2%, day 21/30
+  hold NPB_US_EQ    -7.1%, day 20/30
+
+18 fresh signals with score >= 3.0
+ticker                        company  score  insiders  cluster  value_usd                                                   who
+  CSQR                  Csquare, Inc.   7.37         2        4   206320.0                        Kelley Philip M, Pizzuto Terri
+   PAM              Pampa Energy Inc.   7.24         2        4   710335.0               Mariani Gustavo, Mindlin Marcos Marcelo
+   DOX                     Amdocs Ltd   6.00         3        7   421620.0 De La Vega Rafael, Gardner Adrian, Gelman Eliahu Meir
+  SONO                      Sonos Inc   5.81         1        1  1871497.0                                   Kennedy Joseph Jude
+   NGS Natural Gas Services Group Inc   5.32         2        3   135172.0                      Jacobs Justin, Tringali Donald J
+  ADIG   Adi Global Distribution Inc.   5.22         2        2    75630.0               Cardazzi Marco, Copeland Alicia Crispin
+  HUBS                    Hubspot Inc   5.12         1        1  4997858.0                                        Halligan Brian
+    MP        Mp Materials Corp. / De   4.63         1        3   128625.0                                          Corbett Ryan
+  YUMC       Yum China Holdings, Inc.   4.49         1        1   247500.0                                   Dimitrief Alexander
+   OIG  Orion180 Insurance Group Inc.   4.42         1        1  1024690.0                                         Gregg Kenneth
+
+All position slots are full.
+[2026-11-17 20:45:45] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-17 20:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€809.78** | -201.27 € (-20.7%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€916.17** | -90.09 € (-9.2%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€971.04** | -28.96 € (-2.9%) |
+
