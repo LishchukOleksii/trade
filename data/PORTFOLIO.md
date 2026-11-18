@@ -1,47 +1,47 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-18 14:32 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-18 14:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€830.17** | -180.88 € (-18.6%) |
-| Trend bot | 1 | €975.90 | €30.36 | **€933.41** | -72.85 € (-7.5%) |
-| Insider bot | 5 | €983.08 | €16.92 | **€963.09** | -36.91 € (-3.8%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€805.41** | -205.64 € (-21.2%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€922.83** | -83.43 € (-8.5%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€977.31** | -22.69 € (-2.3%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €98.74 | +2.62 € (+2.7%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €91.07 | -7.87 € (-8.0%) | 2026-10-27 |
-| **VLO** | Valero Energy | 0.2623 | €90.64 | €85.37 | -5.27 € (-5.8%) | 2026-11-02 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €82.11 | -18.91 € (-18.7%) | 2026-10-27 |
-| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €79.48 | -11.15 € (-12.3%) | 2026-11-02 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €77.55 | -22.86 € (-22.8%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €76.62 | -23.73 € (-23.6%) | 2026-10-27 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €76.52 | -21.06 € (-21.6%) | 2026-10-27 |
-| **DELL** | Dell Technologies | 0.2149 | €97.36 | €64.46 | -32.90 € (-33.8%) | 2026-10-27 |
-| **INTC** | Intel | 1.155 | €98.53 | €58.78 | -39.75 € (-40.3%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €98.63 | +2.51 € (+2.6%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €87.31 | -11.63 € (-11.8%) | 2026-10-27 |
+| **VLO** | Valero Energy | 0.2623 | €90.64 | €83.34 | -7.30 € (-8.1%) | 2026-11-02 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €78.26 | -22.76 € (-22.5%) | 2026-10-27 |
+| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €76.89 | -13.74 € (-15.2%) | 2026-11-02 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €74.62 | -22.96 € (-23.5%) | 2026-10-27 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €74.34 | -26.01 € (-25.9%) | 2026-10-27 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €74.13 | -26.28 € (-26.2%) | 2026-10-27 |
+| **DELL** | Dell Technologies | 0.2149 | €97.36 | €61.94 | -35.42 € (-36.4%) | 2026-10-27 |
+| **INTC** | Intel | 1.155 | €98.53 | €56.48 | -42.05 € (-42.7%) | 2026-10-27 |
 | *cash* | | | | €39.47 | | |
 
 ## Trend bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **SXRV** | iShares NASDAQ 100 (Acc) | 0.6339 | €975.90 | €903.05 | -72.85 € (-7.5%) | 2026-10-27 |
+| **SXRV** | iShares NASDAQ 100 (Acc) | 0.6339 | €975.90 | €892.47 | -83.43 € (-8.5%) | 2026-10-27 |
 | *cash* | | | | €30.36 | | |
 
 ## Insider bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €197.90 | -5.93 € (-2.9%) | 2026-10-27 |
-| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €194.45 | -0.56 € (-0.3%) | 2026-10-27 |
-| **STC** | Stewart Information Services | 4.868 | €192.68 | €193.20 | +0.52 € (+0.3%) | 2026-10-27 |
-| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €183.44 | -13.59 € (-6.9%) | 2026-10-28 |
-| **THRM** | Gentherm | 6.783 | €194.53 | €177.18 | -17.35 € (-8.9%) | 2026-10-27 |
+| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €204.00 | +0.17 € (+0.1%) | 2026-10-27 |
+| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €196.34 | +1.33 € (+0.7%) | 2026-10-27 |
+| **STC** | Stewart Information Services | 4.868 | €192.68 | €195.56 | +2.88 € (+1.5%) | 2026-10-27 |
+| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €183.24 | -13.79 € (-7.0%) | 2026-10-28 |
+| **THRM** | Gentherm | 6.783 | €194.53 | €181.25 | -13.28 € (-6.8%) | 2026-10-27 |
 | *cash* | | | | €16.92 | | |
 
 ## Trade history (newest first)
