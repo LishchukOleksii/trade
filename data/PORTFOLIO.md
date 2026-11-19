@@ -1,29 +1,29 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-19 17:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-19 17:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€815.15** | -195.90 € (-20.2%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€807.57** | -203.48 € (-20.9%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€933.41** | -72.85 € (-7.5%) |
-| Insider bot | 5 | €983.08 | €16.92 | **€964.52** | -35.48 € (-3.6%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€961.96** | -38.04 € (-3.9%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €94.63 | -1.49 € (-1.6%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €85.92 | -13.02 € (-13.2%) | 2026-10-27 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €84.48 | -16.54 € (-16.4%) | 2026-10-27 |
-| **VLO** | Valero Energy | 0.2623 | €90.64 | €81.82 | -8.82 € (-9.7%) | 2026-11-02 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €79.21 | -21.20 € (-21.1%) | 2026-10-27 |
-| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €78.44 | -12.19 € (-13.5%) | 2026-11-02 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €75.15 | -22.43 € (-23.0%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €74.92 | -25.43 € (-25.3%) | 2026-10-27 |
-| **DELL** | Dell Technologies | 0.2149 | €97.36 | €62.11 | -35.25 € (-36.2%) | 2026-10-27 |
-| **INTC** | Intel | 1.155 | €98.53 | €59.00 | -39.53 € (-40.1%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €94.84 | -1.28 € (-1.3%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €84.34 | -14.60 € (-14.8%) | 2026-10-27 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €83.35 | -17.67 € (-17.5%) | 2026-10-27 |
+| **VLO** | Valero Energy | 0.2623 | €90.64 | €81.78 | -8.86 € (-9.8%) | 2026-11-02 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €77.78 | -22.63 € (-22.5%) | 2026-10-27 |
+| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €77.75 | -12.88 € (-14.2%) | 2026-11-02 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €74.01 | -26.34 € (-26.2%) | 2026-10-27 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €73.99 | -23.59 € (-24.2%) | 2026-10-27 |
+| **DELL** | Dell Technologies | 0.2149 | €97.36 | €61.76 | -35.60 € (-36.6%) | 2026-10-27 |
+| **INTC** | Intel | 1.155 | €98.53 | €58.50 | -40.03 € (-40.6%) | 2026-10-27 |
 | *cash* | | | | €39.47 | | |
 
 ## Trend bot
@@ -37,11 +37,11 @@ Updated 2026-11-19 17:01 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €199.33 | -4.50 € (-2.2%) | 2026-10-27 |
-| **STC** | Stewart Information Services | 4.868 | €192.68 | €191.77 | -0.91 € (-0.5%) | 2026-10-27 |
-| **THRM** | Gentherm | 6.783 | €194.53 | €188.06 | -6.47 € (-3.3%) | 2026-10-27 |
-| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €187.65 | -7.36 € (-3.8%) | 2026-10-27 |
-| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €180.79 | -16.24 € (-8.2%) | 2026-10-28 |
+| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €198.51 | -5.32 € (-2.6%) | 2026-10-27 |
+| **STC** | Stewart Information Services | 4.868 | €192.68 | €192.05 | -0.63 € (-0.3%) | 2026-10-27 |
+| **THRM** | Gentherm | 6.783 | €194.53 | €187.96 | -6.57 € (-3.4%) | 2026-10-27 |
+| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €186.33 | -8.68 € (-4.5%) | 2026-10-27 |
+| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €180.19 | -16.84 € (-8.5%) | 2026-10-28 |
 | *cash* | | | | €16.92 | | |
 
 ## Trade history (newest first)
