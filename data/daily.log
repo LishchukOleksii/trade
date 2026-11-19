@@ -25992,3 +25992,47 @@ Updated 2026-11-19 14:45 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€948.06** | -58.20 € (-6.0%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€970.20** | -29.80 € (-3.0%) |
 
+[2026-11-19 15:01:16] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-11-19 ==
+Signal: QQQ closed 690.49 on 2026-10-30, 200-day average 678.38 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.6339 units, worth 914.02; bot cash 30.36
+Already positioned for this month. Nothing to do.
+[2026-11-19 15:01:16] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-11-19 ==
+Holding 10 stocks worth 807.22, bot cash 39.47
+Already rebalanced this month. Nothing to do.
+[2026-11-19 15:01:18] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-19 ==
+  hold GPI_US_EQ    -2.3%, day 23/30
+  hold CRBG_US_EQ   -2.8%, day 23/30
+  hold THRM_US_EQ   -3.7%, day 23/30
+  hold STC_US_EQ    -2.9%, day 23/30
+  hold NPB_US_EQ    -8.4%, day 22/30
+
+43 fresh signals with score >= 3.0
+ticker                   company  score  insiders  cluster  value_usd                                                            who
+   PAM         Pampa Energy Inc.   8.50         3        4  6916600.0 Mariani Gustavo, Mindlin Damian Miguel, Mindlin Marcos Marcelo
+  OFRM     Once Upon A Farm, Pbc   8.02         4        4   555785.0              Foraker John M., Morris Scott James, Peiros Larry
+  CGON         Cg Oncology, Inc.   8.00         2        2  2665586.0                                  Kalofonos Isabel, Kuan Arthur
+  CSQR             Csquare, Inc.   7.37         2        4   206320.0                                 Kelley Philip M, Pizzuto Terri
+   WWB     Windward Bio Group AG   6.98         3        3 69750014.0       Bonita David P, Orbimed Advisors LLC, Stampacchia Otello
+   KGS Kodiak Gas Services, Inc.   6.70         1        4   493962.0                                                Hogan Randall J
+  UPBD       Upbound Group, Inc.   6.44         1        9    49200.0                                                     Jain Charu
+  MTDR      Matador Resources Co   6.06         1        8   127450.0                                                Foran Joseph Wm
+   DOX                Amdocs Ltd   6.00         3        7   421620.0          De La Vega Rafael, Gardner Adrian, Gelman Eliahu Meir
+  EQPT    Equipmentshare.Com Inc   5.84         2        3   395398.0                           Schlacks Jabbok, Schlacks William J.
+
+All position slots are full.
+[2026-11-19 15:01:22] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-19 15:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€846.38** | -164.67 € (-16.9%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€944.38** | -61.88 € (-6.3%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€972.82** | -27.18 € (-2.8%) |
+
