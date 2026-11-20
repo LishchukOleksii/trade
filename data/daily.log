@@ -27156,3 +27156,110 @@ Updated 2026-11-20 14:45 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€898.11** | -108.15 € (-11.1%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€973.47** | -26.53 € (-2.7%) |
 
+[2026-11-20 15:01:13] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-11-20 ==
+Signal: QQQ closed 690.49 on 2026-10-30, 200-day average 678.38 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.6339 units, worth 874.27; bot cash 30.36
+Already positioned for this month. Nothing to do.
+[2026-11-20 15:01:14] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-11-20 ==
+Holding 10 stocks worth 746.89, bot cash 39.47
+Already rebalanced this month. Nothing to do.
+[2026-11-20 15:01:16] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-20 ==
+  hold GPI_US_EQ    -2.1%, day 24/30
+  hold CRBG_US_EQ   -5.8%, day 24/30
+  hold THRM_US_EQ   -5.8%, day 24/30
+  hold STC_US_EQ    +1.5%, day 24/30
+  hold NPB_US_EQ    -8.4%, day 23/30
+[2026-11-20 15:02:18] insider bot failed:
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+OSError: [Errno 101] Network is unreachable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 499, in _make_request
+    conn.request(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 567, in request
+    self.endheaders()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='openinsider.com', port=80): Failed to establish a new connection: [Errno 101] Network is unreachable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='openinsider.com', port=80): Max retries exceeded with url: /screener?fd=17&xp=1&vl=25&sortcol=0&cnt=1000&page=1 (Caused by NewConnectionError("HTTPConnection(host='openinsider.com', port=80): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/test/test/runner.py", line 42, in safely
+    fn()
+  File "/home/runner/work/test/test/runner.py", line 105, in <lambda>
+    safely("insider bot", lambda: live.run(execute))
+                                  ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/test/test/live.py", line 105, in run
+    insider = fetch_openinsider(days_back=config.MAX_SIGNAL_AGE_DAYS + 14)  # extra days for clusters
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/test/test/data_sources.py", line 63, in fetch_openinsider
+    r = requests.get("http://openinsider.com/screener", params=params,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='openinsider.com', port=80): Max retries exceeded with url: /screener?fd=17&xp=1&vl=25&sortcol=0&cnt=1000&page=1 (Caused by NewConnectionError("HTTPConnection(host='openinsider.com', port=80): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+
+[2026-11-20 15:02:19] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-20 15:02 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€785.07** | -225.98 € (-23.3%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€903.49** | -102.77 € (-10.5%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€972.69** | -27.31 € (-2.8%) |
+
