@@ -29442,3 +29442,38 @@ Updated 2026-11-23 20:01 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€925.05** | -81.21 € (-8.3%) |
 | Insider bot | 5 | €983.08 | €16.92 | **€983.59** | -16.41 € (-1.7%) |
 
+[2026-11-23 20:15:55] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-23 ==
+  hold GPI_US_EQ    -2.5%, day 27/30
+  hold CRBG_US_EQ   -4.1%, day 27/30
+  hold THRM_US_EQ   -6.7%, day 27/30
+  hold STC_US_EQ    +3.8%, day 27/30
+  hold NPB_US_EQ    -8.2%, day 26/30
+
+21 fresh signals with score >= 3.0
+ticker                             company  score  insiders  cluster  value_usd                                                            who
+  UPBD                 Upbound Group, Inc.   7.80         1        4   398565.0                                                 Lewis Harold G
+   PAM                   Pampa Energy Inc.   7.58         3        3 11378351.0 Mariani Gustavo, Mindlin Damian Miguel, Mindlin Marcos Marcelo
+  OFRM               Once Upon A Farm, Pbc   7.48         2        5   259731.0                       Garner Jennifer Anne, Morris Scott James
+   SEI Solaris Energy Infrastructure, Inc.   7.18         4        4   671911.0                Brock Amanda M, Ramachandran Kyle S., Teague Aj
+  GLXY                 Galaxy Digital Inc.   6.70         2        2  4968843.0                            Deason Douglas R, Novogratz Michael
+  MTDR                Matador Resources Co   6.04         1        4   123050.0                                                Foran Joseph Wm
+  UPST              Upstart Holdings, Inc.   5.85         2        2  1811053.0                                         Girouard Dave, Gu Paul
+  EQPT              Equipmentshare.Com Inc   5.31         1        3   180364.0                                                Schlacks Jabbok
+    BG                     Bunge Global Sa   5.18         1        1  1161650.0                                            Mahoney Christopher
+  TEAM                      Atlassian Corp   4.88         1        1  1845677.0                                         Cannon-Brookes Michael
+
+All position slots are full.
+[2026-11-23 20:15:57] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-23 20:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€823.81** | -187.24 € (-19.3%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€925.05** | -81.21 € (-8.3%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€984.91** | -15.09 € (-1.5%) |
+
