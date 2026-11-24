@@ -1,29 +1,29 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-24 20:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-24 21:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€764.22** | -246.83 € (-25.4%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€765.86** | -245.19 € (-25.2%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€894.11** | -112.15 € (-11.5%) |
-| Insider bot | 5 | €983.08 | €16.92 | **€976.26** | -23.74 € (-2.4%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€977.64** | -22.36 € (-2.3%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €107.98 | +11.86 € (+12.3%) | 2026-10-27 |
-| **VLO** | Valero Energy | 0.2623 | €90.64 | €78.01 | -12.63 € (-13.9%) | 2026-11-02 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €75.73 | -25.29 € (-25.0%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €72.49 | -26.45 € (-26.7%) | 2026-10-27 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €72.37 | -28.04 € (-27.9%) | 2026-10-27 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €68.75 | -28.83 € (-29.5%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €66.83 | -33.52 € (-33.4%) | 2026-10-27 |
-| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €66.82 | -23.81 € (-26.3%) | 2026-11-02 |
-| **DELL** | Dell Technologies | 0.2149 | €97.36 | €58.04 | -39.32 € (-40.4%) | 2026-10-27 |
-| **INTC** | Intel | 1.155 | €98.53 | €57.73 | -40.80 € (-41.4%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €108.34 | +12.22 € (+12.7%) | 2026-10-27 |
+| **VLO** | Valero Energy | 0.2623 | €90.64 | €77.66 | -12.98 € (-14.3%) | 2026-11-02 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €76.03 | -24.99 € (-24.7%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €72.71 | -26.23 € (-26.5%) | 2026-10-27 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €72.42 | -27.99 € (-27.9%) | 2026-10-27 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €68.91 | -28.67 € (-29.4%) | 2026-10-27 |
+| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €67.79 | -22.84 € (-25.2%) | 2026-11-02 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €66.86 | -33.49 € (-33.4%) | 2026-10-27 |
+| **DELL** | Dell Technologies | 0.2149 | €97.36 | €58.01 | -39.35 € (-40.4%) | 2026-10-27 |
+| **INTC** | Intel | 1.155 | €98.53 | €57.66 | -40.87 € (-41.5%) | 2026-10-27 |
 | *cash* | | | | €39.47 | | |
 
 ## Trend bot
@@ -37,10 +37,10 @@ Updated 2026-11-24 20:45 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **STC** | Stewart Information Services | 4.868 | €192.68 | €207.63 | +14.95 € (+7.8%) | 2026-10-27 |
-| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €197.45 | -6.38 € (-3.1%) | 2026-10-27 |
-| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €189.04 | -5.97 € (-3.1%) | 2026-10-27 |
-| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €182.87 | -14.16 € (-7.2%) | 2026-10-28 |
+| **STC** | Stewart Information Services | 4.868 | €192.68 | €207.18 | +14.50 € (+7.5%) | 2026-10-27 |
+| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €196.70 | -7.13 € (-3.5%) | 2026-10-27 |
+| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €190.38 | -4.63 € (-2.4%) | 2026-10-27 |
+| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €184.11 | -12.92 € (-6.6%) | 2026-10-28 |
 | **THRM** | Gentherm | 6.783 | €194.53 | €182.35 | -12.18 € (-6.3%) | 2026-10-27 |
 | *cash* | | | | €16.92 | | |
 
