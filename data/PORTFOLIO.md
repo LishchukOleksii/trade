@@ -1,29 +1,29 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-25 19:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-25 19:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€750.43** | -260.62 € (-26.8%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€753.01** | -258.04 € (-26.6%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€863.68** | -142.58 € (-14.6%) |
-| Insider bot | 5 | €983.08 | €16.92 | **€998.42** | -1.58 € (-0.2%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€1,001.37** | +1.37 € (+0.1%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €107.20 | +11.08 € (+11.5%) | 2026-10-27 |
-| **VLO** | Valero Energy | 0.2623 | €90.64 | €77.58 | -13.06 € (-14.4%) | 2026-11-02 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €73.44 | -27.58 € (-27.3%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €70.47 | -28.47 € (-28.8%) | 2026-10-27 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €70.23 | -30.18 € (-30.1%) | 2026-10-27 |
-| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €68.03 | -22.60 € (-24.9%) | 2026-11-02 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €67.85 | -29.73 € (-30.5%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €62.58 | -37.77 € (-37.6%) | 2026-10-27 |
-| **DELL** | Dell Technologies | 0.2149 | €97.36 | €57.38 | -39.98 € (-41.1%) | 2026-10-27 |
-| **INTC** | Intel | 1.155 | €98.53 | €56.20 | -42.33 € (-43.0%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €106.97 | +10.85 € (+11.3%) | 2026-10-27 |
+| **VLO** | Valero Energy | 0.2623 | €90.64 | €77.51 | -13.13 € (-14.5%) | 2026-11-02 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €73.69 | -27.33 € (-27.1%) | 2026-10-27 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €70.97 | -29.44 € (-29.3%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €70.78 | -28.16 € (-28.5%) | 2026-10-27 |
+| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €68.39 | -22.24 € (-24.5%) | 2026-11-02 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €68.13 | -29.45 € (-30.2%) | 2026-10-27 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €62.95 | -37.40 € (-37.3%) | 2026-10-27 |
+| **DELL** | Dell Technologies | 0.2149 | €97.36 | €57.48 | -39.88 € (-41.0%) | 2026-10-27 |
+| **INTC** | Intel | 1.155 | €98.53 | €56.67 | -41.86 € (-42.5%) | 2026-10-27 |
 | *cash* | | | | €39.47 | | |
 
 ## Trend bot
@@ -37,11 +37,11 @@ Updated 2026-11-25 19:01 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **STC** | Stewart Information Services | 4.868 | €192.68 | €212.82 | +20.14 € (+10.5%) | 2026-10-27 |
-| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €202.77 | -1.06 € (-0.5%) | 2026-10-27 |
-| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €191.80 | -3.21 € (-1.6%) | 2026-10-27 |
-| **THRM** | Gentherm | 6.783 | €194.53 | €190.72 | -3.81 € (-2.0%) | 2026-10-27 |
-| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €183.39 | -13.64 € (-6.9%) | 2026-10-28 |
+| **STC** | Stewart Information Services | 4.868 | €192.68 | €213.10 | +20.42 € (+10.6%) | 2026-10-27 |
+| **GPI** | Group 1 Automotive | 0.8491 | €203.83 | €203.71 | -0.12 € (-0.1%) | 2026-10-27 |
+| **CRBG** | Corebridge Financial | 6.097 | €195.01 | €192.16 | -2.85 € (-1.5%) | 2026-10-27 |
+| **THRM** | Gentherm | 6.783 | €194.53 | €191.74 | -2.79 € (-1.4%) | 2026-10-27 |
+| **NPB** | Northpointe Bancshares | 13.595 | €197.03 | €183.74 | -13.29 € (-6.7%) | 2026-10-28 |
 | *cash* | | | | €16.92 | | |
 
 ## Trade history (newest first)
