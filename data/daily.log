@@ -30825,3 +30825,106 @@ Updated 2026-11-24 22:56 UTC. Each bot manages €1,000. Values are live from Tr
 [2026-11-25 13:45:48] US market closed (Wed 08:45 New York). Nothing to do.
 [2026-11-25 14:01:20] US market closed (Wed 09:01 New York). Nothing to do.
 [2026-11-25 14:15:48] US market closed (Wed 09:15 New York). Nothing to do.
+[2026-11-25 14:31:04] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-11-25 ==
+Signal: QQQ closed 690.49 on 2026-10-30, 200-day average 678.38 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.6339 units, worth 841.76; bot cash 30.36
+Already positioned for this month. Nothing to do.
+[2026-11-25 14:31:05] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-11-25 ==
+Holding 10 stocks worth 682.64, bot cash 39.47
+Already rebalanced this month. Nothing to do.
+[2026-11-25 14:31:07] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-25 ==
+  hold GPI_US_EQ    -5.0%, day 29/30
+  hold CRBG_US_EQ   -5.6%, day 29/30
+  hold THRM_US_EQ   -9.4%, day 29/30
+  hold STC_US_EQ    +8.3%, day 29/30
+  hold NPB_US_EQ    -8.9%, day 28/30
+[2026-11-25 14:32:09] insider bot failed:
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1478, in getresponse
+    response.begin()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='openinsider.com', port=80): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/test/test/runner.py", line 42, in safely
+    fn()
+  File "/home/runner/work/test/test/runner.py", line 105, in <lambda>
+    safely("insider bot", lambda: live.run(execute))
+                                  ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/test/test/live.py", line 105, in run
+    insider = fetch_openinsider(days_back=config.MAX_SIGNAL_AGE_DAYS + 14)  # extra days for clusters
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/test/test/data_sources.py", line 63, in fetch_openinsider
+    r = requests.get("http://openinsider.com/screener", params=params,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPConnectionPool(host='openinsider.com', port=80): Read timed out. (read timeout=60)
+
+[2026-11-25 14:32:10] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-25 14:32 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€721.37** | -289.68 € (-29.8%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€870.40** | -135.86 € (-13.9%) |
+| Insider bot | 5 | €983.08 | €16.92 | **€976.70** | -23.30 € (-2.4%) |
+
