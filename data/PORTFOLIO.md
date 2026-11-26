@@ -1,12 +1,12 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-26 17:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-26 17:31 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€767.41** | -243.64 € (-25.1%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€767.38** | -243.67 € (-25.1%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€900.83** | -105.43 € (-10.8%) |
 | Insider bot | 5 | €197.03 | €815.76 | **€999.65** | -13.14 € (-6.7%) |
 
@@ -14,13 +14,13 @@ Updated 2026-11-26 17:15 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €105.97 | +9.85 € (+10.2%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €105.96 | +9.84 € (+10.2%) | 2026-10-27 |
 | **VLO** | Valero Energy | 0.2623 | €90.64 | €77.35 | -13.29 € (-14.7%) | 2026-11-02 |
 | **STX** | Seagate Technology | 0.1724 | €101.02 | €75.82 | -25.20 € (-24.9%) | 2026-10-27 |
 | **WDC** | Western Digital | 0.2899 | €100.41 | €73.31 | -27.10 € (-27.0%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €72.72 | -26.22 € (-26.5%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €72.71 | -26.23 € (-26.5%) | 2026-10-27 |
 | **TER** | Teradyne | 0.3544 | €97.58 | €70.74 | -26.84 € (-27.5%) | 2026-10-27 |
-| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €69.55 | -21.08 € (-23.3%) | 2026-11-02 |
+| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €69.54 | -21.09 € (-23.3%) | 2026-11-02 |
 | **MU** | Micron Technology | 0.1165 | €100.35 | €65.34 | -35.01 € (-34.9%) | 2026-10-27 |
 | **DELL** | Dell Technologies | 0.2149 | €97.36 | €59.40 | -37.96 € (-39.0%) | 2026-10-27 |
 | **INTC** | Intel | 1.155 | €98.53 | €57.74 | -40.79 € (-41.4%) | 2026-10-27 |
