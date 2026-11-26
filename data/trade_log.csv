@@ -16,3 +16,7 @@ time,action,ticker,qty,note,executed
 2026-10-27T22:52:00,BUY,CRBG_US_EQ,5.476,"top-up to EUR 1,000 budget, ~174.24 EUR (filled at next open)",True
 2026-10-27T22:52:00,BUY,THRM_US_EQ,6.08,"top-up to EUR 1,000 budget, ~173.89 EUR (filled at next open)",True
 2026-10-27T22:52:00,BUY,STC_US_EQ,4.367,"top-up to EUR 1,000 budget, ~174.03 EUR (filled at next open)",True
+2026-11-26T14:31:12,SELL,GPI_US_EQ,0.8491,held 30d (-2.6%),True
+2026-11-26T14:31:12,SELL,CRBG_US_EQ,6.097,held 30d (-2.8%),True
+2026-11-26T14:31:13,SELL,THRM_US_EQ,6.783,held 30d (-3.0%),True
+2026-11-26T14:31:13,SELL,STC_US_EQ,4.868,held 30d (+9.6%),True
