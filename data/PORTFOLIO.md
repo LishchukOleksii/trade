@@ -1,12 +1,12 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-26 17:45 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-26 18:02 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€767.48** | -243.57 € (-25.1%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€767.47** | -243.58 € (-25.1%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€900.83** | -105.43 € (-10.8%) |
 | Insider bot | 5 | €197.03 | €815.76 | **€999.67** | -13.12 € (-6.7%) |
 
@@ -14,7 +14,7 @@ Updated 2026-11-26 17:45 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €105.98 | +9.86 € (+10.3%) | 2026-10-27 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €105.97 | +9.85 € (+10.2%) | 2026-10-27 |
 | **VLO** | Valero Energy | 0.2623 | €90.64 | €77.36 | -13.28 € (-14.7%) | 2026-11-02 |
 | **STX** | Seagate Technology | 0.1724 | €101.02 | €75.83 | -25.19 € (-24.9%) | 2026-10-27 |
 | **WDC** | Western Digital | 0.2899 | €100.41 | €73.32 | -27.09 € (-27.0%) | 2026-10-27 |
