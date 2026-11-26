@@ -33037,3 +33037,38 @@ Updated 2026-11-26 19:45 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€900.83** | -105.43 € (-10.8%) |
 | Insider bot | 5 | €197.03 | €815.76 | **€999.66** | -13.13 € (-6.7%) |
 
+[2026-11-26 20:01:11] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-26 ==
+  hold NPB_US_EQ    -8.1%, day 29/30
+  PAM_US_EQ order placed 2026-11-26, not filled yet
+  GLXY_US_EQ order placed 2026-11-26, not filled yet
+  SHMD_US_EQ order placed 2026-11-26, not filled yet
+  CSQR_US_EQ order placed 2026-11-26, not filled yet
+
+43 fresh signals with score >= 3.0
+ticker                       company  score  insiders  cluster    value_usd                                                            who
+  COHR                Coherent Corp.   8.00         1        3   15218684.0                                             Pagliuca Stephen G
+   PAM             Pampa Energy Inc.   7.58         3        3   11378351.0 Mariani Gustavo, Mindlin Damian Miguel, Mindlin Marcos Marcelo
+  GLXY           Galaxy Digital Inc.   6.63         2        3    1223972.0                            Novogratz Michael, Paquette Anthony
+  SHMD             Schmid Group N.V.   6.50         1        1 2147483647.0                                   Schuetz Arthur Josef Hermann
+  CSQR                 Csquare, Inc.   6.30         1        5    4299980.0                                           Brookfield Corp /On/
+   APC          Arko Petroleum Corp.   6.04         2        3     123040.0                                 Bricks Maury, Friedman Avram Z
+   PRE          Prenetics Global Ltd   5.31         1        1     404200.0                                                  Rosin Brian J
+   FPS Forgent Power Solutions, Inc.   5.24         1        3     462000.0                                             Spierkel Gregory M
+    BG               Bunge Global Sa   5.18         1        1    1161650.0                                            Mahoney Christopher
+   OIG Orion180 Insurance Group Inc.   5.17         1        2     149594.0                                               Deutsch Robert V
+
+All position slots are full.
+[2026-11-26 20:01:13] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-26 20:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€767.36** | -243.69 € (-25.1%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€900.83** | -105.43 € (-10.8%) |
+| Insider bot | 5 | €197.03 | €815.76 | **€999.64** | -13.15 € (-6.7%) |
+
