@@ -33318,3 +33318,49 @@ Updated 2026-11-26 22:09 UTC. Each bot manages €1,000. Values are live from Tr
 [2026-11-27 13:45:54] US market closed (Fri 08:45 New York). Nothing to do.
 [2026-11-27 14:01:11] US market closed (Fri 09:01 New York). Nothing to do.
 [2026-11-27 14:15:42] US market closed (Fri 09:15 New York). Nothing to do.
+[2026-11-27 14:31:00] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-11-27 ==
+Signal: QQQ closed 690.49 on 2026-10-30, 200-day average 678.38 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.6339 units, worth 879.66; bot cash 30.36
+Already positioned for this month. Nothing to do.
+[2026-11-27 14:31:00] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-11-27 ==
+Holding 10 stocks worth 742.53, bot cash 39.47
+Already rebalanced this month. Nothing to do.
+[2026-11-27 14:31:02] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-27 ==
+  SELL NPB_US_EQ    qty=13.595     held 30d (-7.7%)
+  hold PAM_US_EQ    -2.4%, day 1/30
+  hold GLXY_US_EQ   -6.4%, day 1/30
+  SHMD_US_EQ order placed 2026-11-26, not filled yet
+  hold CSQR_US_EQ   -4.0%, day 1/30
+
+32 fresh signals with score >= 3.0
+ticker              company  score  insiders  cluster    value_usd                                        who
+  COHR       Coherent Corp.   8.00         1        3   15218684.0                         Pagliuca Stephen G
+  GLXY  Galaxy Digital Inc.   6.63         2        3    1223972.0        Novogratz Michael, Paquette Anthony
+  SHMD    Schmid Group N.V.   6.50         1        1 2147483647.0               Schuetz Arthur Josef Hermann
+  CSQR        Csquare, Inc.   6.30         1        5    4299980.0                       Brookfield Corp /On/
+   PRE Prenetics Global Ltd   5.31         1        1     404200.0                              Rosin Brian J
+  TEAM       Atlassian Corp   5.06         1        1    3768419.0                     Cannon-Brookes Michael
+  SNEX    Stonex Group Inc.   5.01         2        2     497468.0        Lyon Charles M, Thamodaran Dhamu R.
+   PED         Pedevco Corp   4.92         2        3     465080.0 Geiser Edward, Juniper Capital IV Gp, L.P.
+   MED         Medifast Inc   4.51         1        1     255225.0                                 Kiai Parsa
+  MOBI  Mobia Medical, Inc.   4.36         1        1      43401.0                           Foust Richard J.
+
+Cash 158.05 EUR, ~158.05 EUR per new position
+Not tradable on Trading 212: BBT, BFS, BSM, COHR, CSBA, CTEV, DXYZ, SNDA, TEN
+  BUY  PRE_US_EQ    qty=16.635     score 5.31 ~158.05 EUR @ $10.40
+[2026-11-27 14:31:43] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-27 14:31 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€778.50** | -232.55 € (-23.9%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€910.91** | -95.35 € (-9.8%) |
+| Insider bot | 5 | €639.87 | €360.76 | **€977.98** | -22.65 € (-3.5%) |
+
