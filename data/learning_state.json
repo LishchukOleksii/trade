@@ -391,5 +391,9 @@
   "noise0": 0.06,
   "gamma": 0.9972312513520695
  },
- "checked": []
+ "checked": [
+  "MED",
+  "PCYO",
+  "SHMD"
+ ]
 }
