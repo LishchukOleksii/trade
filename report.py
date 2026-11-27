@@ -14,7 +14,8 @@ and NASDAQ 100 (SXRV) ETFs on Xetra, scaled to €1,000 at START_DATE's close, s
 currency moves affect bots and benchmarks alike. Read-only: places no orders.
 """
 import json
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
@@ -23,6 +24,7 @@ import config
 from broker_t212 import Trading212
 
 START_DATE = "2026-10-28"
+NY = ZoneInfo("America/New_York")
 BENCH_START = 1000.0
 CSV = config.DATA_DIR / "performance.csv"
 MD = config.DATA_DIR / "PERFORMANCE.md"
@@ -50,8 +52,16 @@ def bot_values(positions: dict) -> dict:
     momentum = mo.get("cash", config.MOMENTUM_BUDGET) + sum(
         positions[t]["walletImpact"]["currentValue"] for t in mo.get("positions", {}) if t in positions)
 
-    return {"Insider bot": insider, "Trend bot": trend, "Momentum bot": momentum,
-            "50/50 momentum + trend": (trend + momentum) / 2}
+    le = _state("learning_state.json")
+    learning = le.get("cash", config.LEARNING_BUDGET) + sum(
+        positions[t]["walletImpact"]["currentValue"] if t in positions else i.get("cost", 0.0)
+        for t, i in le.get("positions", {}).items())
+
+    out = {"Insider bot": insider, "Trend bot": trend, "Momentum bot": momentum,
+           "50/50 momentum + trend": (trend + momentum) / 2}
+    if le:  # from the learning bot's first run on
+        out["Learning bot"] = learning
+    return out
 
 
 def benchmark_values() -> dict:
@@ -64,20 +74,24 @@ def benchmark_values() -> dict:
 
 
 def update():
-    if date.today().isoformat() < START_DATE:
+    # New York date: a delayed cloud run after midnight UTC must not create a Saturday row.
+    today = datetime.now(NY).date().isoformat()
+    if today < START_DATE:
         print(f"Scoreboard starts at the {START_DATE} close.")
         return
     positions = {p["instrument"]["ticker"]: p for p in Trading212().positions()}
-    row = {"date": date.today().isoformat(), **bot_values(positions), **benchmark_values()}
+    row = {"date": today, **bot_values(positions), **benchmark_values()}
 
     df = pd.read_csv(CSV) if CSV.exists() else pd.DataFrame()
     if len(df):
         df = df[df["date"] != row["date"]]
     df = pd.concat([df, pd.DataFrame([row])], ignore_index=True).sort_values("date")
+    bench = list(BENCHMARKS)
+    df = df[[c for c in df.columns if c not in bench] + [c for c in bench if c in df]]  # benchmarks last
     df.round(2).to_csv(CSV, index=False)
 
     cols = [c for c in df.columns if c != "date"]
-    first, last = df.iloc[0], df.iloc[-1]
+    last = df.iloc[-1]
     days = len(df)
     lines = [
         "# Live scoreboard (Trading 212 practice account)",
@@ -91,12 +105,16 @@ def update():
         "|---|---|---|",
     ]
     for c in cols:
-        lines.append(f"| {c} | {last[c]:.2f} | {last[c] / first[c] - 1:+.2%} |")
+        start = df[c].dropna()  # a bot added later starts at its own first day
+        note = f" (since {df.loc[start.index[0], 'date']})" if len(start) and start.index[0] != df.index[0] else ""
+        lines.append(f"| {c} | {last[c]:.2f} | {last[c] / start.iloc[0] - 1:+.2%}{note} |" if len(start)
+                     else f"| {c} | – | – |")
     lines += ["", "## Daily history", "",
               "| date | " + " | ".join(cols) + " |",
               "|---|" + "---|" * len(cols)]
     for _, r in df.iloc[::-1].iterrows():
-        lines.append(f"| {r['date']} | " + " | ".join(f"{r[c]:.2f}" for c in cols) + " |")
+        lines.append(f"| {r['date']} | " + " | ".join("–" if pd.isna(r[c]) else f"{r[c]:.2f}" for c in cols)
+                     + " |")
     lines += ["", "A few days or weeks of results say almost nothing about a strategy: the "
               "backtests show these strategies can trail the index for years. Judge them over "
               "many months, and against the benchmark rows, not against zero."]

@@ -22,3 +22,6 @@ data/research*.log
 data/build_*.log
 data/analyst.log
 data/ml/
+
+# Learning bot backtest output (re-creatable)
+data/learning_backtest.csv
