@@ -1,14 +1,14 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-27 19:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-27 19:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€797.17** | -213.88 € (-22.0%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€797.18** | -213.87 € (-22.0%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€915.92** | -90.34 € (-9.3%) |
-| Insider bot | 5 | €1,016.28 | €-15.65 | **€945.72** | -54.91 € (-5.4%) |
+| Insider bot | 5 | €1,016.28 | €-15.65 | **€945.73** | -54.90 € (-5.4%) |
 | Learning bot | 5 | €971.54 | €30.00 | **€1,016.80** | +15.26 € (+1.6%) |
 
 ## Momentum bot
@@ -21,7 +21,7 @@ Updated 2026-11-27 19:01 UTC. Each bot manages €1,000. Values are live from Tr
 | **WDC** | Western Digital | 0.2899 | €100.41 | €77.46 | -22.95 € (-22.9%) | 2026-10-27 |
 | **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €74.83 | -24.11 € (-24.4%) | 2026-10-27 |
 | **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €72.59 | -18.04 € (-19.9%) | 2026-11-02 |
-| **TER** | Teradyne | 0.3544 | €97.58 | €72.27 | -25.31 € (-25.9%) | 2026-10-27 |
+| **TER** | Teradyne | 0.3544 | €97.58 | €72.28 | -25.30 € (-25.9%) | 2026-10-27 |
 | **MU** | Micron Technology | 0.1165 | €100.35 | €68.94 | -31.41 € (-31.3%) | 2026-10-27 |
 | **DELL** | Dell Technologies | 0.2149 | €97.36 | €62.30 | -35.06 € (-36.0%) | 2026-10-27 |
 | **INTC** | Intel | 1.155 | €98.53 | €60.64 | -37.89 € (-38.5%) | 2026-10-27 |
@@ -40,7 +40,7 @@ Updated 2026-11-27 19:01 UTC. Each bot manages €1,000. Values are live from Tr
 |---|---|---|---|---|---|---|
 | **CSQR** | Csquare | 14.571 | €210.72 | €204.98 | -5.74 € (-2.7%) | 2026-11-26 |
 | **PAM** | Pampa Energia | 3.486 | €210.58 | €201.55 | -9.03 € (-4.3%) | 2026-11-26 |
-| **GLXY** | Galaxy Digital | 18.794 | €218.57 | €200.95 | -17.62 € (-8.1%) | 2026-11-26 |
+| **GLXY** | Galaxy Digital | 18.794 | €218.57 | €200.96 | -17.61 € (-8.1%) | 2026-11-26 |
 | **SHMD** | SCHMID Group | 114.95 | €214.16 | €200.82 | -13.34 € (-6.2%) | 2026-11-26 |
 | **PRE** | Prenetics Global | 16.635 | €162.25 | €153.07 | -9.18 € (-5.7%) | 2026-11-27 |
 | *cash* | | | | €-15.65 | | |
