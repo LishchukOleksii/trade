@@ -1,0 +1,6 @@
+time,action,ticker,qty,note,executed
+2026-11-27T15:46:24,BUY,CGON_US_EQ,2.474,"expected +1.35% vs market over 5d, ~194.00 EUR @ $85.80",True
+2026-11-27T15:46:25,BUY,FLOC_US_EQ,9.834,"expected +1.11% vs market over 5d, ~194.00 EUR @ $21.58",True
+2026-11-27T15:46:26,BUY,BLMN_US_EQ,19.811,"expected +0.96% vs market over 5d, ~194.00 EUR @ $10.72",True
+2026-11-27T15:46:26,BUY,EFC_US_EQ,18.386,"expected +0.96% vs market over 5d, ~194.00 EUR @ $11.55",True
+2026-11-27T15:46:27,BUY,LILA_US_EQ,22.16,"expected +0.96% vs market over 5d, ~194.00 EUR @ $9.57",True
