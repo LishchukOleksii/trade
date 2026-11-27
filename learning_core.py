@@ -154,17 +154,26 @@ def universe(ins: pd.DataFrame, prices: pd.DataFrame, held=()) -> pd.DataFrame:
     return X[ok | X.index.isin(list(held))]
 
 
-def rank_features(X: pd.DataFrame) -> pd.DataFrame:
+def rank_features(X: pd.DataFrame, features: list[str] | None = None) -> pd.DataFrame:
     """Each feature as a rank among today's stocks, from -0.5 (lowest) to +0.5 (highest).
     Missing values get 0 (the middle). Ranks keep calm and wild markets on one scale."""
-    F = X[FEATURES].astype(float)
+    F = X[features or FEATURES].astype(float)
     R = (F.rank() - 0.5) / F.count().replace(0, np.nan) - 0.5
     return R.fillna(0.0)
 
 
-def design(R: pd.DataFrame) -> np.ndarray:
+def zscore_features(X: pd.DataFrame, features: list[str], clip: float = 3.0) -> pd.DataFrame:
+    """Each feature in standard deviations from today's average, capped at +-clip.
+    Unlike ranks this keeps the SIZE of a move (a stock up 3% in the last hour scores
+    far above one up 0.5%), which is what intraday momentum is about. Missing = 0."""
+    F = X[features].astype(float)
+    Z = (F - F.mean()) / F.std().replace(0, np.nan)
+    return Z.clip(-clip, clip).fillna(0.0)
+
+
+def design(R: pd.DataFrame, features: list[str] | None = None) -> np.ndarray:
     """Model input: a column of ones (the average stock) plus the ranked features."""
-    return np.column_stack([np.ones(len(R)), R[FEATURES].to_numpy(dtype=float)])
+    return np.column_stack([np.ones(len(R)), R[features or FEATURES].to_numpy(dtype=float)])
 
 
 # =============================================================================
@@ -184,10 +193,12 @@ class Learner:
     """
 
     def __init__(self, prior: dict | None = None, prior_strength: float = 400.0,
-                 half_life: float | None = None, noise: float = 0.06):
-        self.names = ["intercept"] + FEATURES
+                 half_life: float | None = None, noise: float = 0.06, features: list[str] | None = None,
+                 feature_var: float = 1 / 12):
+        # features/prior default to the learning bot's; the trend and momentum bots pass their own.
+        self.names = ["intercept"] + list(features or FEATURES)
         d = len(self.names)
-        prior = PRIOR if prior is None else prior
+        prior = (PRIOR if features is None else {}) if prior is None else prior
         self.w0 = np.array([prior.get(n, 0.0) for n in self.names])
         # prior_strength = how many lessons the starting beliefs are worth. 400 = about
         # 20 trading days of live learning (a day counts as at most DAY_WEIGHT_CAP lessons);
@@ -198,6 +209,7 @@ class Learner:
         self.n = 0.0          # (faded) number of lessons
         self.sse = 0.0        # (faded) squared prediction errors, for the noise level
         self.noise0 = noise
+        self.feature_var = feature_var   # 1/12 for ranks in -0.5..0.5, 1 for z-scores
         hl = half_life or getattr(config, "LEARNING_HALF_LIFE_DAYS", 250)
         self.gamma = 0.5 ** (1 / hl)
 
@@ -209,14 +221,15 @@ class Learner:
         self.n *= f
         self.sse *= f
 
-    def learn(self, X: np.ndarray, y: np.ndarray):
-        """X from design(), y = realised return minus the S&P 500 over HORIZON days."""
-        y = np.clip(np.asarray(y, dtype=float), -LABEL_CLIP, LABEL_CLIP)
+    def learn(self, X: np.ndarray, y: np.ndarray, cap: float = DAY_WEIGHT_CAP, clip: float = LABEL_CLIP):
+        """X from design(), y = realised return minus the S&P 500 over the horizon.
+        cap: one snapshot counts as at most this many independent lessons."""
+        y = np.clip(np.asarray(y, dtype=float), -clip, clip)
         ok = np.isfinite(y)
         X, y = X[ok], y[ok]
         if not len(y):
             return
-        w = min(1.0, DAY_WEIGHT_CAP / len(y))
+        w = min(1.0, cap / len(y))
         resid = y - X @ self.mean()
         self.sse += w * float(resid @ resid)
         self.n += w * len(y)
@@ -230,7 +243,7 @@ class Learner:
 
     def _precision(self) -> np.ndarray:
         # Prior precision scaled so prior_strength is in "lessons" (features have variance ~1/12).
-        P = np.eye(len(self.names)) * self.lam / 12.0
+        P = np.eye(len(self.names)) * self.lam * self.feature_var
         P[0, 0] = self.lam  # intercept input is always 1
         return P
 
@@ -256,16 +269,17 @@ class Learner:
     def to_dict(self) -> dict:
         return {"names": self.names, "w0": self.w0.tolist(), "lam": self.lam, "A": self.A.tolist(),
                 "b": self.b.tolist(), "n": self.n, "sse": self.sse, "noise0": self.noise0,
-                "gamma": self.gamma}
+                "gamma": self.gamma, "feature_var": self.feature_var}
 
     @classmethod
-    def from_dict(cls, d: dict) -> "Learner":
-        if d.get("names") != ["intercept"] + FEATURES:
+    def from_dict(cls, d: dict, features: list[str] | None = None) -> "Learner":
+        if d.get("names") != ["intercept"] + list(features or FEATURES):
             raise ValueError("saved model has different features; delete it to start fresh")
-        m = cls()
+        m = cls(features=features)
         m.w0, m.lam = np.array(d["w0"]), d["lam"]
         m.A, m.b = np.array(d["A"]), np.array(d["b"])
         m.n, m.sse, m.noise0, m.gamma = d["n"], d["sse"], d["noise0"], d["gamma"]
+        m.feature_var = d.get("feature_var", 1 / 12)
         return m
 
 
@@ -274,56 +288,85 @@ def day_rng(day) -> np.random.Generator:
     return np.random.default_rng(int(pd.Timestamp(day).strftime("%Y%m%d")))
 
 
+def week_rng(day) -> np.random.Generator:
+    """Same random draw for the whole week (the trend bot is judged a week at a time)."""
+    y, w, _ = pd.Timestamp(day).isocalendar()
+    return np.random.default_rng(y * 100 + w)
+
+
 # =============================================================================
 # The swap rule
 # =============================================================================
-def decide(pred: dict[str, float], held: dict[str, int], n_pos: int, side_cost: float = SIDE_COST,
-           edge: float | None = None, swaps_left: int | None = None, min_hold: int = 1,
-           blocked=()) -> tuple[list, list]:
+def decide(pred: dict[str, float], held: dict[str, float], n_pos: int, side_cost: float = SIDE_COST,
+           edge: float | None = None, swaps_left: int | None = None, min_hold: float = 1,
+           blocked=(), penalty: float = 0.0, free: float = 0.0,
+           market_drift: float | None = None, hold_periods: float = 1.0,
+           penalty_to_cash: bool = True) -> tuple[list, list]:
     """What to sell and buy now.
 
     pred      expected return over the horizon minus the S&P 500, per stock
-    held      {stock: trading days held}
+    held      {stock: time held} (trading days for the daily bots, hours for the intraday one)
     edge      extra expected gain demanded on top of costs (guards against noise)
     swaps_left how many "sell A to buy B" switches are still allowed today
     min_hold  a stock bought today is not sold today (except by the stop-loss)
     blocked   stocks the bot must not buy (held by another bot)
+    penalty, free  holding-time penalty: a holding is scored as
+              expected return - penalty * (time held - free), counted only after `free`.
+              So the longer it waits, the better it must look to be kept (0 = no penalty).
+    market_drift  the market's usual return over the horizon, to compare a stock with cash
+    hold_periods  how many horizons a new holding is expected to be kept. Buying from cash
+              pays a round trip once, so that cost is spread over them: 1 for a short-term
+              trader, ~4 for the trend bot. A swap is judged on one horizon's advantage
+              (predictions are about the next period), so it must beat the full switching cost.
+    penalty_to_cash  True: the waiting penalty alone can make the bot sell to cash (momentum);
+              False: it only makes a stale holding easier to swap for a better stock (trend),
+              so the bot doesn't sell and re-buy just because time passed
 
     Rules, in order:
       1. Sell a holding expected to LOSE money over the horizon by more than `edge`
          (its return vs the market + the market's usual drift < -edge).
       2. Fill empty slots with the best stocks expected to make more than a round
-         trip's cost (buy + sell) + edge.
+         trip's cost (buy + sell, spread over hold_periods) + edge.
       3. Swap: while the best stock not held beats the weakest holding by more
          than the cost of switching (sell + buy) + edge, sell the weakest, buy the best.
     """
     edge = getattr(config, "LEARNING_MIN_EDGE", 0.0025) if edge is None else edge
     swaps_left = getattr(config, "LEARNING_MAX_SWAPS_PER_DAY", 3) if swaps_left is None else swaps_left
+    drift = MARKET_DRIFT if market_drift is None else market_drift
     sells, buys = [], []
     hold = dict(held)
 
-    for t, days in held.items():
+    def score(t):
+        """Expected return of a holding minus its waiting-time penalty."""
         p = pred.get(t)
-        if p is not None and days >= min_hold and p + MARKET_DRIFT < -edge:
-            sells.append((t, f"expected {p:+.2%} vs market over {HORIZON}d"))
+        return None if p is None else p - penalty * max(0.0, held[t] - free)
+
+    for t, days in held.items():
+        p = score(t) if penalty_to_cash else pred.get(t)
+        if p is not None and days >= min_hold and p + drift < -edge:
+            why = f"expected {pred[t]:+.2%} vs market"
+            if p != pred[t]:
+                why += f", {pred[t] - p:.2%} waiting penalty"
+            sells.append((t, why))
             del hold[t]
 
-    bar = 2 * side_cost + edge
+    bar = 2 * side_cost / hold_periods + edge      # buying from cash
+    swap_bar = 2 * side_cost + edge                # switching one stock for another
     queue = sorted(((p, t) for t, p in pred.items()
                     if t not in held and t not in blocked and p is not None and math.isfinite(p)
-                    and p + MARKET_DRIFT > bar),
+                    and p + drift > bar),
                    reverse=True)
     while len(hold) + len(buys) < n_pos and queue:
         p, t = queue.pop(0)
-        buys.append((t, f"expected {p:+.2%} vs market over {HORIZON}d"))
+        buys.append((t, f"expected {p:+.2%} vs market"))
 
     while swaps_left > 0 and queue:
-        eligible = [(pred[t], t) for t, days in hold.items() if days >= min_hold and pred.get(t) is not None]
+        eligible = [(score(t), t) for t, days in hold.items() if days >= min_hold and pred.get(t) is not None]
         if not eligible:
             break
         p_old, old = min(eligible)
         p_new, new = queue[0]
-        if p_new - p_old <= bar:
+        if p_new - p_old <= swap_bar:
             break
         queue.pop(0)
         del hold[old]

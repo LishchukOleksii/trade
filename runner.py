@@ -8,8 +8,9 @@
   checked through the day.
 - Learning bot: every pass too. Stop-loss every pass; once a day it learns
   and re-ranks; new insider filings and swaps through the day.
-- Trend and momentum bots: once per day. Their rules decide on month-end
-  closes, so checking them more often would only add noise and costs.
+- Momentum bot (intraday): every pass. Predicts the next hour, learns from the
+  last hour, waiting penalty on holdings, flat before the close.
+- Trend bot: every pass for the stop-loss; it decides once a day (first pass).
 
 Starts waiting until the US open (9:30 New York time) and exits after the
 close (16:00, or 13:00 on early-close days), so Task Scheduler can start it any
@@ -20,9 +21,10 @@ import argparse
 import os
 import time
 import traceback
-from datetime import datetime, time as dtime
+from datetime import datetime, time as dtime  # noqa: F401
 from zoneinfo import ZoneInfo
 
+import bot_engine
 import config
 import learning_bot
 import live
@@ -88,7 +90,7 @@ def check_connections():
     s = Trading212().summary()
     say(f"Trading 212 {config.T212_ENV}: OK, account value {s['totalValue']} {s['currency']}")
     say(f"OpenInsider: OK, {len(fetch_openinsider(days_back=3))} purchases in the last 3 days")
-    say(f"Yahoo: OK, QQQ last close {trend_bot.closes('QQQ', period='5d').iloc[-1]:.2f}")
+    say(f"Yahoo: OK, QQQ last price {bot_engine.last_price('QQQ'):.2f}")
 
 
 def run_once(execute: bool):
@@ -106,14 +108,20 @@ def run_once(execute: bool):
         why = "holiday" if now.weekday() < 5 and not hours else "closed"
         say(f"US market {why} ({now:%a %H:%M} New York). Nothing to do.")
         return
-    if now.time() < dtime(10, 15):
-        safely("trend bot", lambda: trend_bot.run(execute))
-        safely("momentum bot", lambda: momentum_bot.run(execute))
+    every_pass(execute)
+    safely("portfolio page", portfolio.write)
+
+
+def every_pass(execute: bool):
+    """All bots, one after the other (the positions endpoint allows 1 call / second)."""
     safely("insider bot", lambda: live.run(execute))
-    time.sleep(1)  # positions endpoint allows 1 call / second
+    time.sleep(1)
     safely("learning bot", lambda: learning_bot.run(execute))
     time.sleep(1)
-    safely("portfolio page", portfolio.write)
+    safely("trend bot", lambda: trend_bot.run(execute))
+    time.sleep(1)
+    safely("momentum bot", lambda: momentum_bot.run(execute))
+    time.sleep(1)
 
 
 def main():
@@ -150,13 +158,9 @@ def main():
             say(f"Waiting {wait / 60:.0f} min for the US open (9:30 New York)...")
             time.sleep(wait)
 
-        safely("trend bot", lambda: trend_bot.run(args.execute))
-        safely("momentum bot", lambda: momentum_bot.run(args.execute))
         while datetime.now(NY).time() < close:
-            safely("insider bot", lambda: live.run(args.execute))
-            time.sleep(1)
-            safely("learning bot", lambda: learning_bot.run(args.execute))
-            say(f"next insider and learning check in {INSIDER_EVERY_MIN} min")
+            every_pass(args.execute)
+            say(f"next pass in {INSIDER_EVERY_MIN} min")
             time.sleep(INSIDER_EVERY_MIN * 60)
         say("US market closed. Runner exiting.")
     finally:

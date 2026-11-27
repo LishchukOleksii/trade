@@ -81,13 +81,28 @@ def build(days_back: int, refresh: bool):
     after = list(sim[1:]) + [sim[-1] + pd.offsets.BDay(1)]   # the session the decision trades on
     ins_by_day = {d: lc.insider_rows(sig, d, now=nxt) for d, nxt in zip(sim, after)}
     print(f"insider features per day built in {time.time() - t0:.0f}s")
-    return dict(sim=sim, O=O, L=L, C=Cf, panel=panel, excess=excess, ins=ins_by_day, spy=spy, iwm=iwm)
+
+    def universe(day, held):
+        ins = ins_by_day[day]
+        return lc.universe(ins, lc.price_rows(panel, day, set(ins.index) | set(held)), held=held)
+    return dict(sim=sim, O=O, L=L, C=Cf, excess=excess, universe=universe, spy=spy, iwm=iwm)
 
 
-def simulate(ctx: dict, explore: float, learn: bool, seed: int = 0):
+# How the learning bot trades; trend_backtest.py passes its own settings.
+CFG = {"features": None, "prior": None, "n_pos": N_POS, "stop": STOP, "max_swaps": MAX_SWAPS,
+       "horizon": lc.HORIZON, "penalty": 0.0, "free": 0.0, "drift": None, "edge": None, "hold_periods": 1.0,
+       "penalty_to_cash": True, "half_life": None, "cap": lc.DAY_WEIGHT_CAP,
+       "draw_days": 1}
+
+
+def simulate(ctx: dict, explore: float, learn: bool, seed: int = 0, cfg: dict | None = None):
+    """Day-by-day replay. ctx: sim (days), O/L/C (wide open/low/close), excess (label per day
+    and stock, known `horizon` sessions later), universe(day, held) -> raw features."""
+    cfg = {**CFG, **(cfg or {})}
+    feats, H, N_POS, STOP = cfg["features"], cfg["horizon"], cfg["n_pos"], cfg["stop"]
     sim, O, L, C = ctx["sim"], ctx["O"], ctx["L"], ctx["C"]
     cost = lc.SIDE_COST
-    learner = lc.Learner()
+    learner = lc.Learner(features=feats, prior=cfg["prior"], half_life=cfg["half_life"])
     cash, pos = 1.0, {}          # ticker -> {"units", "entry_px", "k", "amt"}
     pending = ([], [])
     memory, curve, trades, ics, exposure = {}, [], [], [], []
@@ -145,30 +160,31 @@ def simulate(ctx: dict, explore: float, learn: bool, seed: int = 0):
         # 4. Learn from the stocks seen HORIZON days ago: their outcome is known now.
         if learn:
             learner.fade()
-            seen = memory.pop(k - lc.HORIZON, None)
+            seen = memory.pop(k - H, None)
             if seen is not None:
                 tickers, X = seen
-                learner.learn(X, ctx["excess"].loc[sim[k - lc.HORIZON]].reindex(tickers).to_numpy())
+                learner.learn(X, ctx["excess"].loc[sim[k - H]].reindex(tickers).to_numpy(), cap=cfg["cap"])
 
         # 5. Decide at the close; orders go in for tomorrow's open.
         if k == len(sim) - 1:
             break
-        rows = lc.price_rows(ctx["panel"], day, set(ctx["ins"][day].index) | set(pos))
-        U = lc.universe(ctx["ins"][day], rows, held=list(pos))
+        U = ctx["universe"](day, list(pos))
         if U.empty:
             pending = ([], [])
             continue
-        R = lc.rank_features(U)
-        X = lc.design(R)
+        R = lc.rank_features(U, feats)
+        X = lc.design(R, feats)
         memory[k] = (list(R.index), X)
-        w = learner.sample(np.random.default_rng([seed, k]), explore)
+        w = learner.sample(np.random.default_rng([seed, k // cfg["draw_days"]]), explore)
         pred = dict(zip(R.index, X @ w))
         y = ctx["excess"].loc[day].reindex(R.index)
         best = pd.Series(X @ learner.mean(), index=R.index)
         if y.notna().sum() >= 10:
             ics.append((day, best[y.notna()].rank().corr(y.dropna().rank())))
         held_days = {t: k - p["k"] for t, p in pos.items()}
-        s, b = lc.decide(pred, held_days, N_POS, cost, swaps_left=MAX_SWAPS)
+        s, b = lc.decide(pred, held_days, N_POS, cost, swaps_left=cfg["max_swaps"], penalty=cfg["penalty"],
+                         free=cfg["free"], market_drift=cfg["drift"], edge=cfg["edge"],
+                         hold_periods=cfg["hold_periods"], penalty_to_cash=cfg["penalty_to_cash"])
         pending = ([t for t, _ in s], [t for t, _ in b])
 
     return {"equity": pd.Series(dict(curve)), "trades": pd.DataFrame(trades), "ic": pd.Series(dict(ics)),
@@ -183,33 +199,37 @@ def stats(eq: pd.Series) -> dict:
             "dd": (eq / eq.cummax() - 1).min()}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--days", type=int, default=730, help="days of insider history (cached by backtest.py)")
-    ap.add_argument("--refresh", action="store_true", help="re-download the insider history")
-    ap.add_argument("--no-save", action="store_true", help="don't write data/learning_model.json")
-    args = ap.parse_args()
-
-    ctx = build(args.days, args.refresh)
-    curves, logs, ics, invested = {}, {}, {}, {}
-    final = None
+def run_variants(ctx: dict, cfg: dict | None = None) -> dict:
+    out = {"curves": {}, "logs": {}, "ics": {}, "invested": {}, "final": None}
     for name, explore in VARIANTS.items():
         t0 = time.time()
-        res = simulate(ctx, explore, learn=name != "no learning")
-        curves[name], logs[name], ics[name], invested[name] = res["equity"], res["trades"], res["ic"], res["invested"]
+        res = simulate(ctx, explore if name == "learning" else 0.0, learn=name != "no learning", cfg=cfg)
+        out["curves"][name], out["logs"][name] = res["equity"], res["trades"]
+        out["ics"][name], out["invested"][name] = res["ic"], res["invested"]
         if name == "learning":
-            final = res["learner"]
+            out["final"] = res["learner"]
         print(f"  {name}: {time.time() - t0:.0f}s")
+    return out
 
+
+def report(res: dict, ctx: dict, *, title: str, model_file, features=None, prior=None, save=True,
+           cfg: dict | None = None, extra: dict | None = None, csv_name="learning_backtest.csv",
+           png_name="learning_backtest.png"):
+    """Print the comparison table and what was learned; save the model, daily values and chart."""
+    cfg = {**CFG, **(cfg or {})}
+    features = features or lc.FEATURES
+    prior = lc.PRIOR if prior is None else prior
+    curves, logs, ics, invested, final = res["curves"], res["logs"], res["ics"], res["invested"], res["final"]
     sim = ctx["sim"]
-    for label, b in (("S&P 500 (SPY)", ctx["spy"]), ("Small caps (IWM)", ctx["iwm"])):
+    for label, b in (("S&P 500 (SPY)", ctx.get("spy")), ("Small caps (IWM)", ctx.get("iwm"))):
         if b is not None:
             curves[label] = b["Close"].reindex(sim).ffill()
     yrs = (sim[-1] - sim[0]).days / 365.25
     half = sim[len(sim) // 2]
 
-    print(f"\n{sim[0]:%Y-%m-%d} -> {sim[-1]:%Y-%m-%d}, {N_POS} positions, "
-          f"{lc.SIDE_COST:.2%} cost per buy and per sell, stop {STOP:.0%}, horizon {lc.HORIZON} days")
+    print(f"\n{title}: {sim[0]:%Y-%m-%d} -> {sim[-1]:%Y-%m-%d}, {cfg['n_pos']} positions, "
+          f"{lc.SIDE_COST:.2%} cost per buy and per sell, stop {cfg['stop']:.0%}, horizon {cfg['horizon']} days"
+          + (f", holding penalty {cfg['penalty']:.2%}/day after {cfg['free']:g} days" if cfg["penalty"] else ""))
     print(f"{'':18}{'€100 ->':>8}{'per yr':>8}{'vol':>7}{'Sharpe':>7}{'max DD':>8}"
           f"{'1st half':>9}{'2nd half':>9}{'invested':>9}{'trades/yr':>10}{'avg hold':>9}{'win':>5}"
           f"{'IC':>7}{'IC t':>6}")
@@ -227,27 +247,24 @@ def main():
             line += (f"{invested[name]:9.0%}{len(t) / yrs:10.0f}{hold:8.1f}d{(t['ret'] > 0).mean():5.0%}"
                      f"{ic.mean():+7.3f}{ic_t:6.1f}")
         print(line)
-    print("\nIC = how well the best-guess predictions ranked the next week's winners (rank correlation,"
+    print("\nIC = how well the best-guess predictions ranked the next period's winners (rank correlation,"
           "\nout of sample). 0.02-0.05 is useful for a stock signal; t around 2 or more is needed to trust it.")
 
     if final is not None:
         w = final.weights()
-        print("\nWhat the learning version learned (expected extra return over "
-              f"{lc.HORIZON} days, top-ranked vs middle stock):")
-        for n in lc.FEATURES:
-            print(f"  {n:12} {w[n] * 0.5:+.2%}   (started at {lc.PRIOR.get(n, 0) * 0.5:+.2%})")
-        print(f"  {'average':12} {w['intercept']:+.2%}  per {lc.HORIZON} days vs the S&P 500")
-
+        print(f"\nWhat the learning version learned (expected extra return over {cfg['horizon']} days, "
+              "top-ranked vs middle stock):")
+        for n in features:
+            print(f"  {n:12} {w[n] * 0.5:+.2%}   (started at {prior.get(n, 0) * 0.5:+.2%})")
+        print(f"  {'average':12} {w['intercept']:+.2%}  per {cfg['horizon']} days vs the S&P 500")
         reasons = logs["learning"]["reason"].value_counts().to_dict() if len(logs["learning"]) else {}
         print(f"\nExits of the learning version: {reasons}")
-
-        if not args.no_save:
-            MODEL_FILE.write_text(json.dumps({"trained_until": f"{sim[-1]:%Y-%m-%d}",
-                                              "days_of_history": args.days,
+        if save:
+            model_file.write_text(json.dumps({"trained_until": f"{sim[-1]:%Y-%m-%d}", **(extra or {}),
                                               "model": final.to_dict()}, indent=1))
-            print(f"\nSaved the learned model to data/{MODEL_FILE.name}; the live bot starts from it.")
+            print(f"\nSaved the learned model to data/{model_file.name}; the live bot starts from it.")
 
-    pd.DataFrame(curves).to_csv(config.DATA_DIR / "learning_backtest.csv")
+    pd.DataFrame(curves).to_csv(config.DATA_DIR / csv_name)
     try:
         import matplotlib
         matplotlib.use("Agg")
@@ -258,12 +275,25 @@ def main():
                     color="black" if n.startswith("S&P") else None)
         ax.set_ylabel("€ (start = 100)")
         ax.legend(fontsize=8)
-        ax.set_title("Learning bot (insider + momentum, weekly horizon) vs indexes, after costs")
+        ax.set_title(f"{title} vs indexes, after costs")
         plt.tight_layout()
-        plt.savefig(config.DATA_DIR / "learning_backtest.png", dpi=120)
-        print("Chart saved to data/learning_backtest.png")
+        plt.savefig(config.DATA_DIR / png_name, dpi=120)
+        print(f"Chart saved to data/{png_name}")
     except ImportError:
         pass
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=730, help="days of insider history (cached by backtest.py)")
+    ap.add_argument("--refresh", action="store_true", help="re-download the insider history")
+    ap.add_argument("--no-save", action="store_true", help="don't write data/learning_model.json")
+    args = ap.parse_args()
+
+    ctx = build(args.days, args.refresh)
+    res = run_variants(ctx)
+    report(res, ctx, title="Learning bot (insider + momentum, weekly horizon)", model_file=MODEL_FILE,
+           save=not args.no_save, extra={"days_of_history": args.days})
 
 
 if __name__ == "__main__":
