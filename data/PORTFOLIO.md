@@ -1,28 +1,28 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-11-27 21:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-11-27 21:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
-| Momentum bot | 10 | €971.58 | €39.47 | **€797.00** | -214.05 € (-22.0%) |
+| Momentum bot | 10 | €971.58 | €39.47 | **€797.07** | -213.98 € (-22.0%) |
 | Trend bot | 1 | €975.90 | €30.36 | **€915.92** | -90.34 € (-9.3%) |
-| Insider bot | 5 | €1,016.28 | €-15.65 | **€945.50** | -55.13 € (-5.4%) |
-| Learning bot | 5 | €971.54 | €30.00 | **€1,016.59** | +15.05 € (+1.5%) |
+| Insider bot | 5 | €1,016.28 | €-15.65 | **€945.59** | -55.04 € (-5.4%) |
+| Learning bot | 5 | €971.54 | €30.00 | **€1,016.65** | +15.11 € (+1.6%) |
 
 ## Momentum bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRNA** | Moderna | 0.5225 | €96.12 | €109.25 | +13.13 € (+13.7%) | 2026-10-27 |
-| **STX** | Seagate Technology | 0.1724 | €101.02 | €80.35 | -20.67 € (-20.5%) | 2026-10-27 |
-| **VLO** | Valero Energy | 0.2623 | €90.64 | €79.01 | -11.63 € (-12.8%) | 2026-11-02 |
-| **WDC** | Western Digital | 0.2899 | €100.41 | €77.44 | -22.97 € (-22.9%) | 2026-10-27 |
-| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €74.81 | -24.13 € (-24.4%) | 2026-10-27 |
-| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €72.57 | -18.06 € (-19.9%) | 2026-11-02 |
+| **MRNA** | Moderna | 0.5225 | €96.12 | €109.26 | +13.14 € (+13.7%) | 2026-10-27 |
+| **STX** | Seagate Technology | 0.1724 | €101.02 | €80.36 | -20.66 € (-20.5%) | 2026-10-27 |
+| **VLO** | Valero Energy | 0.2623 | €90.64 | €79.02 | -11.62 € (-12.8%) | 2026-11-02 |
+| **WDC** | Western Digital | 0.2899 | €100.41 | €77.45 | -22.96 € (-22.9%) | 2026-10-27 |
+| **AMD** | Advanced Micro Devices | 0.1927 | €98.94 | €74.82 | -24.12 € (-24.4%) | 2026-10-27 |
+| **HPE** | Hewlett Packard Enterprise | 1.856 | €90.63 | €72.58 | -18.05 € (-19.9%) | 2026-11-02 |
 | **TER** | Teradyne | 0.3544 | €97.58 | €72.26 | -25.32 € (-25.9%) | 2026-10-27 |
-| **MU** | Micron Technology | 0.1165 | €100.35 | €68.92 | -31.43 € (-31.3%) | 2026-10-27 |
+| **MU** | Micron Technology | 0.1165 | €100.35 | €68.93 | -31.42 € (-31.3%) | 2026-10-27 |
 | **DELL** | Dell Technologies | 0.2149 | €97.36 | €62.29 | -35.07 € (-36.0%) | 2026-10-27 |
 | **INTC** | Intel | 1.155 | €98.53 | €60.63 | -37.90 € (-38.5%) | 2026-10-27 |
 | *cash* | | | | €39.47 | | |
@@ -38,22 +38,22 @@ Updated 2026-11-27 21:01 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **CSQR** | Csquare | 14.571 | €210.72 | €204.93 | -5.79 € (-2.7%) | 2026-11-26 |
-| **PAM** | Pampa Energia | 3.486 | €210.58 | €201.50 | -9.08 € (-4.3%) | 2026-11-26 |
-| **GLXY** | Galaxy Digital | 18.794 | €218.57 | €200.91 | -17.66 € (-8.1%) | 2026-11-26 |
-| **SHMD** | SCHMID Group | 114.95 | €214.16 | €200.78 | -13.38 € (-6.2%) | 2026-11-26 |
-| **PRE** | Prenetics Global | 16.635 | €162.25 | €153.03 | -9.22 € (-5.7%) | 2026-11-27 |
+| **CSQR** | Csquare | 14.571 | €210.72 | €204.95 | -5.77 € (-2.7%) | 2026-11-26 |
+| **PAM** | Pampa Energia | 3.486 | €210.58 | €201.52 | -9.06 € (-4.3%) | 2026-11-26 |
+| **GLXY** | Galaxy Digital | 18.794 | €218.57 | €200.93 | -17.64 € (-8.1%) | 2026-11-26 |
+| **SHMD** | SCHMID Group | 114.95 | €214.16 | €200.79 | -13.37 € (-6.2%) | 2026-11-26 |
+| **PRE** | Prenetics Global | 16.635 | €162.25 | €153.05 | -9.20 € (-5.7%) | 2026-11-27 |
 | *cash* | | | | €-15.65 | | |
 
 ## Learning bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **CGON** | CG oncology | 2.474 | €194.48 | €201.90 | +7.42 € (+3.8%) | 2026-11-27 |
-| **LILA** | Liberty Latin America (Class A) | 22.16 | €194.50 | €197.78 | +3.28 € (+1.7%) | 2026-11-27 |
-| **BLMN** | Bloomin' Brands | 19.811 | €193.95 | €196.75 | +2.80 € (+1.4%) | 2026-11-27 |
-| **FLOC** | Flowco Holdings | 9.834 | €194.49 | €195.96 | +1.47 € (+0.8%) | 2026-11-27 |
-| **EFC** | Ellington Financial | 18.386 | €194.12 | €194.20 | +0.08 € (+0.0%) | 2026-11-27 |
+| **CGON** | CG oncology | 2.474 | €194.48 | €201.91 | +7.43 € (+3.8%) | 2026-11-27 |
+| **LILA** | Liberty Latin America (Class A) | 22.16 | €194.50 | €197.80 | +3.30 € (+1.7%) | 2026-11-27 |
+| **BLMN** | Bloomin' Brands | 19.811 | €193.95 | €196.76 | +2.81 € (+1.4%) | 2026-11-27 |
+| **FLOC** | Flowco Holdings | 9.834 | €194.49 | €195.97 | +1.48 € (+0.8%) | 2026-11-27 |
+| **EFC** | Ellington Financial | 18.386 | €194.12 | €194.21 | +0.09 € (+0.0%) | 2026-11-27 |
 | *cash* | | | | €30.00 | | |
 
 ## Trade history (newest first)
