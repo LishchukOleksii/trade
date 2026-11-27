@@ -6,11 +6,14 @@
 - Insider bot: every INSIDER_EVERY_MIN minutes while the US market is open,
   so new filings are bought soon after they appear and the stop-loss is
   checked through the day.
+- Learning bot: every pass too. Stop-loss every pass; once a day it learns
+  and re-ranks; new insider filings and swaps through the day.
 - Trend and momentum bots: once per day. Their rules decide on month-end
   closes, so checking them more often would only add noise and costs.
 
 Starts waiting until the US open (9:30 New York time) and exits after the
-close (16:00), so Task Scheduler can start it any time before the open.
+close (16:00, or 13:00 on early-close days), so Task Scheduler can start it any
+time before the open. Does nothing on US market holidays (market_hours.py).
 Only one runner can run at a time (lock file in data/).
 """
 import argparse
@@ -21,12 +24,14 @@ from datetime import datetime, time as dtime
 from zoneinfo import ZoneInfo
 
 import config
+import learning_bot
 import live
+import market_hours
 import momentum_bot
 import trend_bot
 
 NY = ZoneInfo("America/New_York")
-OPEN, CLOSE = dtime(9, 30), dtime(16, 0)
+OPEN = dtime(9, 30)
 INSIDER_EVERY_MIN = 15
 LOCK = config.DATA_DIR / "runner.lock"
 
@@ -91,19 +96,23 @@ def run_once(execute: bool):
     idempotent, so the extra passes are harmless), insider bot every pass."""
     now = datetime.now(NY)
     import portfolio
-    if now.weekday() < 5 and now.time() >= CLOSE:
+    hours = market_hours.session(now.date())
+    if hours and now.time() >= hours[1]:
         import report
         safely("scoreboard", report.update)  # after the close: record today's values
         safely("portfolio page", portfolio.write)
         return
-    if now.weekday() >= 5 or not (OPEN <= now.time() < CLOSE):
-        say(f"US market closed ({now:%a %H:%M} New York). Nothing to do.")
+    if not hours or not (hours[0] <= now.time() < hours[1]):
+        why = "holiday" if now.weekday() < 5 and not hours else "closed"
+        say(f"US market {why} ({now:%a %H:%M} New York). Nothing to do.")
         return
     if now.time() < dtime(10, 15):
         safely("trend bot", lambda: trend_bot.run(execute))
         safely("momentum bot", lambda: momentum_bot.run(execute))
     safely("insider bot", lambda: live.run(execute))
     time.sleep(1)  # positions endpoint allows 1 call / second
+    safely("learning bot", lambda: learning_bot.run(execute))
+    time.sleep(1)
     safely("portfolio page", portfolio.write)
 
 
@@ -128,10 +137,12 @@ def main():
 
     try:
         now = datetime.now(NY)
-        if now.weekday() >= 5:
-            say("Weekend: US market closed. Exiting.")
+        hours = market_hours.session(now.date())
+        if not hours:
+            say("US market closed today (weekend or holiday). Exiting.")
             return
-        if now.time() >= CLOSE:
+        close = hours[1]
+        if now.time() >= close:
             say("US market already closed today. Exiting.")
             return
         if now.time() < OPEN:
@@ -141,9 +152,11 @@ def main():
 
         safely("trend bot", lambda: trend_bot.run(args.execute))
         safely("momentum bot", lambda: momentum_bot.run(args.execute))
-        while datetime.now(NY).time() < CLOSE:
+        while datetime.now(NY).time() < close:
             safely("insider bot", lambda: live.run(args.execute))
-            say(f"next insider check in {INSIDER_EVERY_MIN} min")
+            time.sleep(1)
+            safely("learning bot", lambda: learning_bot.run(args.execute))
+            say(f"next insider and learning check in {INSIDER_EVERY_MIN} min")
             time.sleep(INSIDER_EVERY_MIN * 60)
         say("US market closed. Runner exiting.")
     finally:

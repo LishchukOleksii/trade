@@ -4,7 +4,7 @@
 
 Writes data/PORTFOLIO.md, which GitHub shows as tables. Holdings come live
 from Trading 212 (read-only); the trade history comes from the bots' own logs
-(data/trade_log.csv, trend_log.csv, momentum_log.csv), executed orders only.
+(data/trade_log.csv, trend_log.csv, momentum_log.csv, learning_log.csv), executed orders only.
 runner.py refreshes it after every cloud run.
 """
 import json
@@ -20,6 +20,7 @@ BOTS = [  # name, state file, log file
     ("Momentum bot", "momentum_state.json", "momentum_log.csv"),
     ("Trend bot", "trend_state.json", "trend_log.csv"),
     ("Insider bot", "state.json", "trade_log.csv"),
+    ("Learning bot", "learning_state.json", "learning_log.csv"),
 ]
 
 
@@ -39,8 +40,9 @@ def holdings(bot: str, state: dict, positions: dict) -> tuple[list[dict], float]
     if bot == "Trend bot":
         held = {state["holding"]: {}} if state.get("holding") else {}
         cash = state.get("cash", 0.0)
-    elif bot == "Momentum bot":
-        held, cash = state.get("positions", {}), state.get("cash", 0.0)
+    elif bot in ("Momentum bot", "Learning bot"):
+        held = state.get("positions", {})
+        cash = state.get("cash", config.LEARNING_BUDGET if bot == "Learning bot" else 0.0)
     else:
         held = state.get("positions", {})
         invested = sum(positions[t]["walletImpact"]["totalCost"] for t in held if t in positions)

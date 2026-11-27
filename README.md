@@ -51,10 +51,62 @@ never buys a stock another bot holds. State: `data/momentum_state.json`,
 orders: `data/momentum_log.csv`.
 
 `runner.py` keeps the bots running during US market hours: trend and momentum
-once a day (they decide on month-end closes), the insider bot every 15 minutes.
+once a day (they decide on month-end closes), the insider and learning bots
+every 15 minutes. It knows the US market holidays and early closes
+(`market_hours.py`), so no orders are sent while the market is shut.
 Task Scheduler starts `run_daily.bat` at 14:00 on weekdays; the runner waits
 for the US open and exits after the close. Before this, `run_daily.bat` ran all three bots once a day at 16:00 (Task Scheduler task
 "insider-bot daily"). Delete a line in it to stop that bot.
+
+## Learning bot (`learning_bot.py`)
+
+A fourth bot with its own €1,000 (`LEARNING_BUDGET`) that trades through the
+week instead of once a month. It combines the insider signal with short-term
+momentum and keeps learning from its results.
+
+- **Candidates:** stocks insiders bought in the last 30 days (same OpenInsider
+  data and score as the insider bot), at least $5 **today** and $2M traded a
+  day, plus whatever it holds.
+- **Prediction:** each stock's return over the next 5 trading days minus the
+  S&P 500, from 15 features: insider score, cluster, $ size, freshness,
+  seniority, a fading "fresh and strong" signal, and 1-day/1-week/1-month/
+  3-month returns, distance to the 20-day high, trend, volume surge,
+  volatility and size. Features are ranked among the day's candidates.
+- **Trading (every 15 minutes):** it sells a holding expected to lose money,
+  fills empty slots with stocks expected to beat a round trip's cost, and
+  **swaps** its weakest holding for a better stock whenever the expected gain
+  beats the cost of switching (0.5%) plus a 0.25% margin. At most 3 swaps a
+  day; −10% stop-loss on every run; nothing bought today is sold today except
+  by the stop.
+- **Learning:** 5 trading days after each snapshot it sees what really
+  happened to every candidate (not only the ones it bought) and updates its
+  weights (Bayesian linear regression; old lessons fade with a one-year
+  half-life). It decides with one random draw of weights per day (Thompson
+  sampling): while unsure it tries different stocks, as evidence piles up it
+  settles on what works. This is a contextual bandit, the simplest kind of
+  reinforcement learning. If the data shows no edge, its predictions shrink
+  toward zero and it trades less, because fewer swaps beat the costs.
+- **Files:** `data/learning_state.json` (cash, positions, model),
+  `data/learning_observations.csv` (what it looked at and the outcomes),
+  `data/learning_log.csv` (orders).
+
+**Pre-train it first** (on your computer, uses the cached insider history):
+
+```bash
+python learning_backtest.py --days 730
+```
+
+This replays the last 2 years with exactly the live rules (decide at the
+close, trade at the next open, costs on every trade) and compares the learning
+version with a "best guess" version, a never-learning version, SPY and IWM.
+It prints how well the predictions ranked next week's winners (IC), what the
+model learned per feature, and saves `data/learning_model.json`. Commit that
+file and the live bot starts from it instead of the built-in guesses in
+`learning_core.PRIOR`. Read the two halves separately: a version that only
+wins in one half is probably luck.
+
+`python learning_bot.py` alone is a dry run: it shows today's predictions and
+the trades it would make.
 
 ## Setup (Windows)
 
@@ -189,5 +241,9 @@ the last month), only choosing among stocks already in the index on that day.
 | `broker_t212.py` | Trading 212 API client |
 | `live.py` | Daily trading run |
 | `signals_today.py` | Print today's signals |
+| `learning_core.py` | Learning bot: features, learner, swap rule (shared by live and backtest) |
+| `learning_bot.py` | Learning bot: live run |
+| `learning_backtest.py` | Learning bot: backtest and pre-training |
+| `market_hours.py` | US trading days, holidays and early closes |
 | `data/state.json` | Positions the bot opened (it never sells anything else) |
 | `data/trade_log.csv` | Every buy/sell the bot made or would have made |
