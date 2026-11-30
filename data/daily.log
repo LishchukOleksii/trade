@@ -34539,3 +34539,66 @@ Updated 2026-11-30 14:32 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €975.90 | €30.36 | **€934.36** | -71.90 € (-7.4%) |
 | Insider bot | 5 | €1,016.28 | €-15.65 | **€977.24** | -23.39 € (-2.3%) |
 | Learning bot | 5 | €971.54 | €30.00 | **€1,015.16** | +13.62 € (+1.4%) |
+[2026-11-30 14:45:50] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-11-30 ==
+Signal: QQQ closed 690.49 on 2026-10-30, 200-day average 678.38 -> RISK ON (Nasdaq-100)
+Holding SXRVd_EQ: 0.6339 units, worth 902.67; bot cash 30.36
+Already positioned for this month. Nothing to do.
+[2026-11-30 14:45:50] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-11-30 ==
+Holding 10 stocks worth 800.37, bot cash 39.47
+Already rebalanced this month. Nothing to do.
+[2026-11-30 14:45:52] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-11-30 ==
+  hold PAM_US_EQ    -2.7%, day 4/30
+  hold GLXY_US_EQ   -2.4%, day 4/30
+  hold SHMD_US_EQ   +1.5%, day 4/30
+  hold CSQR_US_EQ   -0.5%, day 4/30
+  hold PRE_US_EQ    +0.6%, day 3/30
+
+7 fresh signals with score >= 3.0
+ticker                             company  score  insiders  cluster  value_usd                                who
+   CCG                   Cheche Group Inc.   6.54         1        1  1243200.0                          Zhang Lei
+  IESC                  Ies Holdings, Inc.   5.21         2        2   694150.0 Gendell David B., Simmes Matthew J
+   SEI Solaris Energy Infrastructure, Inc.   4.17         1        4    32351.0                          Teague Aj
+  CMCL           Caledonia Mining Corp Plc   3.82         1        1    88238.0                Wildeschutt Geralda
+  BETA             Beta Technologies, Inc.   3.81         1        1  1601932.0               Stone Michael Robert
+  DXYZ                Destiny Tech100 Inc.   3.36         1        1  3947084.0      Saba Capital Management, L.P.
+  PCYO                     Pure Cycle Corp   3.00         1        1    25025.0                   Fink Christopher
+
+All position slots are full.
+[2026-11-30 14:45:56] --- learning bot ---
+== Learning bot EXECUTING on Trading 212 DEMO, 2026-11-30 ==
+First run today: learning from past outcomes
+
+216 candidates (features as of 2026-11-27 close). Best expected over 5 days vs S&P 500:
+  YUMC   +1.05%  
+  MKL    +1.05%  
+  SIRI   +0.99%  
+  ECL    +0.93%  
+  CLX    +0.89%  
+  ITT    +0.86%  
+  PATK   +0.85%  
+  BOOT   +0.84%  
+  CGON   +0.70%  (held)
+  FLOC   +0.41%  (held)
+  BLMN   +0.53%  (held)
+  EFC    +0.06%  (held)
+  LILA   +0.46%  (held)
+  SELL EFC_US_EQ    qty=-18.386    swap for YUMC: +0.06% vs +1.05%, ~191.32
+
+Bot equity 1018.43 EUR, 203.69 per stock, cash 221.32
+  BUY  YUMC         qty=4.139      expected +1.05%, replaces EFC, ~197.58 EUR @ $51.98
+[2026-11-30 14:46:41] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-11-30 14:46 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €971.58 | €39.47 | **€837.68** | -173.37 € (-17.8%) |
+| Trend bot | 1 | €975.90 | €30.36 | **€932.27** | -73.99 € (-7.6%) |
+| Insider bot | 5 | €1,016.28 | €-15.65 | **€1,001.54** | +0.91 € (+0.1%) |
+| Learning bot | 5 | €777.42 | €23.74 | **€820.51** | +19.35 € (+2.5%) |

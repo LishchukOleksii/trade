@@ -4,3 +4,5 @@ time,action,ticker,qty,note,executed
 2026-11-27T15:46:26,BUY,BLMN_US_EQ,19.811,"expected +0.96% vs market over 5d, ~194.00 EUR @ $10.72",True
 2026-11-27T15:46:26,BUY,EFC_US_EQ,18.386,"expected +0.96% vs market over 5d, ~194.00 EUR @ $11.55",True
 2026-11-27T15:46:27,BUY,LILA_US_EQ,22.16,"expected +0.96% vs market over 5d, ~194.00 EUR @ $9.57",True
+2026-11-30T14:46:34,SELL,EFC_US_EQ,-18.386,"swap for YUMC: +0.06% vs +1.05%, ~191.32",True
+2026-11-30T14:46:40,BUY,YUMC,4.139,"expected +1.05%, replaces EFC, ~197.58 EUR @ $51.98",True

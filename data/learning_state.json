@@ -21,24 +21,24 @@
    "cost": 194.0,
    "price_usd": 10.715
   },
-  "EFC_US_EQ": {
-   "symbol": "EFC",
-   "qty": 18.386,
-   "entered": "2026-11-27",
-   "cost": 194.0,
-   "price_usd": 11.545
-  },
   "LILA_US_EQ": {
    "symbol": "LILA",
    "qty": 22.16,
    "entered": "2026-11-27",
    "cost": 194.0,
    "price_usd": 9.575
+  },
+  "YUMC": {
+   "symbol": "YUMC",
+   "qty": 4.139,
+   "entered": "2026-11-30",
+   "cost": 197.58,
+   "price_usd": 51.98
   }
  },
- "cash": 30.0,
- "day": "2026-11-27",
- "swaps_left": 3,
+ "cash": 23.74,
+ "day": "2026-11-30",
+ "swaps_left": 2,
  "learned_through": null,
  "model": {
   "names": [
@@ -391,11 +391,5 @@
   "noise0": 0.06,
   "gamma": 0.9972312513520695
  },
- "checked": [
-  "CMCL",
-  "MED",
-  "PCYO",
-  "SHMD",
-  "THFF"
- ]
+ "checked": []
 }
