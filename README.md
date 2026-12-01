@@ -25,13 +25,28 @@ treat the first €100 as a test of the code, not as income.
 
 ## Trend bot (`trend_bot.py`)
 
-A second, separate bot with its own €100 (`TREND_BUDGET`). On the first run of
-each month: if the Nasdaq-100 (QQQ) closed last month above its 200-day
-average, it holds the iShares NASDAQ 100 ETF (SXRV, Xetra, EUR); otherwise it
-holds the Xtrackers EUR Overnight Rate ETF (XEON, cash). Both trade in EUR, so
-there is no FX fee. Backtest (`quant.py`, 2006–2026): +12.6%/yr vs S&P 500
-+11.1%, worst drop −29% vs −55%, but behind Nasdaq buy & hold (+15.6%/yr).
-State lives in `data/trend_state.json`, orders in `data/trend_log.csv`.
+Learns **long-term patterns** from years of history and is judged **a week at a
+time**. Its own €1,000 (`TREND_BUDGET`), up to 10 S&P 500 stocks.
+
+- **Features (slow on purpose):** 3-, 6- and 12-month momentum (skipping the
+  last month), change in momentum, distance to the 52-week high and to the
+  200-day average, 6-month volatility, beta, size, volume trend.
+- **Trained on existing data:** `python trend_backtest.py` replays 2013 →
+  today on the price files in `data/prices/` (add `--download` to fetch them)
+  with exactly the live rules, and saves `data/trend_model.json`. The live bot
+  starts from it and keeps learning every day from what happened a week later
+  (memory half-life ~5 years, so long-term patterns dominate).
+- **Reward minus an overhold penalty:**
+  `score = expected return next week − 0.05% × (days held − 5)`, counted only
+  after the first week. A stale holding has to keep earning its place: the
+  longer it is held, the easier it is for a better stock to replace it. A swap
+  still has to beat the switching cost (0.5%) + 0.1%.
+- Decides once a day (first run after the open); −15% stop-loss on every run;
+  at most 1 swap a day. Buying from cash spreads the round-trip cost over ~4
+  weeks (`TREND_EXPECTED_HOLD_WEEKS`), so it stays invested.
+
+Before 2026-11-27 this bot held the Nasdaq-100 ETF or cash on a 200-day rule
+(results in `quant.py`); the new version sells that ETF on its first run.
 
 ## Following the bots
 
@@ -43,16 +58,38 @@ State lives in `data/trend_state.json`, orders in `data/trend_log.csv`.
 
 ## Momentum bot (`momentum_bot.py`)
 
-A third bot with its own €100 (`MOMENTUM_BUDGET`). On the first run of each
-month it ranks S&P 500 members by return from 12 months to 1 month ago (as of
-last month's close), keeps holdings still in the top 10, sells the rest and
-buys new names with equal slices. It records how many shares it owns and
-never buys a stock another bot holds. State: `data/momentum_state.json`,
-orders: `data/momentum_log.csv`.
+**Intraday**: rides the next hour's moves and never holds overnight. Its own
+€1,000 (`MOMENTUM_BUDGET`), up to 5 stocks.
 
-`runner.py` keeps the bots running during US market hours: trend and momentum
-once a day (they decide on month-end closes), the insider and learning bots
-every 15 minutes. It knows the US market holidays and early closes
+- **Stocks:** each morning, the 150 most volatile S&P 500 stocks among those
+  trading ≥ $100M a day (big moves are needed to beat the costs).
+- **Features (5-minute bars, every 15 minutes):** return over the last 15 and
+  60 minutes and since the open, overnight gap, yesterday's return, distance
+  to VWAP, volume vs the usual volume by this time of day, position in the
+  day's range, break of the first 30 minutes' high, 1-hour volatility, 20-day
+  momentum, size. Measured in standard deviations (capped at 3), so the size
+  of a move counts.
+- **Waiting penalty:** `score of a holding = expected return next hour −
+  0.1% × hours held`. Waiting costs points from the first minute.
+- Buys only when the expected hour beats a round trip (0.5%) + 0.1%; no buys in
+  the first 30 minutes or the last hour; −3% stop on every run; sells
+  everything in the last 25 minutes.
+- **Learns every run** from the snapshots whose hour is over.
+  `python momentum_backtest.py` replays Yahoo's last 60 days of 5-minute bars
+  with the same rules and saves `data/momentum_model.json`.
+- **Expect few trades.** A buy and a sell cost ~0.5% on a EUR account, while a
+  big stock rarely moves that much more than the market in an hour. The bot
+  only trades when its prediction beats that, so most hours it waits. A USD
+  balance in Trading 212 removes the 0.15% FX fee each way (set
+  `FX_FEE_PCT = 0` then), which roughly halves the bar.
+
+Before 2026-11-27 this bot held the 10 S&P 500 stocks with the best 12-month
+return, re-ranked monthly (results in `momentum.py`); the new version sells
+them on its first run.
+
+`runner.py` keeps the bots running during US market hours: all four bots every
+15 minutes (the trend bot decides once a day, the others whenever there is
+something worth the costs). It knows the US market holidays and early closes
 (`market_hours.py`), so no orders are sent while the market is shut.
 Task Scheduler starts `run_daily.bat` at 14:00 on weekdays; the runner waits
 for the US open and exits after the close. Before this, `run_daily.bat` ran all three bots once a day at 16:00 (Task Scheduler task
@@ -245,5 +282,8 @@ the last month), only choosing among stocks already in the index on that day.
 | `learning_bot.py` | Learning bot: live run |
 | `learning_backtest.py` | Learning bot: backtest and pre-training |
 | `market_hours.py` | US trading days, holidays and early closes |
+| `bot_engine.py` | Books, orders and market data shared by the trend and momentum bots |
+| `trend_bot.py`, `trend_backtest.py` | Trend bot: live run; backtest and pre-training |
+| `momentum_bot.py`, `momentum_backtest.py` | Momentum bot: live run; backtest and pre-training |
 | `data/state.json` | Positions the bot opened (it never sells anything else) |
 | `data/trade_log.csv` | Every buy/sell the bot made or would have made |

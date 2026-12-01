@@ -36,28 +36,35 @@ def symbol(t212: str) -> str:
 
 
 def holdings(bot: str, state: dict, positions: dict) -> tuple[list[dict], float]:
-    """Rows for the bot's open positions, and the bot's cash."""
-    if bot == "Trend bot":
-        held = {state["holding"]: {}} if state.get("holding") else {}
-        cash = state.get("cash", 0.0)
-    elif bot in ("Momentum bot", "Learning bot"):
-        held = state.get("positions", {})
-        cash = state.get("cash", config.LEARNING_BUDGET if bot == "Learning bot" else 0.0)
-    else:
+    """Rows for the bot's open positions (and old positions still being sold), and the bot's cash."""
+    if bot == "Insider bot":
         held = state.get("positions", {})
         invested = sum(positions[t]["walletImpact"]["totalCost"] for t in held if t in positions)
         cash = config.BUDGET + state.get("realized", 0.0) - invested
+    else:
+        held = dict(state.get("positions", {}))
+        for t, info in state.get("legacy", {}).items():
+            held[t] = {**info, "legacy": True}
+        cash = state.get("cash", 0.0)
     rows = []
     for t212, info in held.items():
         p = positions.get(t212)
         if p is None:
-            rows.append({"stock": symbol(t212), "name": "(order not filled yet)", "shares": "", "invested": None,
-                         "value": None, "since": info.get("entered", "")})
+            if info.get("legacy"):
+                rows.append({"stock": symbol(t212), "name": "(old strategy, sold; cash pending)", "shares": "",
+                             "invested": info.get("value"), "value": info.get("value"), "since": ""})
+            else:
+                # Counted at cost until filled, so the bot's total doesn't dip; the insider bot's cash
+                # is derived from filled positions only, so its unfilled orders count as nothing.
+                cost = None if bot == "Insider bot" else info.get("cost")
+                rows.append({"stock": symbol(t212), "name": "(order not filled yet)", "shares": "",
+                             "invested": cost, "value": cost, "since": info.get("entered", "")[:10]})
             continue
         w = p["walletImpact"]
-        rows.append({"stock": symbol(t212), "name": p["instrument"].get("name", ""), "shares": p["quantity"],
+        name = p["instrument"].get("name", "") + (" (old strategy, being sold)" if info.get("legacy") else "")
+        rows.append({"stock": symbol(t212), "name": name, "shares": p["quantity"],
                      "invested": w["totalCost"], "value": w["currentValue"],
-                     "since": info.get("entered", p.get("createdAt", "")[:10])})
+                     "since": info.get("entered", p.get("createdAt", ""))[:10]})
     return sorted(rows, key=lambda r: -(r["value"] or 0)), cash
 
 
@@ -94,8 +101,9 @@ def write():
         sec = [f"## {bot}", "", "| Stock | Name | Shares | Invested | Value now | Profit/loss | Since |",
                "|---|---|---|---|---|---|---|"]
         for r in rows:
-            if r["value"] is None:
-                sec.append(f"| {r['stock']} | {r['name']} | | | | | {r['since']} |")
+            if r["shares"] == "":
+                sec.append(f"| {r['stock']} | {r['name']} | | {money(r['invested'])} | {money(r['value'])} | | "
+                           f"{r['since']} |")
                 continue
             d = r["value"] - r["invested"]
             sec.append(f"| **{r['stock']}** | {r['name'][:38]} | {r['shares']:g} | {money(r['invested'])} | "

@@ -25,3 +25,4 @@ data/ml/
 
 # Learning bot backtest output (re-creatable)
 data/learning_backtest.csv
+data/trend_backtest.csv

@@ -31,16 +31,43 @@ STOP_LOSS_PCT = 0.25            # crash stop only; a tight 12% stop hurt in the 
 TAKE_PROFIT_PCT = None          # e.g. 0.30 to sell at +30%; hurt in the backtest
 CASH_BUFFER_PCT = 0.03          # keep a little cash so FX fees don't reject orders
 
-# --- Trend bot (trend_bot.py) ----------------------------------------------
+# --- Trend bot (trend_bot.py, trend_backtest.py) ----------------------------
+# Long-term features of S&P 500 stocks, a model trained on years of history,
+# judged on the next week's return; holdings pay a penalty for every day held
+# beyond TREND_FREE_DAYS (the "overhold" term).
 TREND_BUDGET = 1000.0           # money (account currency) the trend bot manages
-TREND_SIGNAL = "QQQ"            # Yahoo symbol the 200-day rule is computed on (as in quant.py)
-TREND_SMA_DAYS = 200
-TREND_RISK_ON = ("SXRVd_EQ", "SXRV.DE")   # iShares NASDAQ 100 (Acc), Xetra, EUR
-TREND_RISK_OFF = ("DBXTd_EQ", "XEON.DE")  # Xtrackers II EUR Overnight Rate Swap (Acc), Xetra, EUR
+TREND_POSITIONS = 10            # stocks held at most (equal slices)
+TREND_HORIZON_DAYS = 5          # each prediction covers the next week
+TREND_FREE_DAYS = 5             # holding this many trading days costs nothing...
+TREND_PENALTY_PER_DAY = 0.0005  # ...after that, each extra day held lowers its score by 0.05%
+                                #    (a month over: -1%), so a stale holding must keep earning its place
+TREND_EXPECTED_HOLD_WEEKS = 4   # buy/sell costs are spread over this many weekly predictions
+TREND_MIN_EDGE = 0.001          # margin on top of costs
+TREND_STOP_PCT = 0.15           # sell at -15% from the buy price, checked every run
+TREND_MAX_SWAPS_PER_DAY = 1     # caps costs while the model is unsure (it decides once a day)
+TREND_MIN_DOLLAR_VOLUME = 20_000_000
+TREND_EXPLORE = 0.5             # how adventurous the daily random draw is (0 = best guess)
+TREND_HALF_LIFE_DAYS = 1250     # long memory for long-term patterns: lessons count half after ~5 years
+TREND_LESSONS_PER_DAY = 40      # ~500 overlapping weekly outcomes a day count as ~40 independent lessons
 
-# --- Momentum bot (momentum_bot.py) ----------------------------------------
+# --- Momentum bot (momentum_bot.py, momentum_backtest.py) ---------------------
+# Intraday: every 15 minutes, predicts the next hour for very liquid, lively
+# S&P 500 stocks; holdings pay a waiting penalty for every hour held; flat
+# before the close.
 MOMENTUM_BUDGET = 1000.0        # money (account currency) the momentum bot manages
-MOMENTUM_POSITIONS = 10         # hold the top N S&P 500 stocks by 12-1 month momentum
+MOMENTUM_POSITIONS = 5          # stocks held at most
+MOMENTUM_HORIZON_MIN = 60       # each prediction covers the next 60 minutes
+MOMENTUM_PENALTY_PER_HOUR = 0.001  # waiting penalty: each hour held lowers a holding's score by 0.1%
+MOMENTUM_STOP_PCT = 0.03        # intraday stop-loss, checked every run
+MOMENTUM_UNIVERSE = 150         # the most volatile stocks among the very liquid ones, chosen daily
+MOMENTUM_MIN_DOLLAR_VOLUME = 100_000_000  # 20-day average $ traded per day
+MOMENTUM_MAX_SWAPS_PER_DAY = 10
+MOMENTUM_MIN_EDGE = 0.001       # margin on top of costs (smaller than the daily bots': short horizon)
+MOMENTUM_FIRST_BUY_MINUTES = 30  # no buying in the first 30 minutes (opening noise, no history yet)
+MOMENTUM_LAST_BUY_MINUTES = 60   # no buying in the last hour (a full horizon must fit before the close)
+MOMENTUM_FLAT_MINUTES = 25       # sell everything in the last 25 minutes: never hold overnight
+MOMENTUM_EXPLORE = 0.5
+MOMENTUM_HALF_LIFE_RUNS = 520    # old lessons count half after ~20 trading days of 15-minute runs
 
 # --- Learning bot (learning_bot.py, learning_core.py) ---------------------
 # Insider + momentum stocks, predicted over the next week, swapped whenever a

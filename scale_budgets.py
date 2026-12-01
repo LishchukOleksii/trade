@@ -10,7 +10,8 @@ continue exactly as if they had started with that budget:
     trend     one ETF, (1 - cash buffer) of the budget
     momentum  10 stocks, budget / 10 each (minus cash buffer)
     insider   open positions, budget / MAX_POSITIONS each (minus cash buffer)
-Kept in the repo as a record of when and how the budgets changed.
+Kept in the repo as a record of when and how the budgets changed. Written for the
+first trend and momentum bots (replaced on 2026-11-27); don't run it on the new ones.
 """
 import argparse
 import json

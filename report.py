@@ -43,19 +43,11 @@ def bot_values(positions: dict) -> dict:
                    for t in ins.get("positions", {}) if t in positions)
     insider = config.BUDGET + ins.get("realized", 0.0) + open_pnl
 
-    tr = _state("trend_state.json")
-    held = tr.get("holding")
-    trend = tr.get("cash", config.TREND_BUDGET) + (
-        positions[held]["walletImpact"]["currentValue"] if held in positions else 0.0)
-
-    mo = _state("momentum_state.json")
-    momentum = mo.get("cash", config.MOMENTUM_BUDGET) + sum(
-        positions[t]["walletImpact"]["currentValue"] for t in mo.get("positions", {}) if t in positions)
-
-    le = _state("learning_state.json")
-    learning = le.get("cash", config.LEARNING_BUDGET) + sum(
-        positions[t]["walletImpact"]["currentValue"] if t in positions else i.get("cost", 0.0)
-        for t, i in le.get("positions", {}).items())
+    from bot_engine import Books
+    tr, mo, le = _state("trend_state.json"), _state("momentum_state.json"), _state("learning_state.json")
+    trend = Books.equity(tr, positions) if tr else config.TREND_BUDGET
+    momentum = Books.equity(mo, positions) if mo else config.MOMENTUM_BUDGET
+    learning = Books.equity(le, positions)
 
     out = {"Insider bot": insider, "Trend bot": trend, "Momentum bot": momentum,
            "50/50 momentum + trend": (trend + momentum) / 2}
