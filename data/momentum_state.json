@@ -1,56 +1,60 @@
 {
-  "positions": {
-    "MU_US_EQ": {
-      "symbol": "MU",
-      "qty": 0.1165,
-      "entered": "2026-10-27"
-    },
-    "MRNA_US_EQ": {
-      "symbol": "MRNA",
-      "qty": 0.5225,
-      "entered": "2026-10-27"
-    },
-    "WDC_US_EQ": {
-      "symbol": "WDC",
-      "qty": 0.2899,
-      "entered": "2026-10-27"
-    },
-    "STX_US_EQ": {
-      "symbol": "STX",
-      "qty": 0.1724,
-      "entered": "2026-10-27"
-    },
-    "DELL_US_EQ": {
-      "symbol": "DELL",
-      "qty": 0.2149,
-      "entered": "2026-10-27"
-    },
-    "AMD_US_EQ": {
-      "symbol": "AMD",
-      "qty": 0.1927,
-      "entered": "2026-10-27"
-    },
-    "TER_US_EQ": {
-      "symbol": "TER",
-      "qty": 0.3544,
-      "entered": "2026-10-27"
-    },
-    "INTC_US_EQ": {
-      "symbol": "INTC",
-      "qty": 1.155,
-      "entered": "2026-10-27"
-    },
-    "HPE_US_EQ": {
-      "symbol": "HPE",
-      "qty": 1.856,
-      "entered": "2026-11-02"
-    },
-    "VLO_US_EQ": {
-      "symbol": "VLO",
-      "qty": 0.2623,
-      "entered": "2026-11-02"
-    }
+ "version": 2,
+ "positions": {},
+ "legacy": {
+  "MU_US_EQ": {
+   "qty": 0.1165,
+   "sent": true,
+   "value": 80.92
   },
-  "cash": 39.47,
-  "decided_month": "2026-11"
+  "MRNA_US_EQ": {
+   "qty": 0.5225,
+   "sent": true,
+   "value": 114.99
+  },
+  "WDC_US_EQ": {
+   "qty": 0.2899,
+   "sent": true,
+   "value": 87.99
+  },
+  "STX_US_EQ": {
+   "qty": 0.1724,
+   "sent": true,
+   "value": 92.22
+  },
+  "DELL_US_EQ": {
+   "qty": 0.2149,
+   "sent": true,
+   "value": 74.69
+  },
+  "AMD_US_EQ": {
+   "qty": 0.1927,
+   "sent": true,
+   "value": 85.0
+  },
+  "TER_US_EQ": {
+   "qty": 0.3544,
+   "sent": true,
+   "value": 82.22
+  },
+  "INTC_US_EQ": {
+   "qty": 1.155,
+   "sent": true,
+   "value": 66.56
+  },
+  "HPE_US_EQ": {
+   "qty": 1.856,
+   "sent": true,
+   "value": 81.22
+  },
+  "VLO_US_EQ": {
+   "qty": 0.2623,
+   "sent": true,
+   "value": 86.06
+  }
+ },
+ "cash": 39.47,
+ "day": null,
+ "learned_through": null,
+ "model": null
 }

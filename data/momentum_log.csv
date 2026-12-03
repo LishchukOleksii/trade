@@ -33,3 +33,13 @@ time,action,ticker,qty,note,executed
 2026-11-02T14:33:43,SELL,AMAT_US_EQ,-0.2726,"left top 10, ~95.31",True
 2026-11-02T14:33:49,BUY,HPE_US_EQ,1.856,"momentum +171%, ~90.48 @ $54.69",True
 2026-11-02T14:33:50,BUY,VLO_US_EQ,0.2623,"momentum +144%, ~90.48 @ $387.00",True
+2026-12-03T15:40:48,SELL,MU_US_EQ,-0.1165,"switching strategy, ~80.92",True
+2026-12-03T15:40:48,SELL,MRNA_US_EQ,-0.5225,"switching strategy, ~114.99",True
+2026-12-03T15:40:49,SELL,WDC_US_EQ,-0.2899,"switching strategy, ~87.99",True
+2026-12-03T15:40:49,SELL,STX_US_EQ,-0.1724,"switching strategy, ~92.22",True
+2026-12-03T15:40:49,SELL,DELL_US_EQ,-0.2149,"switching strategy, ~74.69",True
+2026-12-03T15:40:49,SELL,AMD_US_EQ,-0.1927,"switching strategy, ~85.00",True
+2026-12-03T15:40:49,SELL,TER_US_EQ,-0.3544,"switching strategy, ~82.22",True
+2026-12-03T15:40:50,SELL,INTC_US_EQ,-1.155,"switching strategy, ~66.56",True
+2026-12-03T15:40:50,SELL,HPE_US_EQ,-1.856,"switching strategy, ~81.22",True
+2026-12-03T15:40:50,SELL,VLO_US_EQ,-0.2623,"switching strategy, ~86.06",True

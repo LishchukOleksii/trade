@@ -1,5 +1,14 @@
 {
-  "holding": "SXRVd_EQ",
-  "cash": 30.36,
-  "decided_month": "2026-11"
+ "version": 2,
+ "positions": {},
+ "legacy": {
+  "SXRVd_EQ": {
+   "sent": true,
+   "value": 925.05
+  }
+ },
+ "cash": 30.36,
+ "day": null,
+ "learned_through": null,
+ "model": null
 }

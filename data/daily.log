@@ -36128,3 +36128,86 @@ Updated 2026-12-01 03:36 UTC. Each bot manages €1,000. Values are live from Tr
 | Insider bot | 5 | €1,016.28 | €-15.65 | **€1,000.50** | -0.13 € (-0.0%) |
 | Learning bot | 5 | €975.14 | €23.74 | **€1,036.26** | +37.38 € (+3.8%) |
 [2026-12-02 11:37:17] US market closed (Wed 06:37 New York). Nothing to do.
+[2026-12-03 15:40:13] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-12-03 ==
+  hold PAM_US_EQ    -6.5%, day 7/30
+  hold GLXY_US_EQ   -7.2%, day 7/30
+  hold SHMD_US_EQ   +19.1%, day 7/30
+  hold CSQR_US_EQ   +5.7%, day 7/30
+  hold PRE_US_EQ    -1.4%, day 6/30
+
+27 fresh signals with score >= 3.0
+ticker                          company  score  insiders  cluster  value_usd                                           who
+   ETN                   Eaton Corp Plc   7.46         1        4   504257.0                             Trabacchin Andrea
+  GPRE                Green Plains Inc.   7.12         4        5   331696.0 Anderson James D, Grassi Carl J., Havasi Imre
+  IESC               Ies Holdings, Inc.   6.93         1        3   485475.0                              Fouts John Louis
+   INR Infinity Natural Resources, Inc.   5.74         2        2   363388.0             Cobb Steven Barrow, Gray Steven D
+   NLY    Annaly Capital Management Inc   5.32         1        1   875000.0                                    Wede Scott
+  MOBI              Mobia Medical, Inc.   5.12         1        2   139440.0                             Ellison Douglas T
+    BH            Biglari Holdings Inc.   5.02         1        1  4289274.0                               Biglari, Sardar
+  TEAM                   Atlassian Corp   4.91         1        1  2000185.0                        Cannon-Brookes Michael
+  FIVN                      Five9, Inc.   4.85         1        1  1495022.0                                Mathradas Amit
+  RELY             Remitly Global, Inc.   4.60         1        1  1089000.0                        Gunningham Sebastian J
+
+All position slots are full.
+[2026-12-03 15:40:15] --- learning bot ---
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: HRNG"}}}
+$HRNG: No data found, symbol may be delisted
+
+1 Failed download:
+['HRNG']: No data found, symbol may be delisted
+== Learning bot EXECUTING on Trading 212 DEMO, 2026-12-03 ==
+First run today: learning from past outcomes
+
+219 candidates (features as of 2026-12-02 close). Best expected over 5 days vs S&P 500:
+  KYMR   +1.37%  
+  LYEL   +1.32%  
+  CTEV   +1.07%  (not on T212)
+  LINC   +1.05%  
+  COHR   +0.95%  (not on T212)
+  MOBI   +0.94%  
+  SNDA   +0.94%  (not on T212)
+  BH     +0.92%  
+  CGON   +0.65%  (held)
+  FLOC   +0.59%  (held)
+  BLMN   +0.51%  (held)
+  LILA   +0.72%  (held)
+  YUMC   +0.12%  (held)
+  SELL YUMC         qty=-4.139     swap for KYMR: +0.12% vs +1.37%, ~194.56
+  SELL BLMN_US_EQ   qty=-19.811    swap for LYEL: +0.51% vs +1.32%, ~201.96
+
+Bot equity 1018.79 EUR, 203.76 per stock, cash 420.26
+  BUY  KYMR_US_EQ   qty=1.1817     expected +1.37%, replaces YUMC, ~197.65 EUR @ $181.00
+  BUY  LYEL_US_EQ   qty=12.724     expected +1.32%, replaces BLMN, ~197.65 EUR @ $16.81
+[2026-12-03 15:40:46] --- trend bot ---
+Trend bot: switching from the old strategy; selling SXRVd_EQ first
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-12-03 ==
+  SELL SXRVd_EQ     qty=-0.6339    switching strategy, ~925.05
+Waiting for the old position to be sold before buying anything new.
+[2026-12-03 15:40:48] --- momentum bot ---
+Momentum bot: switching from the old strategy; selling MU_US_EQ, MRNA_US_EQ, WDC_US_EQ, STX_US_EQ, DELL_US_EQ, AMD_US_EQ, TER_US_EQ, INTC_US_EQ, HPE_US_EQ, VLO_US_EQ first
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-12-03 10:40 New York ==
+  SELL MU_US_EQ     qty=-0.1165    switching strategy, ~80.92
+  SELL MRNA_US_EQ   qty=-0.5225    switching strategy, ~114.99
+  SELL WDC_US_EQ    qty=-0.2899    switching strategy, ~87.99
+  SELL STX_US_EQ    qty=-0.1724    switching strategy, ~92.22
+  SELL DELL_US_EQ   qty=-0.2149    switching strategy, ~74.69
+  SELL AMD_US_EQ    qty=-0.1927    switching strategy, ~85.00
+  SELL TER_US_EQ    qty=-0.3544    switching strategy, ~82.22
+  SELL INTC_US_EQ   qty=-1.155     switching strategy, ~66.56
+  SELL HPE_US_EQ    qty=-1.856     switching strategy, ~81.22
+  SELL VLO_US_EQ    qty=-0.2623    switching strategy, ~86.06
+Waiting for the old positions to be sold before buying anything new.
+[2026-12-03 15:40:51] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-12-03 15:40 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 10 | €837.58 | €39.47 | **€891.39** | +14.34 € (+1.7%) |
+| Trend bot | 1 | €925.05 | €30.36 | **€955.41** | +0.00 € (+0.0%) |
+| Insider bot | 5 | €1,016.28 | €-15.65 | **€1,033.51** | +32.88 € (+3.2%) |
+| Learning bot | 5 | €978.99 | €24.97 | **€1,018.83** | +14.87 € (+1.5%) |
