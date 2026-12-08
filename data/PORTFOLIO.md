@@ -1,6 +1,6 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-12-05 02:59 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-12-08 02:48 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
@@ -8,8 +8,8 @@ Updated 2026-12-05 02:59 UTC. Each bot manages €1,000. Values are live from Tr
 |---|---|---|---|---|---|
 | Momentum bot | 10 | €851.87 | €39.47 | **€891.34** | +0.00 € (+0.0%) |
 | Trend bot | 1 | €925.05 | €30.36 | **€955.41** | +0.00 € (+0.0%) |
-| Insider bot | 5 | €1,016.28 | €-15.65 | **€954.77** | -45.86 € (-4.5%) |
-| Learning bot | 5 | €979.51 | €24.97 | **€1,008.11** | +3.63 € (+0.4%) |
+| Insider bot | 5 | €1,016.28 | €-15.65 | **€929.88** | -70.75 € (-7.0%) |
+| Learning bot | 5 | €979.51 | €24.97 | **€982.06** | -22.42 € (-2.3%) |
 
 ## Momentum bot
 
@@ -38,22 +38,22 @@ Updated 2026-12-05 02:59 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **CSQR** | Csquare | 14.571 | €210.72 | €225.19 | +14.47 € (+6.9%) | 2026-11-26 |
-| **SHMD** | SCHMID Group | 114.95 | €214.16 | €215.43 | +1.27 € (+0.6%) | 2026-11-26 |
-| **PAM** | Pampa Energia | 3.486 | €210.58 | €196.32 | -14.26 € (-6.8%) | 2026-11-26 |
-| **GLXY** | Galaxy Digital | 18.794 | €218.57 | €174.38 | -44.19 € (-20.2%) | 2026-11-26 |
-| **PRE** | Prenetics Global | 16.635 | €162.25 | €159.10 | -3.15 € (-1.9%) | 2026-11-27 |
+| **SHMD** | SCHMID Group | 114.95 | €214.16 | €212.62 | -1.54 € (-0.7%) | 2026-11-26 |
+| **CSQR** | Csquare | 14.571 | €210.72 | €211.05 | +0.33 € (+0.2%) | 2026-11-26 |
+| **PAM** | Pampa Energia | 3.486 | €210.58 | €195.84 | -14.74 € (-7.0%) | 2026-11-26 |
+| **GLXY** | Galaxy Digital | 18.794 | €218.57 | €175.54 | -43.03 € (-19.7%) | 2026-11-26 |
+| **PRE** | Prenetics Global | 16.635 | €162.25 | €150.48 | -11.77 € (-7.3%) | 2026-11-27 |
 | *cash* | | | | €-15.65 | | |
 
 ## Learning bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **LILA** | Liberty Latin America (Class A) | 22.16 | €194.50 | €202.33 | +7.83 € (+4.0%) | 2026-11-27 |
-| **FLOC** | Flowco Holdings | 9.834 | €194.49 | €200.28 | +5.79 € (+3.0%) | 2026-11-27 |
-| **LYEL** | Lyell Immunopharma | 12.724 | €198.17 | €199.23 | +1.06 € (+0.5%) | 2026-12-03 |
-| **CGON** | CG oncology | 2.474 | €194.48 | €193.68 | -0.80 € (-0.4%) | 2026-11-27 |
-| **KYMR** | Kymera Therapeutics | 1.1817 | €197.87 | €187.62 | -10.25 € (-5.2%) | 2026-12-03 |
+| **LILA** | Liberty Latin America (Class A) | 22.16 | €194.50 | €208.81 | +14.31 € (+7.4%) | 2026-11-27 |
+| **FLOC** | Flowco Holdings | 9.834 | €194.49 | €198.18 | +3.69 € (+1.9%) | 2026-11-27 |
+| **CGON** | CG oncology | 2.474 | €194.48 | €193.31 | -1.17 € (-0.6%) | 2026-11-27 |
+| **LYEL** | Lyell Immunopharma | 12.724 | €198.17 | €178.91 | -19.26 € (-9.7%) | 2026-12-03 |
+| **KYMR** | Kymera Therapeutics | 1.1817 | €197.87 | €177.88 | -19.99 € (-10.1%) | 2026-12-03 |
 | *cash* | | | | €24.97 | | |
 
 ## Trade history (newest first)
