@@ -135,3 +135,25 @@ stocks every day to keep the quality scores current.
 
 What matters most: does the mix still beat the S&P 500 in both 2013–18 and
 2019–26, and does residual + quality still cut the worst drop?
+
+## Momentum mix results (runs Dec 2026, data 2013-01-01 → 2026-09-16)
+
+Run directly through QuantConnect (project 41010268: "mix 50/50",
+"resid+quality only", "plain only"). No data glitches: the only daily moves
+above 8% are real market days (March 2020, 2025-04-09, June–July 2026).
+
+| | per year | max drop | Sharpe (QC) | 2013–18 | 2019–26 | 2022 | local (survivor-only) |
+|---|---|---|---|---|---|---|---|
+| S&P 500 | +14.8% | −34% | | +98% | +237% | −18% | +14.7% |
+| Plain momentum | **+15.9%** | −45% | 0.48 | +40% | **+437%** | +14% | +17.5% |
+| 50/50 mix | +13.5% | −36% | 0.46 | +55% | +265% | +1% | +16.6% |
+| Residual + quality | +10.1% | **−29%** | 0.38 | +67% | +123% | −12% | +14.8% |
+
+- **Only plain momentum beat the index on clean data**, and only thanks to
+  2019–26; it trailed badly in 2013–18 (+40% vs +98%).
+- **The improvements did not survive.** Residual + quality lost 4.7 points a
+  year against its local result, the mix 3.1, plain momentum 1.6. The
+  defensive version still had the smallest worst drop (−29%) and the mix was
+  the only one positive in 2022 besides plain, but neither beat the index.
+- Survivorship bias flattered the steadier, quality-tilted version the most:
+  survivor-only data rewards exactly the "solid" companies that stayed in.

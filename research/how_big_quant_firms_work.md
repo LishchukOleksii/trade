@@ -374,3 +374,21 @@ at each month end. Rules fixed before running; same engine and data as §8.
   risk. Diversifying across two approaches worked; timing between them did not.
 - Same caveat: survivor-only data. The fixed mix is the candidate to verify
   on QuantConnect.
+
+---
+
+## 10. Bias-free check of the momentum improvements (QuantConnect)
+
+S&P 500 as it was on each date, 2013-01 → 2026-09, monthly top 10 per sleeve.
+
+| | per year | max drop | 2013–18 | 2019–26 | 2022 |
+|---|---|---|---|---|---|
+| S&P 500 | +14.8% | −34% | +98% | +237% | −18% |
+| Plain momentum | +15.9% | −45% | +40% | +437% | +14% |
+| 50/50 mix | +13.5% | −36% | +55% | +265% | +1% |
+| Residual + quality | +10.1% | −29% | +67% | +123% | −12% |
+
+On clean data the residual + quality improvement and the 50/50 mix both
+trail the index; only plain momentum beats it, and only because of 2019–26.
+The survivor-only test overstated the defensive version by ~5 points a year.
+Details: `quantconnect/README.md`.
