@@ -36412,3 +36412,116 @@ Updated 2026-12-17 01:56 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 1 | €925.05 | €30.36 | **€955.41** | +0.00 € (+0.0%) |
 | Insider bot | 5 | €1,016.28 | €-15.65 | **€949.82** | -50.81 € (-5.0%) |
 | Learning bot | 5 | €979.51 | €24.97 | **€936.54** | -67.94 € (-6.9%) |
+[2026-12-17 18:13:56] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-12-17 ==
+  hold PAM_US_EQ    +4.7%, day 21/30
+  hold GLXY_US_EQ   -21.8%, day 21/30
+  hold SHMD_US_EQ   +15.2%, day 21/30
+  hold CSQR_US_EQ   +4.3%, day 21/30
+  hold PRE_US_EQ    -21.3%, day 20/30
+
+38 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster  value_usd                                                 who
+  LOGC        Contextlogic Holdings Inc.   7.94         2        2  2287368.0                       Levy Paul S, Ward Mark Joseph
+  FISI        Financial Institutions Inc   6.94         2        4    85652.0       Birmingham Martin Kearney, Schrader Robert L.
+   OXM             Oxford Industries Inc   6.68         2        2   327896.0          Chubb Thomas Caldecot III, Ruperto Frank A
+   CLF             Cleveland-Cliffs Inc.   6.33         1        3   510875.0                                Goncalves Celso L Jr
+  MTDR              Matador Resources Co   6.32         1        5   190475.0                                     Foran Joseph Wm
+   SYM                     Symbotic Inc.   6.00         1        1  3196452.0                                  Pagliuca Stephen G
+   GAM General American Investors Co Inc   5.99         1        4   107994.0                                    Priest Jeffrey W
+  EQBK             Equity Bancshares Inc   5.36         1        2   200196.0                                 Schlehuber Lisa Ann
+ RBCAA         Republic Bancorp Inc /Ky/   5.30         1        1 46345351.0                                        Trager Steve
+  CAPL          Crossamerica Partners LP   5.22         3        3   382723.0 Kim Mickey, Topper Joseph V. Jr., Valosky Kenneth G
+
+All position slots are full.
+[2026-12-17 18:13:57] --- learning bot ---
+== Learning bot EXECUTING on Trading 212 DEMO, 2026-12-17 ==
+  SELL KYMR_US_EQ   qty=-1.1817    stop-loss -13.3%, ~173.22
+  SELL LYEL_US_EQ   qty=-12.724    stop-loss -13.4%, ~173.41
+First run today: learning from past outcomes
+  learned from 222 stocks seen on 2026-11-25 (222 with outcomes, average +0.91% vs S&P 500)
+  learned from 217 stocks seen on 2026-11-27 (217 with outcomes, average +1.82% vs S&P 500)
+  learned from 219 stocks seen on 2026-12-02 (219 with outcomes, average +0.74% vs S&P 500)
+
+214 candidates (features as of 2026-12-16 close). Best expected over 5 days vs S&P 500:
+  BKV    +2.06%  
+  EQPT   +1.62%  
+  SYM    +1.60%  (not on T212)
+  KYMR   +1.43%  
+  BBW    +1.36%  
+  XRN    +1.35%  (not on T212)
+  CTGO   +1.34%  
+  DAKT   +1.34%  
+  CGON   +0.02%  (held)
+  FLOC   -0.41%  (held)
+  LILA   -0.66%  (held)
+  SELL FLOC_US_EQ   qty=-9.834     expected -0.41% vs market, ~196.90
+  SELL LILA_US_EQ   qty=-22.16     expected -0.66% vs market, ~204.37
+  SELL CGON_US_EQ   qty=-2.474     swap for CTGO: +0.02% vs +1.34%, ~182.26
+
+Bot equity 955.13 EUR, 191.03 per stock, cash 955.13
+  BUY  BKV_US_EQ    qty=19.08      expected +2.06% vs market, ~185.30 EUR @ $10.40
+  BUY  EQPT_US_EQ   qty=11.172     expected +1.62% vs market, ~185.30 EUR @ $17.77
+  BUY  KYMR_US_EQ   qty=1.2638     expected +1.43% vs market, ~185.30 EUR @ $157.10
+  BUY  BBW_US_EQ    qty=10.728     expected +1.36% vs market, ~185.30 EUR @ $18.50
+  BUY  CTGO_US_EQ   qty=20.94      expected +1.34%, replaces CGON, ~185.30 EUR @ $9.48
+[2026-12-17 18:14:36] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-12-17 ==
+  old position SXRVd_EQ sold, ~925.05 credited
+Starting from built-in starting beliefs (pre-train with the backtest script)
+
+497 S&P 500 stocks (features as of 2026-12-16 close). Best expected next week vs S&P 500:
+  RVTY   +1.84%  (not available)
+  PTC    +1.78%
+  CDW    +1.69%
+  BAX    +1.45%
+  IQV    +1.43%
+  ALLE   +1.43%
+
+Trend bot equity 955.41 EUR, 95.54 per stock, cash 955.41
+  BUY  PTC_US_EQ    qty=0.5048     expected +1.78% vs market, ~92.67 EUR @ $196.71
+  BUY  CDW_US_EQ    qty=0.5538     expected +1.69% vs market, ~92.67 EUR @ $179.28
+  BUY  BAX_US_EQ    qty=3.876      expected +1.45% vs market, ~92.67 EUR @ $25.61
+  BUY  IQV_US_EQ    qty=0.3711     expected +1.43% vs market, ~92.67 EUR @ $267.51
+  BUY  ALLE_US_EQ   qty=0.5513     expected +1.43% vs market, ~92.67 EUR @ $180.11
+  BUY  CCI_US_EQ    qty=1.124      expected +1.42% vs market, ~92.67 EUR @ $88.28
+  BUY  IDXX_US_EQ   qty=0.1413     expected +1.42% vs market, ~92.67 EUR @ $702.45
+  BUY  FDS_US_EQ    qty=0.3259     expected +1.41% vs market, ~92.67 EUR @ $304.64
+  BUY  NDSN_US_EQ   qty=0.3138     expected +1.40% vs market, ~92.67 EUR @ $316.39
+  BUY  BIIB_US_EQ   qty=0.3326     expected +1.37% vs market, ~92.67 EUR @ $298.58
+[2026-12-17 18:15:19] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-12-17 13:15 New York ==
+  old position MU_US_EQ sold, ~80.92 credited
+  old position MRNA_US_EQ sold, ~114.99 credited
+  old position WDC_US_EQ sold, ~87.99 credited
+  old position STX_US_EQ sold, ~92.22 credited
+  old position DELL_US_EQ sold, ~74.69 credited
+  old position AMD_US_EQ sold, ~85.00 credited
+  old position TER_US_EQ sold, ~82.22 credited
+  old position INTC_US_EQ sold, ~66.56 credited
+  old position HPE_US_EQ sold, ~81.22 credited
+  old position VLO_US_EQ sold, ~86.06 credited
+Starting from built-in starting beliefs (pre-train with the backtest script)
+Today's stocks: 150 most volatile liquid S&P 500 names
+
+150 stocks at 13:15. Best expected next hour vs S&P 500:
+  MRVL   +0.13%
+  CHTR   +0.13%
+  AMD    +0.12%
+  PLTR   +0.11%
+  MPWR   +0.11%
+
+Nothing worth the trading costs right now.
+[2026-12-17 18:15:29] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-12-17 18:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 0 | – | €891.34 | **€891.34** | – |
+| Trend bot | 10 | €927.23 | €28.66 | **€955.33** | -0.56 € (-0.1%) |
+| Insider bot | 5 | €1,016.28 | €-15.65 | **€992.58** | -8.05 € (-0.8%) |
+| Learning bot | 5 | €927.77 | €28.65 | **€954.50** | -1.92 € (-0.2%) |

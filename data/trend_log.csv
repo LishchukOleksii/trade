@@ -3,3 +3,13 @@ time,action,ticker,qty,note,executed
 2026-10-27T17:23:06,BUY,SXRVd_EQ,0.0636,~97.00 EUR @ 1524.40,True
 2026-10-27T22:52:00,BUY,SXRVd_EQ,0.5703,"top-up to EUR 1,000 budget, ~872.69 EUR (filled at next open)",True
 2026-12-03T15:40:47,SELL,SXRVd_EQ,-0.6339,"switching strategy, ~925.05",True
+2026-12-17T18:15:13,BUY,PTC_US_EQ,0.5048,"expected +1.78% vs market, ~92.67 EUR @ $196.71",True
+2026-12-17T18:15:13,BUY,CDW_US_EQ,0.5538,"expected +1.69% vs market, ~92.67 EUR @ $179.28",True
+2026-12-17T18:15:14,BUY,BAX_US_EQ,3.876,"expected +1.45% vs market, ~92.67 EUR @ $25.61",True
+2026-12-17T18:15:14,BUY,IQV_US_EQ,0.3711,"expected +1.43% vs market, ~92.67 EUR @ $267.51",True
+2026-12-17T18:15:15,BUY,ALLE_US_EQ,0.5513,"expected +1.43% vs market, ~92.67 EUR @ $180.11",True
+2026-12-17T18:15:16,BUY,CCI_US_EQ,1.124,"expected +1.42% vs market, ~92.67 EUR @ $88.28",True
+2026-12-17T18:15:16,BUY,IDXX_US_EQ,0.1413,"expected +1.42% vs market, ~92.67 EUR @ $702.45",True
+2026-12-17T18:15:17,BUY,FDS_US_EQ,0.3259,"expected +1.41% vs market, ~92.67 EUR @ $304.64",True
+2026-12-17T18:15:17,BUY,NDSN_US_EQ,0.3138,"expected +1.40% vs market, ~92.67 EUR @ $316.39",True
+2026-12-17T18:15:18,BUY,BIIB_US_EQ,0.3326,"expected +1.37% vs market, ~92.67 EUR @ $298.58",True
