@@ -20,3 +20,5 @@ time,action,ticker,qty,note,executed
 2026-12-17T18:14:34,BUY,KYMR_US_EQ,1.2638,"expected +1.43% vs market, ~185.30 EUR @ $157.10",True
 2026-12-17T18:14:35,BUY,BBW_US_EQ,10.728,"expected +1.36% vs market, ~185.30 EUR @ $18.50",True
 2026-12-17T18:14:35,BUY,CTGO_US_EQ,20.94,"expected +1.34%, replaces CGON, ~185.30 EUR @ $9.48",True
+2026-12-18T17:59:41,SELL,EQPT_US_EQ,-11.172,"swap for CELC: +0.59% vs +1.50%, ~181.64",True
+2026-12-18T17:59:47,BUY,CELC_US_EQ,3.347,"expected +1.50%, replaces EQPT, ~189.75 EUR @ $60.60",True

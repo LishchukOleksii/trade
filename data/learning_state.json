@@ -7,13 +7,6 @@
    "cost": 185.3,
    "price_usd": 10.405
   },
-  "EQPT_US_EQ": {
-   "symbol": "EQPT",
-   "qty": 11.172,
-   "entered": "2026-12-17",
-   "cost": 185.3,
-   "price_usd": 17.77
-  },
   "KYMR_US_EQ": {
    "symbol": "KYMR",
    "qty": 1.2638,
@@ -34,10 +27,17 @@
    "entered": "2026-12-17",
    "cost": 185.3,
    "price_usd": 9.48
+  },
+  "CELC_US_EQ": {
+   "symbol": "CELC",
+   "qty": 3.347,
+   "entered": "2026-12-18",
+   "cost": 189.75,
+   "price_usd": 60.605
   }
  },
- "cash": 28.65,
- "day": "2026-12-17",
+ "cash": 20.54,
+ "day": "2026-12-18",
  "swaps_left": 2,
  "learned_through": "2026-12-02",
  "model": {
