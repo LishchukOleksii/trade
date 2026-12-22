@@ -1,15 +1,15 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-12-21 21:28 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-12-22 02:50 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
 | Momentum bot | 0 | – | €891.34 | **€891.34** | – |
-| Trend bot | 10 | €927.31 | €28.66 | **€967.84** | +11.87 € (+1.3%) |
-| Insider bot | 5 | €1,016.28 | €-15.65 | **€1,029.92** | +29.29 € (+2.9%) |
-| Learning bot | 5 | €932.53 | €20.54 | **€965.43** | +12.36 € (+1.3%) |
+| Trend bot | 10 | €927.31 | €28.66 | **€968.30** | +12.33 € (+1.3%) |
+| Insider bot | 5 | €1,016.28 | €-15.65 | **€1,041.84** | +41.21 € (+4.1%) |
+| Learning bot | 5 | €932.53 | €20.54 | **€970.17** | +17.10 € (+1.8%) |
 
 ## Momentum bot
 
@@ -22,37 +22,37 @@ Updated 2026-12-21 21:28 UTC. Each bot manages €1,000. Values are live from Tr
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
 | **NDSN** | Nordson | 0.3138 | €92.80 | €96.33 | +3.53 € (+3.8%) | 2026-12-17 |
-| **CDW** | CDW Corp | 0.5538 | €92.78 | €95.21 | +2.43 € (+2.6%) | 2026-12-17 |
-| **IDXX** | IDEXX Laboratories | 0.1413 | €92.73 | €95.00 | +2.27 € (+2.4%) | 2026-12-17 |
-| **CCI** | Crown Castle | 1.124 | €92.65 | €94.52 | +1.87 € (+2.0%) | 2026-12-17 |
-| **IQV** | IQVIA | 0.3711 | €92.71 | €94.35 | +1.64 € (+1.8%) | 2026-12-17 |
-| **BAX** | Baxter International | 3.876 | €92.70 | €93.33 | +0.63 € (+0.7%) | 2026-12-17 |
-| **ALLE** | Allegion | 0.5513 | €92.72 | €92.98 | +0.26 € (+0.3%) | 2026-12-17 |
-| **PTC** | PTC | 0.5048 | €92.70 | €92.77 | +0.07 € (+0.1%) | 2026-12-17 |
-| **BIIB** | Biogen | 0.3326 | €92.75 | €92.45 | -0.30 € (-0.3%) | 2026-12-17 |
-| **FDS** | FactSet Research Systems | 0.3259 | €92.77 | €92.24 | -0.53 € (-0.6%) | 2026-12-17 |
+| **IDXX** | IDEXX Laboratories | 0.1413 | €92.73 | €95.32 | +2.59 € (+2.8%) | 2026-12-17 |
+| **CDW** | CDW Corp | 0.5538 | €92.78 | €94.74 | +1.96 € (+2.1%) | 2026-12-17 |
+| **CCI** | Crown Castle | 1.124 | €92.65 | €94.60 | +1.95 € (+2.1%) | 2026-12-17 |
+| **IQV** | IQVIA | 0.3711 | €92.71 | €94.53 | +1.82 € (+2.0%) | 2026-12-17 |
+| **BAX** | Baxter International | 3.876 | €92.70 | €93.48 | +0.78 € (+0.8%) | 2026-12-17 |
+| **ALLE** | Allegion | 0.5513 | €92.72 | €93.07 | +0.35 € (+0.4%) | 2026-12-17 |
+| **PTC** | PTC | 0.5048 | €92.70 | €92.83 | +0.13 € (+0.1%) | 2026-12-17 |
+| **BIIB** | Biogen | 0.3326 | €92.75 | €92.42 | -0.33 € (-0.4%) | 2026-12-17 |
+| **FDS** | FactSet Research Systems | 0.3259 | €92.77 | €92.32 | -0.45 € (-0.5%) | 2026-12-17 |
 | *cash* | | | | €28.66 | | |
 
 ## Insider bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **SHMD** | SCHMID Group | 114.95 | €214.16 | €261.10 | +46.94 € (+21.9%) | 2026-11-26 |
-| **PAM** | Pampa Energia | 3.486 | €210.58 | €235.72 | +25.14 € (+11.9%) | 2026-11-26 |
-| **CSQR** | Csquare | 14.571 | €210.72 | €230.59 | +19.87 € (+9.4%) | 2026-11-26 |
-| **GLXY** | Galaxy Digital | 18.794 | €218.57 | €182.88 | -35.69 € (-16.3%) | 2026-11-26 |
-| **PRE** | Prenetics Global | 16.635 | €162.25 | €135.28 | -26.97 € (-16.6%) | 2026-11-27 |
+| **SHMD** | SCHMID Group | 114.95 | €214.16 | €265.63 | +51.47 € (+24.0%) | 2026-11-26 |
+| **PAM** | Pampa Energia | 3.486 | €210.58 | €235.02 | +24.44 € (+11.6%) | 2026-11-26 |
+| **CSQR** | Csquare | 14.571 | €210.72 | €230.79 | +20.07 € (+9.5%) | 2026-11-26 |
+| **GLXY** | Galaxy Digital | 18.794 | €218.57 | €184.27 | -34.30 € (-15.7%) | 2026-11-26 |
+| **PRE** | Prenetics Global | 16.635 | €162.25 | €141.78 | -20.47 € (-12.6%) | 2026-11-27 |
 | *cash* | | | | €-15.65 | | |
 
 ## Learning bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **BBW** | Build-A-Bear Workshop | 10.728 | €185.78 | €200.15 | +14.37 € (+7.7%) | 2026-12-17 |
-| **BKV** | BKV | 19.08 | €185.25 | €190.65 | +5.40 € (+2.9%) | 2026-12-17 |
-| **CTGO** | Contango Silver & Gold | 20.94 | €185.71 | €187.90 | +2.19 € (+1.2%) | 2026-12-17 |
-| **CELC** | Celcuity | 3.347 | €190.20 | €183.18 | -7.02 € (-3.7%) | 2026-12-18 |
-| **KYMR** | Kymera Therapeutics | 1.2638 | €185.59 | €183.01 | -2.58 € (-1.4%) | 2026-12-17 |
+| **BBW** | Build-A-Bear Workshop | 10.728 | €185.78 | €198.93 | +13.15 € (+7.1%) | 2026-12-17 |
+| **BKV** | BKV | 19.08 | €185.25 | €192.61 | +7.36 € (+4.0%) | 2026-12-17 |
+| **CTGO** | Contango Silver & Gold | 20.94 | €185.71 | €188.07 | +2.36 € (+1.3%) | 2026-12-17 |
+| **KYMR** | Kymera Therapeutics | 1.2638 | €185.59 | €186.68 | +1.09 € (+0.6%) | 2026-12-17 |
+| **CELC** | Celcuity | 3.347 | €190.20 | €183.34 | -6.86 € (-3.6%) | 2026-12-18 |
 | *cash* | | | | €20.54 | | |
 
 ## Trade history (newest first)
