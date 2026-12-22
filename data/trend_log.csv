@@ -13,3 +13,21 @@ time,action,ticker,qty,note,executed
 2026-12-17T18:15:17,BUY,FDS_US_EQ,0.3259,"expected +1.41% vs market, ~92.67 EUR @ $304.64",True
 2026-12-17T18:15:17,BUY,NDSN_US_EQ,0.3138,"expected +1.40% vs market, ~92.67 EUR @ $316.39",True
 2026-12-17T18:15:18,BUY,BIIB_US_EQ,0.3326,"expected +1.37% vs market, ~92.67 EUR @ $298.58",True
+2026-12-22T19:50:28,SELL,PTC_US_EQ,-0.5048,"expected -0.87% vs market, ~92.80",True
+2026-12-22T19:50:28,SELL,CDW_US_EQ,-0.5538,"expected -0.73% vs market, ~93.99",True
+2026-12-22T19:50:28,SELL,BAX_US_EQ,-3.876,"expected -0.66% vs market, ~94.68",True
+2026-12-22T19:50:29,SELL,IQV_US_EQ,-0.3711,"expected -0.40% vs market, ~94.12",True
+2026-12-22T19:50:29,SELL,ALLE_US_EQ,-0.5513,"expected -0.91% vs market, ~92.88",True
+2026-12-22T19:50:29,SELL,CCI_US_EQ,-1.124,"expected -0.89% vs market, ~94.99",True
+2026-12-22T19:50:29,SELL,IDXX_US_EQ,-0.1413,"expected -0.73% vs market, ~95.31",True
+2026-12-22T19:50:29,SELL,FDS_US_EQ,-0.3259,"expected -0.91% vs market, ~92.90",True
+2026-12-22T19:50:29,SELL,NDSN_US_EQ,-0.3138,"swap for ADI: -0.20% vs +1.03%, ~95.35",True
+2026-12-22T19:50:35,BUY,LRCX_US_EQ,0.5592,"expected +1.31% vs market, ~93.93 EUR @ $179.85",True
+2026-12-22T19:50:35,BUY,DELL_US_EQ,0.291,"expected +1.29% vs market, ~93.93 EUR @ $345.57",True
+2026-12-22T19:50:36,BUY,MRVL_US_EQ,0.6274,"expected +1.26% vs market, ~93.93 EUR @ $160.31",True
+2026-12-22T19:50:36,BUY,CIEN_US_EQ,0.3683,"expected +1.19% vs market, ~93.93 EUR @ $273.09",True
+2026-12-22T19:50:36,BUY,MU_US_EQ,0.1307,"expected +1.19% vs market, ~93.93 EUR @ $768.99",True
+2026-12-22T19:50:36,BUY,INTC_US_EQ,1.775,"expected +1.16% vs market, ~93.93 EUR @ $56.67",True
+2026-12-22T19:50:37,BUY,GEV_US_EQ,0.126,"expected +1.14% vs market, ~93.93 EUR @ $798.07",True
+2026-12-22T19:50:37,BUY,AMAT_US_EQ,0.3363,"expected +1.14% vs market, ~93.93 EUR @ $299.03",True
+2026-12-22T19:50:37,BUY,ADI_US_EQ,0.2814,"expected +1.03%, replaces NDSN, ~93.93 EUR @ $357.37",True

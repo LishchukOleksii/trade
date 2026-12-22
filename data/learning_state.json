@@ -7,38 +7,38 @@
    "cost": 185.3,
    "price_usd": 10.405
   },
-  "KYMR_US_EQ": {
-   "symbol": "KYMR",
-   "qty": 1.2638,
-   "entered": "2026-12-17",
-   "cost": 185.3,
-   "price_usd": 157.095
-  },
-  "BBW_US_EQ": {
-   "symbol": "BBW",
-   "qty": 10.728,
-   "entered": "2026-12-17",
-   "cost": 185.3,
-   "price_usd": 18.505
-  },
-  "CTGO_US_EQ": {
-   "symbol": "CTGO",
-   "qty": 20.94,
-   "entered": "2026-12-17",
-   "cost": 185.3,
-   "price_usd": 9.48
-  },
   "CELC_US_EQ": {
    "symbol": "CELC",
    "qty": 3.347,
    "entered": "2026-12-18",
    "cost": 189.75,
    "price_usd": 60.605
+  },
+  "LYCA_US_EQ": {
+   "symbol": "LYCA",
+   "qty": 4.518,
+   "entered": "2026-12-22",
+   "cost": 187.6,
+   "price_usd": 44.455
+  },
+  "NNI_US_EQ": {
+   "symbol": "NNI",
+   "qty": 1.7778,
+   "entered": "2026-12-22",
+   "cost": 187.6,
+   "price_usd": 112.985
+  },
+  "CMCL_US_EQ": {
+   "symbol": "CMCL",
+   "qty": 11.025,
+   "entered": "2026-12-22",
+   "cost": 187.6,
+   "price_usd": 18.22
   }
  },
- "cash": 20.54,
- "day": "2026-12-18",
- "swaps_left": 2,
+ "cash": 23.85,
+ "day": "2026-12-22",
+ "swaps_left": 0,
  "learned_through": "2026-12-02",
  "model": {
   "names": [

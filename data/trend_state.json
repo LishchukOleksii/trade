@@ -1,80 +1,80 @@
 {
  "version": 2,
  "positions": {
-  "PTC_US_EQ": {
-   "symbol": "PTC",
-   "qty": 0.5048,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 196.71
-  },
-  "CDW_US_EQ": {
-   "symbol": "CDW",
-   "qty": 0.5538,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 179.28
-  },
-  "BAX_US_EQ": {
-   "symbol": "BAX",
-   "qty": 3.876,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 25.615
-  },
-  "IQV_US_EQ": {
-   "symbol": "IQV",
-   "qty": 0.3711,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 267.51
-  },
-  "ALLE_US_EQ": {
-   "symbol": "ALLE",
-   "qty": 0.5513,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 180.11
-  },
-  "CCI_US_EQ": {
-   "symbol": "CCI",
-   "qty": 1.124,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 88.28
-  },
-  "IDXX_US_EQ": {
-   "symbol": "IDXX",
-   "qty": 0.1413,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 702.445
-  },
-  "FDS_US_EQ": {
-   "symbol": "FDS",
-   "qty": 0.3259,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 304.64
-  },
-  "NDSN_US_EQ": {
-   "symbol": "NDSN",
-   "qty": 0.3138,
-   "entered": "2026-12-17T13:14-05:00",
-   "cost": 92.67,
-   "price_usd": 316.385
-  },
   "BIIB_US_EQ": {
    "symbol": "BIIB",
    "qty": 0.3326,
    "entered": "2026-12-17T13:14-05:00",
    "cost": 92.67,
    "price_usd": 298.58
+  },
+  "LRCX_US_EQ": {
+   "symbol": "LRCX",
+   "qty": 0.5592,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 179.85
+  },
+  "DELL_US_EQ": {
+   "symbol": "DELL",
+   "qty": 0.291,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 345.57
+  },
+  "MRVL_US_EQ": {
+   "symbol": "MRVL",
+   "qty": 0.6274,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 160.31
+  },
+  "CIEN_US_EQ": {
+   "symbol": "CIEN",
+   "qty": 0.3683,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 273.09
+  },
+  "MU_US_EQ": {
+   "symbol": "MU",
+   "qty": 0.1307,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 768.992
+  },
+  "INTC_US_EQ": {
+   "symbol": "INTC",
+   "qty": 1.775,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 56.665
+  },
+  "GEV_US_EQ": {
+   "symbol": "GEV",
+   "qty": 0.126,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 798.07
+  },
+  "AMAT_US_EQ": {
+   "symbol": "AMAT",
+   "qty": 0.3363,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 299.03
+  },
+  "ADI_US_EQ": {
+   "symbol": "ADI",
+   "qty": 0.2814,
+   "entered": "2026-12-22T14:50-05:00",
+   "cost": 93.93,
+   "price_usd": 357.37
   }
  },
  "legacy": {},
- "cash": 28.66,
- "day": "2026-12-18",
+ "cash": 30.28,
+ "day": "2026-12-22",
  "learned_through": null,
  "model": {
   "names": [

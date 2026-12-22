@@ -7,13 +7,6 @@
       "who": "Mariani Gustavo, Mindlin Damian Miguel, Mindlin Marcos Marcelo",
       "cost": 197.82
     },
-    "GLXY_US_EQ": {
-      "entered": "2026-11-26",
-      "symbol": "GLXY",
-      "score": 6.63,
-      "who": "Novogratz Michael, Paquette Anthony",
-      "cost": 197.82
-    },
     "SHMD_US_EQ": {
       "entered": "2026-11-26",
       "symbol": "SHMD",
@@ -34,7 +27,14 @@
       "score": 5.31,
       "who": "Rosin Brian J",
       "cost": 158.05
+    },
+    "NNI_US_EQ": {
+      "entered": "2026-12-22",
+      "symbol": "NNI",
+      "score": 7.0,
+      "who": "Dunlap Michael S",
+      "cost": 145.73
     }
   },
-  "realized": 0.63
+  "realized": -52.05
 }

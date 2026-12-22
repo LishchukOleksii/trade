@@ -36727,3 +36727,115 @@ Updated 2026-12-22 02:50 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 10 | €927.31 | €28.66 | **€968.30** | +12.33 € (+1.3%) |
 | Insider bot | 5 | €1,016.28 | €-15.65 | **€1,041.84** | +41.21 € (+4.1%) |
 | Learning bot | 5 | €932.53 | €20.54 | **€970.17** | +17.10 € (+1.8%) |
+[2026-12-22 19:49:28] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-12-22 ==
+  hold PAM_US_EQ    +10.6%, day 26/30
+  SELL GLXY_US_EQ   qty=18.794     stop-loss -25.8%
+  hold SHMD_US_EQ   +8.8%, day 26/30
+  hold CSQR_US_EQ   +6.2%, day 26/30
+  hold PRE_US_EQ    -19.4%, day 25/30
+
+7 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster   value_usd                                 who
+   NNI                        Nelnet Inc   7.00         1        1 171184264.0                    Dunlap Michael S
+  MCHP          Microchip Technology Inc   4.85         1        1   1977600.0                        Sanghi Steve
+  TEAM                    Atlassian Corp   4.79         1        1   1694361.0              Cannon-Brookes Michael
+   CRH                 Crh Public Ltd Co   4.68         1        1   5338543.0                    Buckley Peter J.
+  KNOP         Knot Offshore Partners LP   4.50         1        1  50455300.0                       Seglem Trygve
+   UTI Universal Technical Institute Inc   3.81         1        1   1692004.0    Coliseum Capital Management, LLC
+   BBT             Beacon Financial Corp   3.74         2        3     54055.0 Hill Willard I Jr, Rosengren Eric S
+
+Cash 145.73 EUR, ~145.73 EUR per new position
+Not tradable on Trading 212: BBT
+  BUY  NNI_US_EQ    qty=1.3811     score 7.0 ~145.73 EUR @ $112.99
+[2026-12-22 19:49:37] --- learning bot ---
+== Learning bot EXECUTING on Trading 212 DEMO, 2026-12-22 ==
+First run today: learning from past outcomes
+
+195 candidates (features as of 2026-12-21 close). Best expected over 5 days vs S&P 500:
+  LYCA   +2.53%  
+  NNI    +2.12%  
+  BKV    +2.12%  (held)
+  CMCL   +2.11%  
+  RBCAA  +1.77%  
+  CRH    +1.75%  
+  ETD    +1.71%  (not on T212)
+  BG     +1.71%  
+  KYMR   -0.04%  (held)
+  BBW    +0.97%  (held)
+  CTGO   -0.02%  (held)
+  CELC   +1.49%  (held)
+  SELL KYMR_US_EQ   qty=-1.2638    swap for LYCA: -0.04% vs +2.53%, ~179.52
+  SELL CTGO_US_EQ   qty=-20.94     swap for NNI: -0.02% vs +2.12%, ~187.77
+  SELL BBW_US_EQ    qty=-10.728    swap for CMCL: +0.97% vs +2.11%, ~198.81
+
+Bot equity 967.00 EUR, 193.40 per stock, cash 586.64
+  BUY  LYCA_US_EQ   qty=4.518      expected +2.53%, replaces KYMR, ~187.60 EUR @ $44.46
+  BUY  NNI_US_EQ    qty=1.7778     expected +2.12%, replaces CTGO, ~187.60 EUR @ $112.99
+  BUY  CMCL_US_EQ   qty=11.025     expected +2.11%, replaces BBW, ~187.60 EUR @ $18.22
+[2026-12-22 19:50:03] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-12-22 ==
+
+497 S&P 500 stocks (features as of 2026-12-21 close). Best expected next week vs S&P 500:
+  SNDK   +1.45%  (not available)
+  LRCX   +1.31%
+  DELL   +1.29%
+  MRVL   +1.26%
+  CIEN   +1.19%
+  MU     +1.19%
+  held PTC    -0.87%, day 3
+  held CDW    -0.73%, day 3
+  held BAX    -0.66%, day 3
+  held IQV    -0.40%, day 3
+  held ALLE   -0.91%, day 3
+  held CCI    -0.89%, day 3
+  held IDXX   -0.73%, day 3
+  held FDS    -0.91%, day 3
+  held NDSN   -0.20%, day 3
+  held BIIB   +0.15%, day 3
+  SELL PTC_US_EQ    qty=-0.5048    expected -0.87% vs market, ~92.80
+  SELL CDW_US_EQ    qty=-0.5538    expected -0.73% vs market, ~93.99
+  SELL BAX_US_EQ    qty=-3.876     expected -0.66% vs market, ~94.68
+  SELL IQV_US_EQ    qty=-0.3711    expected -0.40% vs market, ~94.12
+  SELL ALLE_US_EQ   qty=-0.5513    expected -0.91% vs market, ~92.88
+  SELL CCI_US_EQ    qty=-1.124     expected -0.89% vs market, ~94.99
+  SELL IDXX_US_EQ   qty=-0.1413    expected -0.73% vs market, ~95.31
+  SELL FDS_US_EQ    qty=-0.3259    expected -0.91% vs market, ~92.90
+  SELL NDSN_US_EQ   qty=-0.3138    swap for ADI: -0.20% vs +1.03%, ~95.35
+
+Trend bot equity 968.39 EUR, 96.84 per stock, cash 875.68
+  BUY  LRCX_US_EQ   qty=0.5592     expected +1.31% vs market, ~93.93 EUR @ $179.85
+  BUY  DELL_US_EQ   qty=0.291      expected +1.29% vs market, ~93.93 EUR @ $345.57
+  BUY  MRVL_US_EQ   qty=0.6274     expected +1.26% vs market, ~93.93 EUR @ $160.31
+  BUY  CIEN_US_EQ   qty=0.3683     expected +1.19% vs market, ~93.93 EUR @ $273.09
+  BUY  MU_US_EQ     qty=0.1307     expected +1.19% vs market, ~93.93 EUR @ $768.99
+  BUY  INTC_US_EQ   qty=1.775      expected +1.16% vs market, ~93.93 EUR @ $56.67
+  BUY  GEV_US_EQ    qty=0.126      expected +1.14% vs market, ~93.93 EUR @ $798.07
+  BUY  AMAT_US_EQ   qty=0.3363     expected +1.14% vs market, ~93.93 EUR @ $299.03
+  BUY  ADI_US_EQ    qty=0.2814     expected +1.03%, replaces NDSN, ~93.93 EUR @ $357.37
+[2026-12-22 19:50:38] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-12-22 14:50 New York ==
+Today's stocks: 150 most volatile liquid S&P 500 names
+  learned from 139 stocks seen at 13:00 (average +0.02% vs S&P 500 over the hour)
+
+150 stocks at 14:50. Best expected next hour vs S&P 500:
+  HAL    +0.14%
+  CSCO   +0.14%
+  MCHP   +0.14%
+  FLEX   +0.12%
+  EME    +0.12%
+
+Nothing worth the trading costs right now.
+[2026-12-22 19:50:43] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-12-22 19:50 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 0 | – | €891.34 | **€891.34** | – |
+| Trend bot | 10 | €938.31 | €30.28 | **€968.28** | -0.31 € (-0.0%) |
+| Insider bot | 5 | €797.71 | €150.24 | **€989.16** | +41.21 € (+5.2%) |
+| Learning bot | 5 | €938.25 | €23.85 | **€967.20** | +5.10 € (+0.5%) |
