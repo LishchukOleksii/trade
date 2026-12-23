@@ -31,3 +31,5 @@ time,action,ticker,qty,note,executed
 2026-12-22T19:50:37,BUY,GEV_US_EQ,0.126,"expected +1.14% vs market, ~93.93 EUR @ $798.07",True
 2026-12-22T19:50:37,BUY,AMAT_US_EQ,0.3363,"expected +1.14% vs market, ~93.93 EUR @ $299.03",True
 2026-12-22T19:50:37,BUY,ADI_US_EQ,0.2814,"expected +1.03%, replaces NDSN, ~93.93 EUR @ $357.37",True
+2026-12-23T19:29:54,SELL,BIIB_US_EQ,-0.3326,"swap for BE: +0.15% vs +1.03%, ~93.85",True
+2026-12-23T19:30:00,BUY,BE_US_EQ,0.4735,"expected +1.03%, replaces BIIB, ~94.80 EUR @ $213.71",True

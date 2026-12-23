@@ -14,31 +14,31 @@
    "cost": 189.75,
    "price_usd": 60.605
   },
-  "LYCA_US_EQ": {
-   "symbol": "LYCA",
-   "qty": 4.518,
-   "entered": "2026-12-22",
-   "cost": 187.6,
-   "price_usd": 44.455
-  },
-  "NNI_US_EQ": {
-   "symbol": "NNI",
-   "qty": 1.7778,
-   "entered": "2026-12-22",
-   "cost": 187.6,
-   "price_usd": 112.985
-  },
   "CMCL_US_EQ": {
    "symbol": "CMCL",
    "qty": 11.025,
    "entered": "2026-12-22",
    "cost": 187.6,
    "price_usd": 18.22
+  },
+  "IESC_US_EQ": {
+   "symbol": "IESC",
+   "qty": 1.129,
+   "entered": "2026-12-23",
+   "cost": 188.47,
+   "price_usd": 178.205
+  },
+  "APLD_US_EQ": {
+   "symbol": "APLD",
+   "qty": 17.665,
+   "entered": "2026-12-23",
+   "cost": 188.47,
+   "price_usd": 11.39
   }
  },
- "cash": 23.85,
- "day": "2026-12-22",
- "swaps_left": 0,
+ "cash": 17.67,
+ "day": "2026-12-23",
+ "swaps_left": 1,
  "learned_through": "2026-12-02",
  "model": {
   "names": [

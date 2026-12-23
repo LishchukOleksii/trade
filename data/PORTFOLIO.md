@@ -1,15 +1,15 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-12-23 00:12 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-12-23 19:30 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
 | Momentum bot | 0 | – | €891.34 | **€891.34** | – |
-| Trend bot | 10 | €938.50 | €30.28 | **€974.90** | +6.12 € (+0.7%) |
-| Insider bot | 5 | €1,132.81 | €-184.86 | **€1,009.26** | +61.31 € (+5.4%) |
-| Learning bot | 5 | €1,087.19 | €23.85 | **€1,124.90** | +13.86 € (+1.3%) |
+| Trend bot | 10 | €940.59 | €29.33 | **€977.34** | +7.42 € (+0.8%) |
+| Insider bot | 5 | €1,132.81 | €-184.86 | **€1,035.10** | +87.15 € (+7.7%) |
+| Learning bot | 5 | €940.84 | €17.67 | **€971.25** | +12.74 € (+1.4%) |
 
 ## Momentum bot
 
@@ -21,68 +21,74 @@ Updated 2026-12-23 00:12 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MU** | Micron Technology | 0.1307 | €93.89 | €95.39 | +1.50 € (+1.6%) | 2026-12-22 |
-| **MRVL** | Marvell Technology | 0.6274 | €93.98 | €95.28 | +1.30 € (+1.4%) | 2026-12-22 |
-| **DELL** | Dell Technologies | 0.291 | €93.97 | €95.17 | +1.20 € (+1.3%) | 2026-12-22 |
-| **GEV** | GE Vernova | 0.126 | €93.95 | €94.77 | +0.82 € (+0.9%) | 2026-12-22 |
-| **INTC** | Intel | 1.775 | €93.97 | €94.68 | +0.71 € (+0.8%) | 2026-12-22 |
-| **AMAT** | Applied Materials | 0.3363 | €93.96 | €94.50 | +0.54 € (+0.6%) | 2026-12-22 |
-| **LRCX** | Lam Research | 0.5592 | €93.94 | €94.48 | +0.54 € (+0.6%) | 2026-12-22 |
-| **CIEN** | Ciena | 0.3683 | €94.10 | €94.13 | +0.03 € (+0.0%) | 2026-12-22 |
-| **ADI** | Analog Devices | 0.2814 | €93.99 | €93.54 | -0.45 € (-0.5%) | 2026-12-22 |
-| **BIIB** | Biogen | 0.3326 | €92.75 | €92.68 | -0.07 € (-0.1%) | 2026-12-17 |
-| *cash* | | | | €30.28 | | |
+| **DELL** | Dell Technologies | 0.291 | €93.97 | €97.63 | +3.66 € (+3.9%) | 2026-12-22 |
+| **GEV** | GE Vernova | 0.126 | €93.95 | €95.71 | +1.76 € (+1.9%) | 2026-12-22 |
+| **MRVL** | Marvell Technology | 0.6274 | €93.98 | €94.89 | +0.91 € (+1.0%) | 2026-12-22 |
+| **BE** | Bloom Energy | 0.4735 | €94.84 | €94.79 | -0.05 € (-0.1%) | 2026-12-23 |
+| **INTC** | Intel | 1.775 | €93.97 | €94.71 | +0.74 € (+0.8%) | 2026-12-22 |
+| **ADI** | Analog Devices | 0.2814 | €93.99 | €94.58 | +0.59 € (+0.6%) | 2026-12-22 |
+| **MU** | Micron Technology | 0.1307 | €93.89 | €94.18 | +0.29 € (+0.3%) | 2026-12-22 |
+| **LRCX** | Lam Research | 0.5592 | €93.94 | €93.90 | -0.04 € (-0.0%) | 2026-12-22 |
+| **AMAT** | Applied Materials | 0.3363 | €93.96 | €93.83 | -0.13 € (-0.1%) | 2026-12-22 |
+| **CIEN** | Ciena | 0.3683 | €94.10 | €93.79 | -0.31 € (-0.3%) | 2026-12-22 |
+| *cash* | | | | €29.33 | | |
 
 ## Insider bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **NNI** | Nelnet | 3.1589 | €335.10 | €343.24 | +8.14 € (+2.4%) | 2026-12-22 |
-| **SHMD** | SCHMID Group | 114.95 | €214.16 | €249.20 | +35.04 € (+16.4%) | 2026-11-26 |
-| **PAM** | Pampa Energia | 3.486 | €210.58 | €238.12 | +27.54 € (+13.1%) | 2026-11-26 |
-| **CSQR** | Csquare | 14.571 | €210.72 | €230.65 | +19.93 € (+9.5%) | 2026-11-26 |
-| **PRE** | Prenetics Global | 16.635 | €162.25 | €132.91 | -29.34 € (-18.1%) | 2026-11-27 |
+| **NNI** | Nelnet | 3.1589 | €335.10 | €338.71 | +3.61 € (+1.1%) | 2026-12-22 |
+| **SHMD** | SCHMID Group | 114.95 | €214.16 | €277.87 | +63.71 € (+29.7%) | 2026-11-26 |
+| **PAM** | Pampa Energia | 3.486 | €210.58 | €237.68 | +27.10 € (+12.9%) | 2026-11-26 |
+| **CSQR** | Csquare | 14.571 | €210.72 | €235.09 | +24.37 € (+11.6%) | 2026-11-26 |
+| **PRE** | Prenetics Global | 16.635 | €162.25 | €130.61 | -31.64 € (-19.5%) | 2026-11-27 |
 | *cash* | | | | €-184.86 | | |
 
 ## Learning bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **NNI** | Nelnet | 3.1589 | €335.10 | €343.24 | +8.14 € (+2.4%) | 2026-12-22 |
-| **BKV** | BKV | 19.08 | €185.25 | €193.63 | +8.38 € (+4.5%) | 2026-12-17 |
-| **LYCA** | Lycia Therapeutics | 4.518 | €188.54 | €189.60 | +1.06 € (+0.6%) | 2026-12-22 |
-| **CELC** | Celcuity | 3.347 | €190.20 | €187.69 | -2.51 € (-1.3%) | 2026-12-18 |
-| **CMCL** | Caledonia Mining | 11.025 | €188.10 | €186.89 | -1.21 € (-0.6%) | 2026-12-22 |
-| *cash* | | | | €23.85 | | |
+| **BKV** | BKV | 19.08 | €185.25 | €194.68 | +9.43 € (+5.1%) | 2026-12-17 |
+| **CELC** | Celcuity | 3.347 | €190.20 | €192.26 | +2.06 € (+1.1%) | 2026-12-18 |
+| **CMCL** | Caledonia Mining | 11.025 | €188.10 | €189.96 | +1.86 € (+1.0%) | 2026-12-22 |
+| **IESC** | IES | 1.129 | €188.77 | €188.50 | -0.27 € (-0.1%) | 2026-12-23 |
+| **APLD** | Applied Digital | 17.665 | €188.52 | €188.18 | -0.34 € (-0.2%) | 2026-12-23 |
+| *cash* | | | | €17.67 | | |
 
 ## Trade history (newest first)
 
 | Date (UTC) | Bot | Action | Stock | Shares | Details |
 |---|---|---|---|---|---|
+| 2026-12-23 19:30 | Trend bot | 🟢 BUY | BE | 0.4735 | expected +1.03%, replaces BIIB, ~94.80 EUR @ $213.71 |
+| 2026-12-23 19:29 | Trend bot | 🔴 SELL | BIIB | -0.3326 | swap for BE: +0.15% vs +1.03%, ~93.85 |
+| 2026-12-23 19:29 | Learning bot | 🟢 BUY | APLD | 17.665 | expected +1.65%, replaces LYCA, ~188.47 EUR @ $11.39 |
+| 2026-12-23 19:29 | Learning bot | 🟢 BUY | IESC | 1.129 | expected +1.67%, replaces NNI, ~188.47 EUR @ $178.21 |
+| 2026-12-23 19:29 | Learning bot | 🔴 SELL | LYCA | -4.518 | swap for APLD: +0.44% vs +1.65%, ~180.15 |
+| 2026-12-23 19:29 | Learning bot | 🔴 SELL | NNI | -1.7778 | swap for IESC: +0.10% vs +1.67%, ~190.61 |
 | 2026-12-22 19:50 | Trend bot | 🟢 BUY | ADI | 0.2814 | expected +1.03%, replaces NDSN, ~93.93 EUR @ $357.37 |
 | 2026-12-22 19:50 | Trend bot | 🟢 BUY | AMAT | 0.3363 | expected +1.14% vs market, ~93.93 EUR @ $299.03 |
 | 2026-12-22 19:50 | Trend bot | 🟢 BUY | GEV | 0.126 | expected +1.14% vs market, ~93.93 EUR @ $798.07 |
 | 2026-12-22 19:50 | Trend bot | 🟢 BUY | MRVL | 0.6274 | expected +1.26% vs market, ~93.93 EUR @ $160.31 |
 | 2026-12-22 19:50 | Trend bot | 🟢 BUY | INTC | 1.775 | expected +1.16% vs market, ~93.93 EUR @ $56.67 |
-| 2026-12-22 19:50 | Trend bot | 🟢 BUY | MU | 0.1307 | expected +1.19% vs market, ~93.93 EUR @ $768.99 |
 | 2026-12-22 19:50 | Trend bot | 🟢 BUY | CIEN | 0.3683 | expected +1.19% vs market, ~93.93 EUR @ $273.09 |
+| 2026-12-22 19:50 | Trend bot | 🟢 BUY | MU | 0.1307 | expected +1.19% vs market, ~93.93 EUR @ $768.99 |
 | 2026-12-22 19:50 | Trend bot | 🟢 BUY | DELL | 0.291 | expected +1.29% vs market, ~93.93 EUR @ $345.57 |
 | 2026-12-22 19:50 | Trend bot | 🟢 BUY | LRCX | 0.5592 | expected +1.31% vs market, ~93.93 EUR @ $179.85 |
+| 2026-12-22 19:50 | Trend bot | 🔴 SELL | CCI | -1.124 | expected -0.89% vs market, ~94.99 |
 | 2026-12-22 19:50 | Trend bot | 🔴 SELL | NDSN | -0.3138 | swap for ADI: -0.20% vs +1.03%, ~95.35 |
 | 2026-12-22 19:50 | Trend bot | 🔴 SELL | FDS | -0.3259 | expected -0.91% vs market, ~92.90 |
 | 2026-12-22 19:50 | Trend bot | 🔴 SELL | IDXX | -0.1413 | expected -0.73% vs market, ~95.31 |
-| 2026-12-22 19:50 | Trend bot | 🔴 SELL | CCI | -1.124 | expected -0.89% vs market, ~94.99 |
 | 2026-12-22 19:50 | Trend bot | 🔴 SELL | ALLE | -0.5513 | expected -0.91% vs market, ~92.88 |
 | 2026-12-22 19:50 | Trend bot | 🔴 SELL | IQV | -0.3711 | expected -0.40% vs market, ~94.12 |
 | 2026-12-22 19:50 | Trend bot | 🔴 SELL | PTC | -0.5048 | expected -0.87% vs market, ~92.80 |
 | 2026-12-22 19:50 | Trend bot | 🔴 SELL | BAX | -3.876 | expected -0.66% vs market, ~94.68 |
 | 2026-12-22 19:50 | Trend bot | 🔴 SELL | CDW | -0.5538 | expected -0.73% vs market, ~93.99 |
 | 2026-12-22 19:50 | Learning bot | 🟢 BUY | CMCL | 11.025 | expected +2.11%, replaces BBW, ~187.60 EUR @ $18.22 |
-| 2026-12-22 19:50 | Learning bot | 🟢 BUY | NNI | 1.7778 | expected +2.12%, replaces CTGO, ~187.60 EUR @ $112.99 |
 | 2026-12-22 19:50 | Learning bot | 🟢 BUY | LYCA | 4.518 | expected +2.53%, replaces KYMR, ~187.60 EUR @ $44.46 |
+| 2026-12-22 19:50 | Learning bot | 🟢 BUY | NNI | 1.7778 | expected +2.12%, replaces CTGO, ~187.60 EUR @ $112.99 |
+| 2026-12-22 19:49 | Learning bot | 🔴 SELL | BBW | -10.728 | swap for CMCL: +0.97% vs +2.11%, ~198.81 |
 | 2026-12-22 19:49 | Learning bot | 🔴 SELL | CTGO | -20.94 | swap for NNI: -0.02% vs +2.12%, ~187.77 |
 | 2026-12-22 19:49 | Learning bot | 🔴 SELL | KYMR | -1.2638 | swap for LYCA: -0.04% vs +2.53%, ~179.52 |
-| 2026-12-22 19:49 | Learning bot | 🔴 SELL | BBW | -10.728 | swap for CMCL: +0.97% vs +2.11%, ~198.81 |
 | 2026-12-22 19:49 | Insider bot | 🟢 BUY | NNI | 1.3811 | score 7.0 ~145.73 EUR @ $112.99 |
 | 2026-12-22 19:49 | Insider bot | 🔴 SELL | GLXY | 18.794 | stop-loss -25.8% |
 | 2026-12-18 17:59 | Learning bot | 🟢 BUY | CELC | 3.347 | expected +1.50%, replaces EQPT, ~189.75 EUR @ $60.60 |
@@ -90,50 +96,50 @@ Updated 2026-12-23 00:12 UTC. Each bot manages €1,000. Values are live from Tr
 | 2026-12-17 18:15 | Trend bot | 🟢 BUY | BIIB | 0.3326 | expected +1.37% vs market, ~92.67 EUR @ $298.58 |
 | 2026-12-17 18:15 | Trend bot | 🟢 BUY | NDSN | 0.3138 | expected +1.40% vs market, ~92.67 EUR @ $316.39 |
 | 2026-12-17 18:15 | Trend bot | 🟢 BUY | FDS | 0.3259 | expected +1.41% vs market, ~92.67 EUR @ $304.64 |
-| 2026-12-17 18:15 | Trend bot | 🟢 BUY | IDXX | 0.1413 | expected +1.42% vs market, ~92.67 EUR @ $702.45 |
 | 2026-12-17 18:15 | Trend bot | 🟢 BUY | CCI | 1.124 | expected +1.42% vs market, ~92.67 EUR @ $88.28 |
+| 2026-12-17 18:15 | Trend bot | 🟢 BUY | IDXX | 0.1413 | expected +1.42% vs market, ~92.67 EUR @ $702.45 |
 | 2026-12-17 18:15 | Trend bot | 🟢 BUY | ALLE | 0.5513 | expected +1.43% vs market, ~92.67 EUR @ $180.11 |
-| 2026-12-17 18:15 | Trend bot | 🟢 BUY | BAX | 3.876 | expected +1.45% vs market, ~92.67 EUR @ $25.61 |
 | 2026-12-17 18:15 | Trend bot | 🟢 BUY | IQV | 0.3711 | expected +1.43% vs market, ~92.67 EUR @ $267.51 |
-| 2026-12-17 18:15 | Trend bot | 🟢 BUY | PTC | 0.5048 | expected +1.78% vs market, ~92.67 EUR @ $196.71 |
+| 2026-12-17 18:15 | Trend bot | 🟢 BUY | BAX | 3.876 | expected +1.45% vs market, ~92.67 EUR @ $25.61 |
 | 2026-12-17 18:15 | Trend bot | 🟢 BUY | CDW | 0.5538 | expected +1.69% vs market, ~92.67 EUR @ $179.28 |
+| 2026-12-17 18:15 | Trend bot | 🟢 BUY | PTC | 0.5048 | expected +1.78% vs market, ~92.67 EUR @ $196.71 |
 | 2026-12-17 18:14 | Learning bot | 🟢 BUY | CTGO | 20.94 | expected +1.34%, replaces CGON, ~185.30 EUR @ $9.48 |
 | 2026-12-17 18:14 | Learning bot | 🟢 BUY | BBW | 10.728 | expected +1.36% vs market, ~185.30 EUR @ $18.50 |
 | 2026-12-17 18:14 | Learning bot | 🟢 BUY | EQPT | 11.172 | expected +1.62% vs market, ~185.30 EUR @ $17.77 |
 | 2026-12-17 18:14 | Learning bot | 🟢 BUY | KYMR | 1.2638 | expected +1.43% vs market, ~185.30 EUR @ $157.10 |
 | 2026-12-17 18:14 | Learning bot | 🟢 BUY | BKV | 19.08 | expected +2.06% vs market, ~185.30 EUR @ $10.40 |
+| 2026-12-17 18:14 | Learning bot | 🔴 SELL | FLOC | -9.834 | expected -0.41% vs market, ~196.90 |
 | 2026-12-17 18:14 | Learning bot | 🔴 SELL | CGON | -2.474 | swap for CTGO: +0.02% vs +1.34%, ~182.26 |
 | 2026-12-17 18:14 | Learning bot | 🔴 SELL | LILA | -22.16 | expected -0.66% vs market, ~204.37 |
-| 2026-12-17 18:14 | Learning bot | 🔴 SELL | FLOC | -9.834 | expected -0.41% vs market, ~196.90 |
-| 2026-12-17 18:13 | Learning bot | 🔴 SELL | LYEL | -12.724 | stop-loss -13.4%, ~173.41 |
 | 2026-12-17 18:13 | Learning bot | 🔴 SELL | KYMR | -1.1817 | stop-loss -13.3%, ~173.22 |
+| 2026-12-17 18:13 | Learning bot | 🔴 SELL | LYEL | -12.724 | stop-loss -13.4%, ~173.41 |
 | 2026-12-03 15:40 | Momentum bot | 🔴 SELL | VLO | -0.2623 | switching strategy, ~86.06 |
 | 2026-12-03 15:40 | Momentum bot | 🔴 SELL | HPE | -1.856 | switching strategy, ~81.22 |
 | 2026-12-03 15:40 | Momentum bot | 🔴 SELL | INTC | -1.155 | switching strategy, ~66.56 |
-| 2026-12-03 15:40 | Momentum bot | 🔴 SELL | WDC | -0.2899 | switching strategy, ~87.99 |
 | 2026-12-03 15:40 | Momentum bot | 🔴 SELL | TER | -0.3544 | switching strategy, ~82.22 |
+| 2026-12-03 15:40 | Momentum bot | 🔴 SELL | AMD | -0.1927 | switching strategy, ~85.00 |
+| 2026-12-03 15:40 | Momentum bot | 🔴 SELL | WDC | -0.2899 | switching strategy, ~87.99 |
 | 2026-12-03 15:40 | Momentum bot | 🔴 SELL | STX | -0.1724 | switching strategy, ~92.22 |
 | 2026-12-03 15:40 | Momentum bot | 🔴 SELL | DELL | -0.2149 | switching strategy, ~74.69 |
-| 2026-12-03 15:40 | Momentum bot | 🔴 SELL | AMD | -0.1927 | switching strategy, ~85.00 |
 | 2026-12-03 15:40 | Momentum bot | 🔴 SELL | MU | -0.1165 | switching strategy, ~80.92 |
 | 2026-12-03 15:40 | Momentum bot | 🔴 SELL | MRNA | -0.5225 | switching strategy, ~114.99 |
 | 2026-12-03 15:40 | Trend bot | 🔴 SELL | SXRV | -0.6339 | switching strategy, ~925.05 |
-| 2026-12-03 15:40 | Learning bot | 🟢 BUY | KYMR | 1.1817 | expected +1.37%, replaces YUMC, ~197.65 EUR @ $181.00 |
 | 2026-12-03 15:40 | Learning bot | 🟢 BUY | LYEL | 12.724 | expected +1.32%, replaces BLMN, ~197.65 EUR @ $16.81 |
+| 2026-12-03 15:40 | Learning bot | 🟢 BUY | KYMR | 1.1817 | expected +1.37%, replaces YUMC, ~197.65 EUR @ $181.00 |
 | 2026-12-03 15:40 | Learning bot | 🔴 SELL | YUMC | -4.139 | swap for KYMR: +0.12% vs +1.37%, ~194.56 |
 | 2026-12-03 15:40 | Learning bot | 🔴 SELL | BLMN | -19.811 | swap for LYEL: +0.51% vs +1.32%, ~201.96 |
 | 2026-11-30 14:46 | Learning bot | 🟢 BUY | YUMC | 4.139 | expected +1.05%, replaces EFC, ~197.58 EUR @ $51.98 |
 | 2026-11-30 14:46 | Learning bot | 🔴 SELL | EFC | -18.386 | swap for YUMC: +0.06% vs +1.05%, ~191.32 |
 | 2026-11-27 15:46 | Learning bot | 🟢 BUY | LILA | 22.16 | expected +0.96% vs market over 5d, ~194.00 EUR @ $9.57 |
-| 2026-11-27 15:46 | Learning bot | 🟢 BUY | EFC | 18.386 | expected +0.96% vs market over 5d, ~194.00 EUR @ $11.55 |
 | 2026-11-27 15:46 | Learning bot | 🟢 BUY | BLMN | 19.811 | expected +0.96% vs market over 5d, ~194.00 EUR @ $10.72 |
+| 2026-11-27 15:46 | Learning bot | 🟢 BUY | EFC | 18.386 | expected +0.96% vs market over 5d, ~194.00 EUR @ $11.55 |
 | 2026-11-27 15:46 | Learning bot | 🟢 BUY | FLOC | 9.834 | expected +1.11% vs market over 5d, ~194.00 EUR @ $21.58 |
 | 2026-11-27 15:46 | Learning bot | 🟢 BUY | CGON | 2.474 | expected +1.35% vs market over 5d, ~194.00 EUR @ $85.80 |
 | 2026-11-27 14:31 | Insider bot | 🟢 BUY | PRE | 16.635 | score 5.31 ~158.05 EUR @ $10.40 |
 | 2026-11-27 14:31 | Insider bot | 🔴 SELL | NPB | 13.595 | held 30d (-7.7%) |
 | 2026-11-26 14:46 | Insider bot | 🟢 BUY | CSQR | 14.571 | score 6.3 ~197.82 EUR @ $14.91 |
-| 2026-11-26 14:46 | Insider bot | 🟢 BUY | GLXY | 18.794 | score 6.63 ~197.82 EUR @ $11.56 |
 | 2026-11-26 14:46 | Insider bot | 🟢 BUY | SHMD | 114.95 | score 6.5 ~197.82 EUR @ $1.89 |
+| 2026-11-26 14:46 | Insider bot | 🟢 BUY | GLXY | 18.794 | score 6.63 ~197.82 EUR @ $11.56 |
 | 2026-11-26 14:46 | Insider bot | 🟢 BUY | PAM | 3.486 | score 7.58 ~197.82 EUR @ $62.32 |
 | 2026-11-26 14:31 | Insider bot | 🔴 SELL | THRM | 6.783 | held 30d (-3.0%) |
 | 2026-11-26 14:31 | Insider bot | 🔴 SELL | STC | 4.868 | held 30d (+9.6%) |
@@ -144,28 +150,28 @@ Updated 2026-12-23 00:12 UTC. Each bot manages €1,000. Values are live from Tr
 | 2026-11-02 14:33 | Momentum bot | 🔴 SELL | LRCX | -0.4496 | left top 10, ~96.54 |
 | 2026-11-02 14:33 | Momentum bot | 🔴 SELL | AMAT | -0.2726 | left top 10, ~95.31 |
 | 2026-10-28 13:41 | Insider bot | 🟢 BUY | NPB | 13.595 | score 8.78 ~196.74 EUR @ $16.12 |
+| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | STX | 0.1564 | top-up to EUR 1,000 budget, ~88.00 EUR (filled at next open) |
 | 2026-10-27 22:52 | Insider bot | 🟢 BUY | STC | 4.367 | top-up to EUR 1,000 budget, ~174.03 EUR (filled at next open) |
+| 2026-10-27 22:52 | Insider bot | 🟢 BUY | THRM | 6.08 | top-up to EUR 1,000 budget, ~173.89 EUR (filled at next open) |
+| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | AMD | 0.1734 | top-up to EUR 1,000 budget, ~87.29 EUR (filled at next open) |
+| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | TER | 0.3213 | top-up to EUR 1,000 budget, ~87.94 EUR (filled at next open) |
+| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | INTC | 1.04 | top-up to EUR 1,000 budget, ~87.34 EUR (filled at next open) |
+| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | LRCX | 0.4047 | top-up to EUR 1,000 budget, ~87.31 EUR (filled at next open) |
+| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | AMAT | 0.2453 | top-up to EUR 1,000 budget, ~87.28 EUR (filled at next open) |
 | 2026-10-27 22:52 | Trend bot | 🟢 BUY | SXRV | 0.5703 | top-up to EUR 1,000 budget, ~872.69 EUR (filled at next open) |
 | 2026-10-27 22:52 | Momentum bot | 🟢 BUY | WDC | 0.2617 | top-up to EUR 1,000 budget, ~87.56 EUR (filled at next open) |
-| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | LRCX | 0.4047 | top-up to EUR 1,000 budget, ~87.31 EUR (filled at next open) |
-| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | INTC | 1.04 | top-up to EUR 1,000 budget, ~87.34 EUR (filled at next open) |
-| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | TER | 0.3213 | top-up to EUR 1,000 budget, ~87.94 EUR (filled at next open) |
-| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | AMD | 0.1734 | top-up to EUR 1,000 budget, ~87.29 EUR (filled at next open) |
-| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | DELL | 0.1935 | top-up to EUR 1,000 budget, ~87.34 EUR (filled at next open) |
-| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | STX | 0.1564 | top-up to EUR 1,000 budget, ~88.00 EUR (filled at next open) |
 | 2026-10-27 22:52 | Momentum bot | 🟢 BUY | MRNA | 0.4683 | top-up to EUR 1,000 budget, ~86.94 EUR (filled at next open) |
-| 2026-10-27 22:52 | Insider bot | 🟢 BUY | THRM | 6.08 | top-up to EUR 1,000 budget, ~173.89 EUR (filled at next open) |
 | 2026-10-27 22:52 | Momentum bot | 🟢 BUY | MU | 0.105 | top-up to EUR 1,000 budget, ~87.42 EUR (filled at next open) |
+| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | DELL | 0.1935 | top-up to EUR 1,000 budget, ~87.34 EUR (filled at next open) |
 | 2026-10-27 22:52 | Insider bot | 🟢 BUY | GPI | 0.763 | top-up to EUR 1,000 budget, ~174.32 EUR (filled at next open) |
 | 2026-10-27 22:52 | Insider bot | 🟢 BUY | CRBG | 5.476 | top-up to EUR 1,000 budget, ~174.24 EUR (filled at next open) |
-| 2026-10-27 22:52 | Momentum bot | 🟢 BUY | AMAT | 0.2453 | top-up to EUR 1,000 budget, ~87.28 EUR (filled at next open) |
-| 2026-10-27 20:03 | Momentum bot | 🟢 BUY | AMAT | 0.0273 | momentum +125%, ~9.70 @ $395.19 |
 | 2026-10-27 20:03 | Momentum bot | 🟢 BUY | LRCX | 0.0449 | momentum +131%, ~9.70 @ $240.27 |
 | 2026-10-27 20:03 | Momentum bot | 🟢 BUY | INTC | 0.115 | momentum +160%, ~9.70 @ $93.47 |
-| 2026-10-27 20:03 | Momentum bot | 🟢 BUY | MU | 0.0115 | momentum +486%, ~9.70 @ $931.30 |
-| 2026-10-27 20:03 | Momentum bot | 🟢 BUY | WDC | 0.0282 | momentum +287%, ~9.70 @ $382.13 |
+| 2026-10-27 20:03 | Momentum bot | 🟢 BUY | AMAT | 0.0273 | momentum +125%, ~9.70 @ $395.19 |
 | 2026-10-27 20:03 | Momentum bot | 🟢 BUY | STX | 0.016 | momentum +265%, ~9.70 @ $674.92 |
+| 2026-10-27 20:03 | Momentum bot | 🟢 BUY | WDC | 0.0282 | momentum +287%, ~9.70 @ $382.13 |
 | 2026-10-27 20:03 | Momentum bot | 🟢 BUY | DELL | 0.0214 | momentum +245%, ~9.70 @ $502.90 |
+| 2026-10-27 20:03 | Momentum bot | 🟢 BUY | MU | 0.0115 | momentum +486%, ~9.70 @ $931.30 |
 | 2026-10-27 20:03 | Momentum bot | 🟢 BUY | AMD | 0.0193 | momentum +192%, ~9.70 @ $559.08 |
 | 2026-10-27 20:03 | Momentum bot | 🟢 BUY | TER | 0.0331 | momentum +161%, ~9.70 @ $325.59 |
 | 2026-10-27 20:03 | Momentum bot | 🟢 BUY | MRNA | 0.0542 | momentum +454%, ~9.70 @ $199.12 |

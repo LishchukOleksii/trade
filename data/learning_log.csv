@@ -28,3 +28,7 @@ time,action,ticker,qty,note,executed
 2026-12-22T19:50:01,BUY,LYCA_US_EQ,4.518,"expected +2.53%, replaces KYMR, ~187.60 EUR @ $44.46",True
 2026-12-22T19:50:01,BUY,NNI_US_EQ,1.7778,"expected +2.12%, replaces CTGO, ~187.60 EUR @ $112.99",True
 2026-12-22T19:50:02,BUY,CMCL_US_EQ,11.025,"expected +2.11%, replaces BBW, ~187.60 EUR @ $18.22",True
+2026-12-23T19:29:11,SELL,NNI_US_EQ,-1.7778,"swap for IESC: +0.10% vs +1.67%, ~190.61",True
+2026-12-23T19:29:12,SELL,LYCA_US_EQ,-4.518,"swap for APLD: +0.44% vs +1.65%, ~180.15",True
+2026-12-23T19:29:17,BUY,IESC_US_EQ,1.129,"expected +1.67%, replaces NNI, ~188.47 EUR @ $178.21",True
+2026-12-23T19:29:18,BUY,APLD_US_EQ,17.665,"expected +1.65%, replaces LYCA, ~188.47 EUR @ $11.39",True
