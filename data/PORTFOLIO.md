@@ -1,15 +1,15 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-12-22 19:50 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-12-23 00:12 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
 | Momentum bot | 0 | – | €891.34 | **€891.34** | – |
-| Trend bot | 10 | €938.31 | €30.28 | **€968.28** | -0.31 € (-0.0%) |
-| Insider bot | 5 | €797.71 | €150.24 | **€989.16** | +41.21 € (+5.2%) |
-| Learning bot | 5 | €938.25 | €23.85 | **€967.20** | +5.10 € (+0.5%) |
+| Trend bot | 10 | €938.50 | €30.28 | **€974.90** | +6.12 € (+0.7%) |
+| Insider bot | 5 | €1,132.81 | €-184.86 | **€1,009.26** | +61.31 € (+5.4%) |
+| Learning bot | 5 | €1,087.19 | €23.85 | **€1,124.90** | +13.86 € (+1.3%) |
 
 ## Momentum bot
 
@@ -21,38 +21,38 @@ Updated 2026-12-22 19:50 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **MRVL** | Marvell Technology | 0.6274 | €93.98 | €93.95 | -0.03 € (-0.0%) | 2026-12-22 |
-| **AMAT** | Applied Materials | 0.3363 | €93.96 | €93.95 | -0.01 € (-0.0%) | 2026-12-22 |
-| **ADI** | Analog Devices | 0.2814 | €93.99 | €93.95 | -0.04 € (-0.0%) | 2026-12-22 |
-| CIEN | (order not filled yet) | | €93.93 | €93.93 | | 2026-12-22 |
-| **INTC** | Intel | 1.775 | €93.97 | €93.93 | -0.04 € (-0.0%) | 2026-12-22 |
-| GEV | (order not filled yet) | | €93.93 | €93.93 | | 2026-12-22 |
-| **LRCX** | Lam Research | 0.5592 | €93.94 | €93.90 | -0.04 € (-0.0%) | 2026-12-22 |
-| **DELL** | Dell Technologies | 0.291 | €93.97 | €93.89 | -0.08 € (-0.1%) | 2026-12-22 |
-| **MU** | Micron Technology | 0.1307 | €93.89 | €93.86 | -0.03 € (-0.0%) | 2026-12-22 |
-| **BIIB** | Biogen | 0.3326 | €92.75 | €92.71 | -0.04 € (-0.0%) | 2026-12-17 |
+| **MU** | Micron Technology | 0.1307 | €93.89 | €95.39 | +1.50 € (+1.6%) | 2026-12-22 |
+| **MRVL** | Marvell Technology | 0.6274 | €93.98 | €95.28 | +1.30 € (+1.4%) | 2026-12-22 |
+| **DELL** | Dell Technologies | 0.291 | €93.97 | €95.17 | +1.20 € (+1.3%) | 2026-12-22 |
+| **GEV** | GE Vernova | 0.126 | €93.95 | €94.77 | +0.82 € (+0.9%) | 2026-12-22 |
+| **INTC** | Intel | 1.775 | €93.97 | €94.68 | +0.71 € (+0.8%) | 2026-12-22 |
+| **AMAT** | Applied Materials | 0.3363 | €93.96 | €94.50 | +0.54 € (+0.6%) | 2026-12-22 |
+| **LRCX** | Lam Research | 0.5592 | €93.94 | €94.48 | +0.54 € (+0.6%) | 2026-12-22 |
+| **CIEN** | Ciena | 0.3683 | €94.10 | €94.13 | +0.03 € (+0.0%) | 2026-12-22 |
+| **ADI** | Analog Devices | 0.2814 | €93.99 | €93.54 | -0.45 € (-0.5%) | 2026-12-22 |
+| **BIIB** | Biogen | 0.3326 | €92.75 | €92.68 | -0.07 € (-0.1%) | 2026-12-17 |
 | *cash* | | | | €30.28 | | |
 
 ## Insider bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **SHMD** | SCHMID Group | 114.95 | €214.16 | €238.37 | +24.21 € (+11.3%) | 2026-11-26 |
-| **PAM** | Pampa Energia | 3.486 | €210.58 | €238.10 | +27.52 € (+13.1%) | 2026-11-26 |
-| **CSQR** | Csquare | 14.571 | €210.72 | €228.66 | +17.94 € (+8.5%) | 2026-11-26 |
-| **PRE** | Prenetics Global | 16.635 | €162.25 | €133.79 | -28.46 € (-17.5%) | 2026-11-27 |
-| NNI | (order not filled yet) | | – | – | | 2026-12-22 |
-| *cash* | | | | €150.24 | | |
+| **NNI** | Nelnet | 3.1589 | €335.10 | €343.24 | +8.14 € (+2.4%) | 2026-12-22 |
+| **SHMD** | SCHMID Group | 114.95 | €214.16 | €249.20 | +35.04 € (+16.4%) | 2026-11-26 |
+| **PAM** | Pampa Energia | 3.486 | €210.58 | €238.12 | +27.54 € (+13.1%) | 2026-11-26 |
+| **CSQR** | Csquare | 14.571 | €210.72 | €230.65 | +19.93 € (+9.5%) | 2026-11-26 |
+| **PRE** | Prenetics Global | 16.635 | €162.25 | €132.91 | -29.34 € (-18.1%) | 2026-11-27 |
+| *cash* | | | | €-184.86 | | |
 
 ## Learning bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **BKV** | BKV | 19.08 | €185.25 | €193.02 | +7.77 € (+4.2%) | 2026-12-17 |
-| LYCA | (order not filled yet) | | €187.60 | €187.60 | | 2026-12-22 |
-| NNI | (order not filled yet) | | €187.60 | €187.60 | | 2026-12-22 |
-| CMCL | (order not filled yet) | | €187.60 | €187.60 | | 2026-12-22 |
-| **CELC** | Celcuity | 3.347 | €190.20 | €187.53 | -2.67 € (-1.4%) | 2026-12-18 |
+| **NNI** | Nelnet | 3.1589 | €335.10 | €343.24 | +8.14 € (+2.4%) | 2026-12-22 |
+| **BKV** | BKV | 19.08 | €185.25 | €193.63 | +8.38 € (+4.5%) | 2026-12-17 |
+| **LYCA** | Lycia Therapeutics | 4.518 | €188.54 | €189.60 | +1.06 € (+0.6%) | 2026-12-22 |
+| **CELC** | Celcuity | 3.347 | €190.20 | €187.69 | -2.51 € (-1.3%) | 2026-12-18 |
+| **CMCL** | Caledonia Mining | 11.025 | €188.10 | €186.89 | -1.21 € (-0.6%) | 2026-12-22 |
 | *cash* | | | | €23.85 | | |
 
 ## Trade history (newest first)
