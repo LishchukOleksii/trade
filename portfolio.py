@@ -4,7 +4,7 @@
 
 Writes data/PORTFOLIO.md, which GitHub shows as tables. Holdings come live
 from Trading 212 (read-only); the trade history comes from the bots' own logs
-(data/trade_log.csv, trend_log.csv, momentum_log.csv, learning_log.csv), executed orders only.
+(data/trade_log.csv, trend_log.csv, momentum_log.csv, learning_log.csv, monthly_log.csv), executed orders only.
 runner.py refreshes it after every cloud run.
 """
 import json
@@ -21,6 +21,7 @@ BOTS = [  # name, state file, log file
     ("Trend bot", "trend_state.json", "trend_log.csv"),
     ("Insider bot", "state.json", "trade_log.csv"),
     ("Learning bot", "learning_state.json", "learning_log.csv"),
+    ("Monthly bot", "monthly_state.json", "monthly_log.csv"),
 ]
 
 

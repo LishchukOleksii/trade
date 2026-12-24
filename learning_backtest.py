@@ -90,8 +90,9 @@ def build(days_back: int, refresh: bool):
 
 # How the learning bot trades; trend_backtest.py passes its own settings.
 CFG = {"features": None, "prior": None, "n_pos": N_POS, "stop": STOP, "max_swaps": MAX_SWAPS,
-       "horizon": lc.HORIZON, "penalty": 0.0, "free": 0.0, "drift": None, "edge": None, "hold_periods": 1.0,
-       "penalty_to_cash": True, "half_life": None, "cap": lc.DAY_WEIGHT_CAP,
+       "horizon": lc.HORIZON, "penalty": config.LEARNING_PENALTY_PER_DAY,
+       "free": config.LEARNING_FREE_DAYS, "drift": None, "edge": None, "hold_periods": 1.0,
+       "penalty_to_cash": False, "half_life": None, "cap": lc.DAY_WEIGHT_CAP,
        "draw_days": 1}
 
 

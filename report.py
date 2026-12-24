@@ -53,6 +53,9 @@ def bot_values(positions: dict) -> dict:
            "50/50 momentum + trend": (trend + momentum) / 2}
     if le:  # from the learning bot's first run on
         out["Learning bot"] = learning
+    monthly = _state("monthly_state.json")
+    if monthly:
+        out["Monthly bot"] = Books.equity(monthly, positions)
     return out
 
 

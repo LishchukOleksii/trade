@@ -273,7 +273,7 @@ def run(execute: bool):
     asof = obs["asof"].max()
     snap = obs[obs["asof"] == asof].drop_duplicates("ticker", keep="last").set_index("ticker")
     R = lc.rank_features(snap)
-    w = model.sample(lc.day_rng(today), config.LEARNING_EXPLORE)
+    w = model.sample(lc.day_rng(today), config.LEARNING_EXPLORE) if config.LEARNING_USE_LEARNED else model.w0
     pred = pd.Series(lc.design(R) @ w, index=R.index).sort_values(ascending=False)
 
     tmap = bot.us_ticker_map()
@@ -290,7 +290,8 @@ def run(execute: bool):
 
     # 4. Decide: the same rule as the backtest.
     sells, buys = lc.decide(pred.to_dict(), held_days, N_POS, swaps_left=state.get("swaps_left", 0),
-                            blocked=blocked)
+                            blocked=blocked, penalty=config.LEARNING_PENALTY_PER_DAY,
+                            free=config.LEARNING_FREE_DAYS, penalty_to_cash=False)
     if not sells and not buys:
         print("\nNothing worth the trading costs right now.")
         return

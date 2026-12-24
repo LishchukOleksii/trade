@@ -11,6 +11,7 @@
 - Momentum bot (intraday): every pass. Predicts the next hour, learns from the
   last hour, waiting penalty on holdings, flat before the close.
 - Trend bot: every pass for the stop-loss; it decides once a day (first pass).
+- Monthly bot: ranks the S&P 500 once a month (first pass of the month).
 
 Starts waiting until the US open (9:30 New York time) and exits after the
 close (16:00, or 13:00 on early-close days), so Task Scheduler can start it any
@@ -30,6 +31,7 @@ import learning_bot
 import live
 import market_hours
 import momentum_bot
+import monthly_bot
 import trend_bot
 
 NY = ZoneInfo("America/New_York")
@@ -115,6 +117,8 @@ def run_once(execute: bool):
 def every_pass(execute: bool):
     """All bots, one after the other (the positions endpoint allows 1 call / second)."""
     safely("insider bot", lambda: live.run(execute))
+    time.sleep(1)
+    safely("monthly bot", lambda: monthly_bot.run(execute))
     time.sleep(1)
     safely("learning bot", lambda: learning_bot.run(execute))
     time.sleep(1)

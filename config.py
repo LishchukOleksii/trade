@@ -46,7 +46,8 @@ TREND_MIN_EDGE = 0.001          # margin on top of costs
 TREND_STOP_PCT = 0.15           # sell at -15% from the buy price, checked every run
 TREND_MAX_SWAPS_PER_DAY = 1     # caps costs while the model is unsure (it decides once a day)
 TREND_MIN_DOLLAR_VOLUME = 20_000_000
-TREND_EXPLORE = 0.5             # how adventurous the daily random draw is (0 = best guess)
+TREND_EXPLORE = 0.0             # random draw around the weights; 0.5 cost ~10 points a year in the backtest
+TREND_USE_LEARNED = False       # learned weights did worse than the starting ones; it still learns in the background
 TREND_HALF_LIFE_DAYS = 1250     # long memory for long-term patterns: lessons count half after ~5 years
 TREND_LESSONS_PER_DAY = 40      # ~500 overlapping weekly outcomes a day count as ~40 independent lessons
 
@@ -69,6 +70,10 @@ MOMENTUM_FLAT_MINUTES = 25       # sell everything in the last 25 minutes: never
 MOMENTUM_EXPLORE = 0.5
 MOMENTUM_HALF_LIFE_RUNS = 520    # old lessons count half after ~20 trading days of 15-minute runs
 
+# --- Monthly momentum bot (monthly_bot.py, momentum.py) ----------------------
+MONTHLY_BUDGET = 1000.0         # money (account currency) the monthly bot manages
+MONTHLY_POSITIONS = 10          # the S&P 500 stocks with the best 12-month return
+
 # --- Learning bot (learning_bot.py, learning_core.py) ---------------------
 # Insider + momentum stocks, predicted over the next week, swapped whenever a
 # better one is expected to beat a holding by more than the cost of switching.
@@ -81,7 +86,10 @@ LEARNING_MIN_DOLLAR_VOLUME = 2_000_000  # 20-day average $ traded per day: avoid
 LEARNING_MIN_EDGE = 0.0025      # extra expected gain demanded on top of trading costs
 LEARNING_MAX_SWAPS_PER_DAY = 3  # caps trading costs on a noisy day
 LEARNING_STOP_PCT = 0.10        # sell at -10% from the buy price, checked every run
-LEARNING_EXPLORE = 0.5          # how adventurous the random draws are (0 = always the best guess)
+LEARNING_EXPLORE = 0.0          # random draw around the weights; 0.5 meant ~450 trades a year and heavy losses
+LEARNING_USE_LEARNED = False    # learned weights did worse than the starting ones; it still learns in the background
+LEARNING_FREE_DAYS = 5          # holding this many trading days costs nothing...
+LEARNING_PENALTY_PER_DAY = 0.0005  # ...after that, each extra day lowers a holding's score by 0.05%
 LEARNING_HALF_LIFE_DAYS = 250   # old lessons count half after this many trading days
 LEARNING_MARKET_DRIFT = 0.0015  # S&P 500's usual return over the horizon (~8%/yr), for stock-vs-cash
 

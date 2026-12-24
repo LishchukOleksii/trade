@@ -135,7 +135,8 @@ def run(execute: bool):
                     ignore_index=True)
 
     R = lc.rank_features(snap, FEATURES)
-    w = model.sample(lc.week_rng(today), config.TREND_EXPLORE)  # one draw per week: no daily reshuffling
+    # one draw per week: no daily reshuffling
+    w = model.sample(lc.week_rng(today), config.TREND_EXPLORE) if config.TREND_USE_LEARNED else model.w0
     pred = pd.Series(lc.design(R, FEATURES) @ w, index=R.index).sort_values(ascending=False)
     tmap = bot.us_ticker_map()
     blocked = be.blocked_symbols(pred.index, tmap, mine, positions)
