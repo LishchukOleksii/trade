@@ -1,15 +1,15 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-12-24 19:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-12-24 19:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
 | Momentum bot | 0 | – | €891.34 | **€891.34** | – |
-| Trend bot | 10 | €940.59 | €29.33 | **€974.09** | +4.17 € (+0.4%) |
-| Insider bot | 5 | €944.22 | €3.73 | **€1,048.82** | +100.87 € (+10.7%) |
-| Learning bot | 5 | €953.61 | €25.31 | **€970.56** | -8.36 € (-0.9%) |
+| Trend bot | 10 | €940.59 | €29.33 | **€974.12** | +4.20 € (+0.4%) |
+| Insider bot | 5 | €944.22 | €3.73 | **€1,048.84** | +100.89 € (+10.7%) |
+| Learning bot | 5 | €953.61 | €25.31 | **€970.60** | -8.32 € (-0.9%) |
 | Monthly bot | 10 | €973.63 | €30.00 | **€995.20** | -8.43 € (-0.9%) |
 
 ## Momentum bot
@@ -26,21 +26,21 @@ Updated 2026-12-24 19:01 UTC. Each bot manages €1,000. Values are live from Tr
 | **GEV** | GE Vernova | 0.126 | €93.95 | €95.73 | +1.78 € (+1.9%) | 2026-12-22 |
 | **INTC** | Intel | 1.775 | €93.97 | €94.58 | +0.61 € (+0.6%) | 2026-12-22 |
 | **ADI** | Analog Devices | 0.2814 | €93.99 | €94.41 | +0.42 € (+0.4%) | 2026-12-22 |
-| **MRVL** | Marvell Technology | 0.6274 | €93.98 | €94.08 | +0.10 € (+0.1%) | 2026-12-22 |
+| **MRVL** | Marvell Technology | 0.6274 | €93.98 | €94.09 | +0.11 € (+0.1%) | 2026-12-22 |
 | **BE** | Bloom Energy | 0.4735 | €94.84 | €93.91 | -0.93 € (-1.0%) | 2026-12-23 |
-| **LRCX** | Lam Research | 0.5592 | €93.94 | €93.48 | -0.46 € (-0.5%) | 2026-12-22 |
+| **LRCX** | Lam Research | 0.5592 | €93.94 | €93.49 | -0.45 € (-0.5%) | 2026-12-22 |
 | **AMAT** | Applied Materials | 0.3363 | €93.96 | €93.42 | -0.54 € (-0.6%) | 2026-12-22 |
 | **MU** | Micron Technology | 0.1307 | €93.89 | €92.77 | -1.12 € (-1.2%) | 2026-12-22 |
-| **CIEN** | Ciena | 0.3683 | €94.10 | €91.93 | -2.17 € (-2.3%) | 2026-12-22 |
+| **CIEN** | Ciena | 0.3683 | €94.10 | €91.94 | -2.16 € (-2.3%) | 2026-12-22 |
 | *cash* | | | | €29.33 | | |
 
 ## Insider bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **SHMD** | SCHMID Group | 114.95 | €214.16 | €285.49 | +71.33 € (+33.3%) | 2026-11-26 |
+| **SHMD** | SCHMID Group | 114.95 | €214.16 | €285.50 | +71.34 € (+33.3%) | 2026-11-26 |
 | **CSQR** | Csquare | 14.571 | €210.72 | €239.58 | +28.86 € (+13.7%) | 2026-11-26 |
-| **PAM** | Pampa Energia | 3.486 | €210.58 | €236.13 | +25.55 € (+12.1%) | 2026-11-26 |
+| **PAM** | Pampa Energia | 3.486 | €210.58 | €236.14 | +25.56 € (+12.1%) | 2026-11-26 |
 | **NNI** | Nelnet | 1.3811 | €146.51 | €147.52 | +1.01 € (+0.7%) | 2026-12-22 |
 | **PRE** | Prenetics Global | 16.635 | €162.25 | €136.37 | -25.88 € (-16.0%) | 2026-11-27 |
 | *cash* | | | | €3.73 | | |
@@ -49,11 +49,11 @@ Updated 2026-12-24 19:01 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **CMCL** | Caledonia Mining | 11.025 | €188.10 | €190.23 | +2.13 € (+1.1%) | 2026-12-22 |
+| **CMCL** | Caledonia Mining | 11.025 | €188.10 | €190.24 | +2.14 € (+1.1%) | 2026-12-22 |
 | **SPTX** | Seaport Therapeutics | 9.68 | €196.71 | €189.62 | -7.09 € (-3.6%) | 2026-12-24 |
-| **SIF** | SIFCO Industries | 6.353 | €189.22 | €188.92 | -0.30 € (-0.2%) | 2026-12-24 |
-| **UTI** | Universal Technical Institute | 7.632 | €190.81 | €188.83 | -1.98 € (-1.0%) | 2026-12-24 |
-| **IESC** | IES | 1.129 | €188.77 | €187.65 | -1.12 € (-0.6%) | 2026-12-23 |
+| **SIF** | SIFCO Industries | 6.353 | €189.22 | €188.93 | -0.29 € (-0.2%) | 2026-12-24 |
+| **UTI** | Universal Technical Institute | 7.632 | €190.81 | €188.84 | -1.97 € (-1.0%) | 2026-12-24 |
+| **IESC** | IES | 1.129 | €188.77 | €187.66 | -1.11 € (-0.6%) | 2026-12-23 |
 | *cash* | | | | €25.31 | | |
 
 ## Monthly bot
