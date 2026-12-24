@@ -32,3 +32,9 @@ time,action,ticker,qty,note,executed
 2026-12-23T19:29:12,SELL,LYCA_US_EQ,-4.518,"swap for APLD: +0.44% vs +1.65%, ~180.15",True
 2026-12-23T19:29:17,BUY,IESC_US_EQ,1.129,"expected +1.67%, replaces NNI, ~188.47 EUR @ $178.21",True
 2026-12-23T19:29:18,BUY,APLD_US_EQ,17.665,"expected +1.65%, replaces LYCA, ~188.47 EUR @ $11.39",True
+2026-12-24T14:32:52,SELL,CELC_US_EQ,-3.347,"expected -0.45% vs market, ~189.40",True
+2026-12-24T14:32:53,SELL,APLD_US_EQ,-17.665,"expected -0.50% vs market, ~189.40",True
+2026-12-24T14:32:53,SELL,BKV_US_EQ,-19.08,"swap for UTI: -0.29% vs +0.96%, ~194.77",True
+2026-12-24T14:32:59,BUY,SPTX_US_EQ,9.68,"expected +1.00% vs market, ~188.64 EUR @ $20.87",True
+2026-12-24T14:32:59,BUY,SIF_US_EQ,6.353,"expected +0.98% vs market, ~188.64 EUR @ $31.80",True
+2026-12-24T14:33:00,BUY,UTI_US_EQ,7.632,"expected +0.96%, replaces BKV, ~188.64 EUR @ $26.47",True

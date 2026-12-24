@@ -1,0 +1,11 @@
+time,action,ticker,qty,note,executed
+2026-12-24T14:32:01,BUY,MRNA_US_EQ,0.4138,"12-month return +791%, ~97.00 EUR @ $251.00",True
+2026-12-24T14:32:01,BUY,LITE_US_EQ,0.1617,"12-month return +198%, ~97.00 EUR @ $642.23",True
+2026-12-24T14:32:02,BUY,HPE_US_EQ,2.064,"12-month return +178%, ~97.00 EUR @ $50.33",True
+2026-12-24T14:32:02,BUY,AMD_US_EQ,0.2134,"12-month return +164%, ~97.00 EUR @ $486.75",True
+2026-12-24T14:32:02,BUY,STX_US_EQ,0.1708,"12-month return +159%, ~97.00 EUR @ $607.96",True
+2026-12-24T14:32:03,BUY,WDC_US_EQ,0.2863,"12-month return +151%, ~97.00 EUR @ $362.80",True
+2026-12-24T14:32:03,BUY,MPC_US_EQ,0.2819,"12-month return +128%, ~97.00 EUR @ $368.45",True
+2026-12-24T14:32:04,BUY,VLO_US_EQ,0.2801,"12-month return +124%, ~97.00 EUR @ $370.89",True
+2026-12-24T14:32:04,BUY,ILMN_US_EQ,0.4493,"12-month return +123%, ~97.00 EUR @ $231.17",True
+2026-12-24T14:32:05,BUY,APA_US_EQ,2.484,"12-month return +115%, ~97.00 EUR @ $41.81",True

@@ -1,0 +1,81 @@
+{
+ "version": 2,
+ "positions": {
+  "MRNA_US_EQ": {
+   "symbol": "MRNA",
+   "qty": 0.4138,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 251.0
+  },
+  "LITE_US_EQ": {
+   "symbol": "LITE",
+   "qty": 0.1617,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 642.23
+  },
+  "HPE_US_EQ": {
+   "symbol": "HPE",
+   "qty": 2.064,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 50.325
+  },
+  "AMD_US_EQ": {
+   "symbol": "AMD",
+   "qty": 0.2134,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 486.75
+  },
+  "STX_US_EQ": {
+   "symbol": "STX",
+   "qty": 0.1708,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 607.96
+  },
+  "WDC_US_EQ": {
+   "symbol": "WDC",
+   "qty": 0.2863,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 362.795
+  },
+  "MPC_US_EQ": {
+   "symbol": "MPC",
+   "qty": 0.2819,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 368.45
+  },
+  "VLO_US_EQ": {
+   "symbol": "VLO",
+   "qty": 0.2801,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 370.885
+  },
+  "ILMN_US_EQ": {
+   "symbol": "ILMN",
+   "qty": 0.4493,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 231.17
+  },
+  "APA_US_EQ": {
+   "symbol": "APA",
+   "qty": 2.484,
+   "entered": "2026-12-24T09:31-05:00",
+   "cost": 97.0,
+   "price_usd": 41.81
+  }
+ },
+ "legacy": {},
+ "cash": 30.0,
+ "day": null,
+ "learned_through": null,
+ "model": null,
+ "decided_month": "2026-12"
+}
