@@ -1,6 +1,6 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-12-24 20:15 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-12-24 20:30 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
@@ -9,7 +9,7 @@ Updated 2026-12-24 20:15 UTC. Each bot manages €1,000. Values are live from Tr
 | Momentum bot | 0 | – | €891.34 | **€891.34** | – |
 | Trend bot | 10 | €940.59 | €29.33 | **€974.49** | +4.57 € (+0.5%) |
 | Insider bot | 5 | €944.22 | €3.73 | **€1,049.27** | +101.32 € (+10.7%) |
-| Learning bot | 5 | €953.61 | €25.31 | **€970.98** | -7.94 € (-0.8%) |
+| Learning bot | 5 | €953.61 | €25.31 | **€970.96** | -7.96 € (-0.8%) |
 | Monthly bot | 10 | €973.63 | €30.00 | **€995.60** | -8.03 € (-0.8%) |
 
 ## Momentum bot
@@ -52,8 +52,8 @@ Updated 2026-12-24 20:15 UTC. Each bot manages €1,000. Values are live from Tr
 | **CMCL** | Caledonia Mining | 11.025 | €188.10 | €190.31 | +2.21 € (+1.2%) | 2026-12-22 |
 | **SPTX** | Seaport Therapeutics | 9.68 | €196.71 | €189.70 | -7.01 € (-3.6%) | 2026-12-24 |
 | **SIF** | SIFCO Industries | 6.353 | €189.22 | €189.00 | -0.22 € (-0.1%) | 2026-12-24 |
-| **UTI** | Universal Technical Institute | 7.632 | €190.81 | €188.92 | -1.89 € (-1.0%) | 2026-12-24 |
-| **IESC** | IES | 1.129 | €188.77 | €187.74 | -1.03 € (-0.5%) | 2026-12-23 |
+| **UTI** | Universal Technical Institute | 7.632 | €190.81 | €188.91 | -1.90 € (-1.0%) | 2026-12-24 |
+| **IESC** | IES | 1.129 | €188.77 | €187.73 | -1.04 € (-0.6%) | 2026-12-23 |
 | *cash* | | | | €25.31 | | |
 
 ## Monthly bot
