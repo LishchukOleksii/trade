@@ -1,16 +1,16 @@
 # Bot portfolios (Trading 212 practice account)
 
-Updated 2026-12-28 19:33 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+Updated 2026-12-28 19:46 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
 
 ## Summary
 
 | Bot | Positions | Invested | Cash | Total value | Open profit/loss |
 |---|---|---|---|---|---|
 | Momentum bot | 0 | – | €891.34 | **€891.34** | – |
-| Trend bot | 10 | €940.59 | €29.33 | **€975.87** | +5.95 € (+0.6%) |
-| Insider bot | 1 | €146.51 | €895.57 | **€1,043.29** | +1.21 € (+0.8%) |
-| Learning bot | 5 | €953.61 | €25.31 | **€968.47** | -10.45 € (-1.1%) |
-| Monthly bot | 10 | €973.63 | €30.00 | **€987.46** | -16.17 € (-1.7%) |
+| Trend bot | 10 | €940.59 | €29.33 | **€976.41** | +6.49 € (+0.7%) |
+| Insider bot | 1 | €146.51 | €895.57 | **€1,043.56** | +1.48 € (+1.0%) |
+| Learning bot | 5 | €953.61 | €25.31 | **€969.87** | -9.05 € (-0.9%) |
+| Monthly bot | 10 | €973.63 | €30.00 | **€988.17** | -15.46 € (-1.6%) |
 
 ## Momentum bot
 
@@ -22,50 +22,50 @@ Updated 2026-12-28 19:33 UTC. Each bot manages €1,000. Values are live from Tr
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **DELL** | Dell Technologies | 0.291 | €93.97 | €96.92 | +2.95 € (+3.1%) | 2026-12-22 |
-| **LRCX** | Lam Research | 0.5592 | €93.94 | €96.38 | +2.44 € (+2.6%) | 2026-12-22 |
-| **INTC** | Intel | 1.775 | €93.97 | €96.32 | +2.35 € (+2.5%) | 2026-12-22 |
-| **GEV** | GE Vernova | 0.126 | €93.95 | €95.67 | +1.72 € (+1.8%) | 2026-12-22 |
-| **AMAT** | Applied Materials | 0.3363 | €93.96 | €95.14 | +1.18 € (+1.3%) | 2026-12-22 |
-| **ADI** | Analog Devices | 0.2814 | €93.99 | €95.01 | +1.02 € (+1.1%) | 2026-12-22 |
-| **BE** | Bloom Energy | 0.4735 | €94.84 | €94.29 | -0.55 € (-0.6%) | 2026-12-23 |
-| **MRVL** | Marvell Technology | 0.6274 | €93.98 | €94.07 | +0.09 € (+0.1%) | 2026-12-22 |
-| **CIEN** | Ciena | 0.3683 | €94.10 | €91.67 | -2.43 € (-2.6%) | 2026-12-22 |
-| **MU** | Micron Technology | 0.1307 | €93.89 | €91.07 | -2.82 € (-3.0%) | 2026-12-22 |
+| **DELL** | Dell Technologies | 0.291 | €93.97 | €96.88 | +2.91 € (+3.1%) | 2026-12-22 |
+| **LRCX** | Lam Research | 0.5592 | €93.94 | €96.68 | +2.74 € (+2.9%) | 2026-12-22 |
+| **INTC** | Intel | 1.775 | €93.97 | €96.24 | +2.27 € (+2.4%) | 2026-12-22 |
+| **GEV** | GE Vernova | 0.126 | €93.95 | €95.80 | +1.85 € (+2.0%) | 2026-12-22 |
+| **AMAT** | Applied Materials | 0.3363 | €93.96 | €95.45 | +1.49 € (+1.6%) | 2026-12-22 |
+| **ADI** | Analog Devices | 0.2814 | €93.99 | €94.89 | +0.90 € (+1.0%) | 2026-12-22 |
+| **BE** | Bloom Energy | 0.4735 | €94.84 | €94.32 | -0.52 € (-0.5%) | 2026-12-23 |
+| **MRVL** | Marvell Technology | 0.6274 | €93.98 | €94.01 | +0.03 € (+0.0%) | 2026-12-22 |
+| **CIEN** | Ciena | 0.3683 | €94.10 | €91.65 | -2.45 € (-2.6%) | 2026-12-22 |
+| **MU** | Micron Technology | 0.1307 | €93.89 | €91.16 | -2.73 € (-2.9%) | 2026-12-22 |
 | *cash* | | | | €29.33 | | |
 
 ## Insider bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **NNI** | Nelnet | 1.3811 | €146.51 | €147.72 | +1.21 € (+0.8%) | 2026-12-22 |
+| **NNI** | Nelnet | 1.3811 | €146.51 | €147.99 | +1.48 € (+1.0%) | 2026-12-22 |
 | *cash* | | | | €895.57 | | |
 
 ## Learning bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **CMCL** | Caledonia Mining | 11.025 | €188.10 | €192.15 | +4.05 € (+2.2%) | 2026-12-22 |
-| **UTI** | Universal Technical Institute | 7.632 | €190.81 | €189.80 | -1.01 € (-0.5%) | 2026-12-24 |
-| **SIF** | SIFCO Industries | 6.353 | €189.22 | €189.36 | +0.14 € (+0.1%) | 2026-12-24 |
-| **SPTX** | Seaport Therapeutics | 9.68 | €196.71 | €186.12 | -10.59 € (-5.4%) | 2026-12-24 |
-| **IESC** | IES | 1.129 | €188.77 | €185.73 | -3.04 € (-1.6%) | 2026-12-23 |
+| **CMCL** | Caledonia Mining | 11.025 | €188.10 | €191.95 | +3.85 € (+2.0%) | 2026-12-22 |
+| **UTI** | Universal Technical Institute | 7.632 | €190.81 | €189.59 | -1.22 € (-0.6%) | 2026-12-24 |
+| **SIF** | SIFCO Industries | 6.353 | €189.22 | €189.55 | +0.33 € (+0.2%) | 2026-12-24 |
+| **SPTX** | Seaport Therapeutics | 9.68 | €196.71 | €187.40 | -9.31 € (-4.7%) | 2026-12-24 |
+| **IESC** | IES | 1.129 | €188.77 | €186.07 | -2.70 € (-1.4%) | 2026-12-23 |
 | *cash* | | | | €25.31 | | |
 
 ## Monthly bot
 
 | Stock | Name | Shares | Invested | Value now | Profit/loss | Since |
 |---|---|---|---|---|---|---|
-| **ILMN** | Illumina | 0.4493 | €98.21 | €98.39 | +0.18 € (+0.2%) | 2026-12-24 |
-| **APA** | APA | 2.484 | €97.33 | €97.94 | +0.61 € (+0.6%) | 2026-12-24 |
-| **HPE** | Hewlett Packard Enterprise | 2.064 | €97.04 | €96.55 | -0.49 € (-0.5%) | 2026-12-24 |
-| **STX** | Seagate Technology | 0.1708 | €97.22 | €96.46 | -0.76 € (-0.8%) | 2026-12-24 |
-| **MPC** | Marathon Petroleum | 0.2819 | €97.06 | €96.14 | -0.92 € (-0.9%) | 2026-12-24 |
-| **WDC** | Western Digital | 0.2863 | €97.09 | €95.89 | -1.20 € (-1.2%) | 2026-12-24 |
-| **VLO** | Valero Energy | 0.2801 | €97.59 | €95.79 | -1.80 € (-1.8%) | 2026-12-24 |
-| **AMD** | Advanced Micro Devices | 0.2134 | €97.08 | €95.51 | -1.57 € (-1.6%) | 2026-12-24 |
-| **LITE** | Lumentum | 0.1617 | €97.03 | €95.29 | -1.74 € (-1.8%) | 2026-12-24 |
-| **MRNA** | Moderna | 0.4138 | €97.98 | €89.50 | -8.48 € (-8.7%) | 2026-12-24 |
+| **ILMN** | Illumina | 0.4493 | €98.21 | €98.42 | +0.21 € (+0.2%) | 2026-12-24 |
+| **APA** | APA | 2.484 | €97.33 | €98.16 | +0.83 € (+0.9%) | 2026-12-24 |
+| **HPE** | Hewlett Packard Enterprise | 2.064 | €97.04 | €96.61 | -0.43 € (-0.4%) | 2026-12-24 |
+| **STX** | Seagate Technology | 0.1708 | €97.22 | €96.37 | -0.85 € (-0.9%) | 2026-12-24 |
+| **MPC** | Marathon Petroleum | 0.2819 | €97.06 | €96.26 | -0.80 € (-0.8%) | 2026-12-24 |
+| **WDC** | Western Digital | 0.2863 | €97.09 | €95.93 | -1.16 € (-1.2%) | 2026-12-24 |
+| **VLO** | Valero Energy | 0.2801 | €97.59 | €95.81 | -1.78 € (-1.8%) | 2026-12-24 |
+| **AMD** | Advanced Micro Devices | 0.2134 | €97.08 | €95.55 | -1.53 € (-1.6%) | 2026-12-24 |
+| **LITE** | Lumentum | 0.1617 | €97.03 | €95.21 | -1.82 € (-1.9%) | 2026-12-24 |
+| **MRNA** | Moderna | 0.4138 | €97.98 | €89.85 | -8.13 € (-8.3%) | 2026-12-24 |
 | *cash* | | | | €30.00 | | |
 
 ## Trade history (newest first)
