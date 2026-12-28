@@ -38663,3 +38663,75 @@ Updated 2026-12-24 23:41 UTC. Each bot manages €1,000. Values are live from Tr
 [2026-12-28 13:46:00] US market closed (Mon 08:46 New York). Nothing to do.
 [2026-12-28 14:01:16] US market closed (Mon 09:01 New York). Nothing to do.
 [2026-12-28 14:15:54] US market closed (Mon 09:15 New York). Nothing to do.
+[2026-12-28 14:30:59] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-12-28 ==
+  SELL PAM_US_EQ    qty=3.486      held 32d (+9.4%)
+  SELL SHMD_US_EQ   qty=114.95     held 32d (+28.4%)
+  SELL CSQR_US_EQ   qty=14.571     held 32d (+9.4%)
+  SELL PRE_US_EQ    qty=16.635     held 31d (-17.6%)
+  hold NNI_US_EQ    +1.1%, day 6/30
+
+0 fresh signals with score >= 3.0
+
+Nothing to buy.
+[2026-12-28 14:31:02] --- monthly bot ---
+== Monthly bot EXECUTING on Trading 212 DEMO, 2026-12-28 ==
+Already ranked this month. Nothing to do.
+[2026-12-28 14:31:03] --- learning bot ---
+== Learning bot EXECUTING on Trading 212 DEMO, 2026-12-28 ==
+First run today: learning from past outcomes
+  learned from 206 stocks seen on 2026-12-17 (206 with outcomes, average -0.49% vs S&P 500)
+
+167 candidates (features as of 2026-12-24 close). Best expected over 5 days vs S&P 500:
+  SPTX   +0.99%  (held)
+  CLF    +0.95%  
+  SIF    +0.95%  (held)
+  UTI    +0.91%  (held)
+  GAM    +0.83%  (not on T212)
+  DMRA   +0.81%  (not on T212)
+  GLNG   +0.80%  
+  BH     +0.77%  
+  CMCL   +0.31%  (held)
+  IESC   +0.21%  (held)
+
+Nothing worth the trading costs right now.
+[2026-12-28 14:32:19] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-12-28 ==
+  learned from 497 stocks seen on 2026-12-17 (average -0.49% vs S&P 500)
+
+497 S&P 500 stocks (features as of 2026-12-24 close). Best expected next week vs S&P 500:
+  DGX    +0.21%
+  LH     +0.21%
+  MSI    +0.21%
+  CPAY   +0.20%  (not available)
+  BDX    +0.20%
+  AMGN   +0.19%
+  held LRCX   -0.13%, day 4
+  held DELL   -0.01%, day 4
+  held MRVL   -0.05%, day 4
+  held CIEN   -0.18%, day 4
+  held MU     -0.03%, day 4
+  held INTC   -0.06%, day 4
+  held GEV    -0.12%, day 4
+  held AMAT   -0.09%, day 4
+  held ADI    -0.06%, day 4
+  held BE     -0.03%, day 3
+
+Nothing worth the trading costs today.
+[2026-12-28 14:32:48] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-12-28 09:32 New York ==
+Today's stocks: 150 most volatile liquid S&P 500 names
+No intraday prices yet.
+[2026-12-28 14:32:54] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-12-28 14:32 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 0 | – | €891.34 | **€891.34** | – |
+| Trend bot | 10 | €940.59 | €29.33 | **€960.33** | -9.59 € (-1.0%) |
+| Insider bot | 1 | €146.51 | €895.57 | **€1,044.04** | +1.96 € (+1.3%) |
+| Learning bot | 5 | €953.61 | €25.31 | **€968.73** | -10.19 € (-1.1%) |

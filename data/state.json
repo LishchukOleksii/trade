@@ -1,33 +1,5 @@
 {
   "positions": {
-    "PAM_US_EQ": {
-      "entered": "2026-11-26",
-      "symbol": "PAM",
-      "score": 7.58,
-      "who": "Mariani Gustavo, Mindlin Damian Miguel, Mindlin Marcos Marcelo",
-      "cost": 197.82
-    },
-    "SHMD_US_EQ": {
-      "entered": "2026-11-26",
-      "symbol": "SHMD",
-      "score": 6.5,
-      "who": "Schuetz Arthur Josef Hermann",
-      "cost": 197.82
-    },
-    "CSQR_US_EQ": {
-      "entered": "2026-11-26",
-      "symbol": "CSQR",
-      "score": 6.3,
-      "who": "Brookfield Corp /On/",
-      "cost": 197.82
-    },
-    "PRE_US_EQ": {
-      "entered": "2026-11-27",
-      "symbol": "PRE",
-      "score": 5.31,
-      "who": "Rosin Brian J",
-      "cost": 158.05
-    },
     "NNI_US_EQ": {
       "entered": "2026-12-22",
       "symbol": "NNI",
@@ -36,5 +8,5 @@
       "cost": 145.73
     }
   },
-  "realized": -52.05
+  "realized": 42.08
 }
