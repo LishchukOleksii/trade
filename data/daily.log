@@ -40113,3 +40113,57 @@ Updated 2026-12-28 19:46 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 10 | €940.59 | €29.33 | **€976.41** | +6.49 € (+0.7%) |
 | Insider bot | 1 | €146.51 | €895.57 | **€1,043.56** | +1.48 € (+1.0%) |
 | Learning bot | 5 | €953.61 | €25.31 | **€969.87** | -9.05 € (-0.9%) |
+[2026-12-28 20:01:05] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-12-28 ==
+  hold NNI_US_EQ    +0.5%, day 6/30
+
+0 fresh signals with score >= 3.0
+
+Nothing to buy.
+[2026-12-28 20:01:07] --- monthly bot ---
+== Monthly bot EXECUTING on Trading 212 DEMO, 2026-12-28 ==
+Already ranked this month. Nothing to do.
+[2026-12-28 20:01:08] --- learning bot ---
+== Learning bot EXECUTING on Trading 212 DEMO, 2026-12-28 ==
+
+167 candidates (features as of 2026-12-24 close). Best expected over 5 days vs S&P 500:
+  SPTX   +0.99%  (held)
+  CLF    +0.95%  
+  SIF    +0.95%  (held)
+  UTI    +0.91%  (held)
+  GAM    +0.83%  (not on T212)
+  DMRA   +0.81%  (not on T212)
+  GLNG   +0.80%  
+  BH     +0.77%  
+  CMCL   +0.31%  (held)
+  IESC   +0.21%  (held)
+
+Nothing worth the trading costs right now.
+[2026-12-28 20:01:10] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-12-28 ==
+Already decided today (once a day, on the first run after the open).
+[2026-12-28 20:01:12] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-12-28 15:01 New York ==
+  learned from 149 stocks seen at 14:00 (average +0.09% vs S&P 500 over the hour)
+
+150 stocks at 15:00. Best expected next hour vs S&P 500 (not buying now: too close to the open or the close):
+  MRNA   +0.08%  (not available)
+  NTAP   +0.06%
+  LRCX   +0.05%  (not available)
+  INTC   +0.05%  (not available)
+  URI    +0.05%
+
+Nothing worth the trading costs right now.
+[2026-12-28 20:01:23] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-12-28 20:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 0 | – | €891.34 | **€891.34** | – |
+| Trend bot | 10 | €940.59 | €29.33 | **€976.00** | +6.08 € (+0.6%) |
+| Insider bot | 1 | €146.51 | €895.57 | **€1,043.35** | +1.27 € (+0.9%) |
+| Learning bot | 5 | €953.61 | €25.31 | **€969.05** | -9.87 € (-1.0%) |
