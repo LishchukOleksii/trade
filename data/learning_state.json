@@ -7,13 +7,6 @@
    "cost": 187.6,
    "price_usd": 18.22
   },
-  "IESC_US_EQ": {
-   "symbol": "IESC",
-   "qty": 1.129,
-   "entered": "2026-12-23",
-   "cost": 188.47,
-   "price_usd": 178.205
-  },
   "SPTX_US_EQ": {
    "symbol": "SPTX",
    "qty": 9.68,
@@ -34,11 +27,18 @@
    "entered": "2026-12-24",
    "cost": 188.64,
    "price_usd": 26.47
+  },
+  "CLF_US_EQ": {
+   "symbol": "CLF",
+   "qty": 14.698,
+   "entered": "2026-12-29",
+   "cost": 189.07,
+   "price_usd": 13.74
   }
  },
- "cash": 25.31,
- "day": "2026-12-28",
- "swaps_left": 3,
+ "cash": 19.65,
+ "day": "2026-12-29",
+ "swaps_left": 2,
  "learned_through": "2026-12-17",
  "model": {
   "names": [

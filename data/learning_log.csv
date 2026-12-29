@@ -38,3 +38,5 @@ time,action,ticker,qty,note,executed
 2026-12-24T14:32:59,BUY,SPTX_US_EQ,9.68,"expected +1.00% vs market, ~188.64 EUR @ $20.87",True
 2026-12-24T14:32:59,BUY,SIF_US_EQ,6.353,"expected +0.98% vs market, ~188.64 EUR @ $31.80",True
 2026-12-24T14:33:00,BUY,UTI_US_EQ,7.632,"expected +0.96%, replaces BKV, ~188.64 EUR @ $26.47",True
+2026-12-29T14:31:32,SELL,IESC_US_EQ,-1.129,"swap for CLF: +0.12% vs +0.99%, ~183.41",True
+2026-12-29T14:31:37,BUY,CLF_US_EQ,14.698,"expected +0.99%, replaces IESC, ~189.07 EUR @ $13.74",True
