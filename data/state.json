@@ -27,6 +27,13 @@
       "score": 3.58,
       "who": "Ra Capital Management, L.P.",
       "cost": 209.0
+    },
+    "EFC_US_EQ": {
+      "entered": "2026-12-30",
+      "symbol": "EFC",
+      "score": 3.04,
+      "who": "Penn Laurence",
+      "cost": 207.84
     }
   },
   "realized": 42.08
