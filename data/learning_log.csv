@@ -40,3 +40,5 @@ time,action,ticker,qty,note,executed
 2026-12-24T14:33:00,BUY,UTI_US_EQ,7.632,"expected +0.96%, replaces BKV, ~188.64 EUR @ $26.47",True
 2026-12-29T14:31:32,SELL,IESC_US_EQ,-1.129,"swap for CLF: +0.12% vs +0.99%, ~183.41",True
 2026-12-29T14:31:37,BUY,CLF_US_EQ,14.698,"expected +0.99%, replaces IESC, ~189.07 EUR @ $13.74",True
+2026-12-30T14:33:20,SELL,CMCL_US_EQ,-11.025,"swap for GLNG: +0.24% vs +1.00%, ~189.56",True
+2026-12-30T14:33:26,BUY,GLNG_US_EQ,4.384,"expected +1.00%, replaces CMCL, ~191.46 EUR @ $46.36",True
