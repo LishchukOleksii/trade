@@ -37,8 +37,8 @@
   }
  },
  "cash": 17.75,
- "day": "2026-12-30",
- "swaps_left": 2,
+ "day": "2026-12-31",
+ "swaps_left": 3,
  "learned_through": "2026-12-21",
  "model": {
   "names": [
@@ -392,9 +392,5 @@
   "gamma": 0.9972312513520695,
   "feature_var": 0.08333333333333333
  },
- "checked": [
-  "EFC",
-  "OFG",
-  "STRL"
- ]
+ "checked": []
 }
