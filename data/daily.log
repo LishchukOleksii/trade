@@ -45088,3 +45088,70 @@ Updated 2026-12-31 17:45 UTC. Each bot manages €1,000. Values are live from Tr
 | Trend bot | 10 | €940.59 | €29.33 | **€942.60** | -27.32 € (-2.9%) |
 | Insider bot | 5 | €988.21 | €53.87 | **€997.16** | -44.92 € (-4.5%) |
 | Learning bot | 5 | €957.96 | €17.75 | **€960.42** | -15.29 € (-1.6%) |
+[2026-12-31 18:01:12] --- insider bot ---
+== EXECUTING on Trading 212 DEMO account, 2026-12-31 ==
+  hold NNI_US_EQ    -1.1%, day 9/30
+  hold TEAM_US_EQ   -2.5%, day 2/30
+  hold BY_US_EQ     -2.4%, day 2/30
+  hold BBTX_US_EQ   -15.5%, day 1/30
+  hold EFC_US_EQ    -2.9%, day 1/30
+
+10 fresh signals with score >= 3.0
+ticker                           company  score  insiders  cluster  value_usd                              who
+  TEAM                    Atlassian Corp   5.04         1        1  3402644.0           Cannon-Brookes Michael
+  STRL     Sterling Infrastructure, Inc.   4.61         1        1   296607.0                    Rose B Andrew
+   UTI Universal Technical Institute Inc   4.36         1        1 25243888.0 Coliseum Capital Management, LLC
+  KYMR         Kymera Therapeutics, Inc.   4.02         1        1 19999863.0          Baker Bros. Advisors LP
+    BY              Byline Bancorp, Inc.   3.98         1        1   112395.0                   Howe Douglas D
+   XRN           Chiron Real Estate Inc.   3.95         1        1   113962.0                 Hawkins Philip L
+   OFG                       Ofg Bancorp   3.75         1        1    79574.0         Garcia Rodriguez Roberto
+  BBTX        Bambusa Therapeutics, Inc.   3.58         1        1  1275950.0      Ra Capital Management, L.P.
+   CRK            Comstock Resources Inc   3.30         1        1  7499998.0            Arkoma Drilling, L.P.
+   EFC          Ellington Financial Inc.   3.04         1        1   115973.0                    Penn Laurence
+
+All position slots are full.
+[2026-12-31 18:01:14] --- monthly bot ---
+== Monthly bot EXECUTING on Trading 212 DEMO, 2026-12-31 ==
+Already ranked this month. Nothing to do.
+[2026-12-31 18:01:15] --- learning bot ---
+== Learning bot EXECUTING on Trading 212 DEMO, 2026-12-31 ==
+
+160 candidates (features as of 2026-12-30 close). Best expected over 5 days vs S&P 500:
+  UTI    +1.08%  (held)
+  XRN    +1.00%  (not on T212)
+  CLF    +0.93%  (held)
+  GLNG   +0.90%  (held)
+  SPTX   +0.89%  (held)
+  GAM    +0.88%  (not on T212)
+  DMRA   +0.87%  (not on T212)
+  SIF    +0.85%  (held)
+
+Nothing worth the trading costs right now.
+[2026-12-31 18:01:17] --- trend bot ---
+== Trend bot EXECUTING on Trading 212 DEMO, 2026-12-31 ==
+Already decided today (once a day, on the first run after the open).
+[2026-12-31 18:01:18] --- momentum bot ---
+== Momentum bot EXECUTING on Trading 212 DEMO, 2026-12-31 13:01 New York ==
+  learned from 150 stocks seen at 12:00 (average -0.03% vs S&P 500 over the hour)
+
+150 stocks at 13:00. Best expected next hour vs S&P 500:
+  LVS    +0.09%
+  LYB    +0.09%
+  SKYD   +0.09%  (not available)
+  JKHY   +0.08%
+  CSGP   +0.08%
+
+Nothing worth the trading costs right now.
+[2026-12-31 18:01:24] --- portfolio page ---
+# Bot portfolios (Trading 212 practice account)
+
+Updated 2026-12-31 18:01 UTC. Each bot manages €1,000. Values are live from Trading 212; profit/loss is since each position was bought (including the 0.15% currency fee on US stocks).
+
+## Summary
+
+| Bot | Positions | Invested | Cash | Total value | Open profit/loss |
+|---|---|---|---|---|---|
+| Momentum bot | 0 | – | €891.34 | **€891.34** | – |
+| Trend bot | 10 | €940.59 | €29.33 | **€945.55** | -24.37 € (-2.6%) |
+| Insider bot | 5 | €988.21 | €53.87 | **€999.72** | -42.36 € (-4.3%) |
+| Learning bot | 5 | €957.96 | €17.75 | **€962.21** | -13.50 € (-1.4%) |
